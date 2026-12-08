@@ -1,0 +1,296 @@
+"use client";
+
+import { createContext, useCallback, useContext, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { company, liveFormats, networks, whatsappLink, type NetworkId } from "@/content/site";
+import { cx } from "@/lib/site";
+import { Icon } from "./Icon";
+
+/* ------------------------------------------------------------------ Context */
+
+type Preset = { networks?: NetworkId[]; formatIds?: string[] };
+type Ctx = { open: (preset?: Preset) => void };
+
+const QuoteContext = createContext<Ctx | null>(null);
+
+export function useQuote() {
+  const ctx = useContext(QuoteContext);
+  if (!ctx) throw new Error("useQuote must be used inside <QuoteProvider>");
+  return ctx;
+}
+
+/**
+ * Wraps a concept page and owns the single "Request a quotation" dialog.
+ * Any button on the page opens it through useQuote().open(), optionally pre-selecting networks or formats.
+ * The dialog is a native <dialog>: focus trapping, Esc to close and the backdrop come from the browser.
+ */
+export function QuoteProvider({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const [preset, setPreset] = useState<Preset>({});
+  const [instance, setInstance] = useState(0);
+
+  const open = useCallback((next: Preset = {}) => {
+    setPreset(next);
+    setInstance((n) => n + 1); // fresh form every time it opens
+    ref.current?.showModal();
+  }, []);
+  const close = useCallback(() => ref.current?.close(), []);
+  const value = useMemo(() => ({ open }), [open]);
+
+  return (
+    <QuoteContext.Provider value={value}>
+      {children}
+      <dialog
+        ref={ref}
+        className="quote-dialog"
+        aria-labelledby="quote-dialog-title"
+        onClick={(e) => {
+          if (e.target === ref.current) close(); // click on the backdrop
+        }}
+      >
+        <div className="relative p-6 sm:p-9">
+          <button
+            type="button"
+            onClick={close}
+            aria-label="Close"
+            className="absolute right-3 top-3 grid size-10 place-items-center rounded-full text-(--muted) transition-colors hover:bg-(--field-bg) hover:text-(--fg)"
+          >
+            <Icon name="close" size={20} />
+          </button>
+          <p className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-(--accent-text)">Request a quotation</p>
+          <h2 id="quote-dialog-title" className="mt-2 pr-10 font-display text-[1.75rem] leading-[1.1] text-(--fg) sm:text-[2.1rem]">
+            Tell us about your campaign
+          </h2>
+          <p className="mt-2 max-w-[52ch] text-[0.95rem] leading-relaxed text-(--muted)">
+            Share a few details and our sales team will come back with media options and a quotation built for you.
+          </p>
+          <QuoteForm key={instance} preset={preset} onDone={close} className="mt-7" />
+        </div>
+      </dialog>
+    </QuoteContext.Provider>
+  );
+}
+
+/** A button that opens the quote dialog. Styling is left to each concept. */
+export function QuoteButton({ children, className, preset }: { children: ReactNode; className?: string; preset?: Preset }) {
+  const { open } = useQuote();
+  return (
+    <button type="button" className={className} onClick={() => open(preset)}>
+      {children}
+    </button>
+  );
+}
+
+/* ------------------------------------------------------------------ Form */
+
+type Errors = Partial<Record<"name" | "company" | "email" | "phone" | "consent", string>>;
+
+const TIMINGS = ["Within the next 30 days", "In 1 to 3 months", "More than 3 months away", "Just exploring for now"];
+
+export function QuoteForm({ preset = {}, onDone, className }: { preset?: Preset; onDone?: () => void; className?: string }) {
+  const uid = useId();
+  const [picked, setPicked] = useState<NetworkId[]>(preset.networks ?? []);
+  const [errors, setErrors] = useState<Errors>({});
+  const [sent, setSent] = useState<{ name: string } | null>(null);
+  const planned = liveFormats.filter((f) => preset.formatIds?.includes(f.id));
+
+  function toggle(id: NetworkId) {
+    setPicked((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]));
+  }
+
+  /** Clears a field's error as soon as the visitor starts correcting it. */
+  function clearError(e: FormEvent<HTMLFormElement>) {
+    const name = (e.target as HTMLInputElement).name as keyof Errors;
+    if (errors[name]) setErrors((current) => ({ ...current, [name]: undefined }));
+  }
+
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const get = (k: string) => String(data.get(k) ?? "").trim();
+    const next: Errors = {};
+    if (get("name").length < 2) next.name = "Please enter your name.";
+    if (get("company").length < 2) next.company = "Please enter your company or brand.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(get("email"))) next.email = "Please enter a valid work email.";
+    if (get("phone").replace(/\D/g, "").length < 10) next.phone = "Please enter a 10-digit phone number.";
+    if (!data.get("consent")) next.consent = "Please tick this so we can reply to you.";
+    setErrors(next);
+    if (Object.keys(next).length) {
+      const first = Object.keys(next)[0];
+      e.currentTarget.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      return;
+    }
+    // Prototype: nothing is sent yet. In production this posts to the enquiry endpoint / CRM.
+    setSent({ name: get("name").split(" ")[0] });
+  }
+
+  if (sent) {
+    return (
+      <div className={cx("rounded-(--radius) border border-(--line) bg-(--field-bg) p-6 sm:p-8", className)} role="status">
+        <span className="grid size-12 place-items-center rounded-full bg-(--accent) text-(--accent-fg)">
+          <Icon name="check" size={24} stroke={2.2} />
+        </span>
+        <h3 className="mt-5 font-display text-2xl leading-tight text-(--fg)">Thank you, {sent.name}.</h3>
+        <p className="mt-2 max-w-[48ch] text-[0.95rem] leading-relaxed text-(--muted)">
+          Your enquiry has been noted. Our sales team will be in touch with media options and a quotation.
+        </p>
+        <p className="mt-3 text-xs text-(--muted)">Prototype note: the form is not connected yet, so nothing was sent.</p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a
+            href={whatsappLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-(--radius) border border-(--line) px-4 py-2.5 text-sm font-semibold text-(--fg) transition-colors hover:border-(--fg)"
+          >
+            <Icon name="whatsapp" size={16} /> Continue on WhatsApp
+          </a>
+          {onDone && (
+            <button type="button" onClick={onDone} className="rounded-(--radius) px-4 py-2.5 text-sm font-semibold text-(--muted) hover:text-(--fg)">
+              Close
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  const label = "mb-1.5 block text-[0.82rem] font-medium text-(--fg)";
+  const error = (key: keyof Errors) =>
+    errors[key] ? (
+      <p id={`${uid}-${key}-err`} className="mt-1.5 text-[0.8rem] font-medium text-[#d92d20]">
+        {errors[key]}
+      </p>
+    ) : null;
+  const aria = (key: keyof Errors) => ({ "aria-invalid": !!errors[key], "aria-describedby": errors[key] ? `${uid}-${key}-err` : undefined });
+
+  return (
+    <form onSubmit={submit} onInput={clearError} onChange={clearError} noValidate className={className}>
+      {planned.length > 0 && (
+        <div className="mb-6 rounded-(--radius) border border-(--line) bg-(--field-bg) p-4">
+          <p className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-(--muted)">
+            Your media plan · {planned.length} {planned.length === 1 ? "format" : "formats"}
+          </p>
+          <ul className="mt-2.5 flex flex-wrap gap-2">
+            {planned.map((f) => (
+              <li key={f.id} className="rounded-full border border-(--line) bg-(--surface) px-3 py-1 text-[0.8rem] text-(--fg)">
+                {f.short} <span className="text-(--muted)">· {networks.find((n) => n.id === f.network)?.name}</span>
+              </li>
+            ))}
+          </ul>
+          <input type="hidden" name="formats" value={planned.map((f) => f.id).join(",")} />
+        </div>
+      )}
+
+      <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor={`${uid}-name`} className={label}>
+            Your name
+          </label>
+          <input id={`${uid}-name`} name="name" autoComplete="name" className="field" {...aria("name")} />
+          {error("name")}
+        </div>
+        <div>
+          <label htmlFor={`${uid}-company`} className={label}>
+            Company or brand
+          </label>
+          <input id={`${uid}-company`} name="company" autoComplete="organization" className="field" {...aria("company")} />
+          {error("company")}
+        </div>
+        <div>
+          <label htmlFor={`${uid}-email`} className={label}>
+            Work email
+          </label>
+          <input id={`${uid}-email`} name="email" type="email" autoComplete="email" inputMode="email" className="field" {...aria("email")} />
+          {error("email")}
+        </div>
+        <div>
+          <label htmlFor={`${uid}-phone`} className={label}>
+            Phone or WhatsApp
+          </label>
+          <input id={`${uid}-phone`} name="phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="+91" className="field" {...aria("phone")} />
+          {error("phone")}
+        </div>
+      </div>
+
+      {planned.length === 0 && (
+        <fieldset className="mt-6">
+          <legend className={label}>Which media are you interested in?</legend>
+          <div className="mt-1 flex flex-wrap gap-2">
+            {networks.map((n) => {
+              const on = picked.includes(n.id);
+              return (
+                <button
+                  key={n.id}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => toggle(n.id)}
+                  className={cx(
+                    "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-[0.85rem] font-medium transition-colors",
+                    on ? "border-(--accent) bg-(--accent) text-(--accent-fg)" : "border-(--line) text-(--fg) hover:border-(--muted)",
+                  )}
+                >
+                  {on && <Icon name="check" size={14} stroke={2.4} />}
+                  {n.name}
+                </button>
+              );
+            })}
+          </div>
+          <input type="hidden" name="networks" value={picked.join(",")} />
+        </fieldset>
+      )}
+
+      <div className="mt-6 grid gap-x-4 gap-y-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor={`${uid}-timing`} className={label}>
+            When would you like to start?
+          </label>
+          <select id={`${uid}-timing`} name="timing" className="field" defaultValue="">
+            <option value="" disabled>
+              Choose one
+            </option>
+            {TIMINGS.map((t) => (
+              <option key={t}>{t}</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label htmlFor={`${uid}-city`} className={label}>
+            Cities or regions <span className="font-normal text-(--muted)">(optional)</span>
+          </label>
+          <input id={`${uid}-city`} name="cities" placeholder="e.g. Mumbai, Pune, Nagpur" className="field" />
+        </div>
+      </div>
+
+      <div className="mt-5">
+        <label htmlFor={`${uid}-msg`} className={label}>
+          Anything else we should know? <span className="font-normal text-(--muted)">(optional)</span>
+        </label>
+        <textarea id={`${uid}-msg`} name="message" rows={3} className="field resize-y" />
+      </div>
+
+      <div className="mt-5">
+        <label className="flex items-start gap-3 text-[0.85rem] leading-snug text-(--muted)">
+          <input type="checkbox" name="consent" className="mt-0.5 size-[1.05rem] shrink-0 accent-(--accent)" {...aria("consent")} />
+          <span>
+            I agree that {company.brand} may contact me about this enquiry. My details are used only for that purpose, as described in the privacy policy.
+          </span>
+        </label>
+        {error("consent")}
+      </div>
+
+      <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <button
+          type="submit"
+          className="inline-flex items-center gap-2.5 rounded-(--radius) bg-(--accent) px-6 py-3.5 text-[0.95rem] font-semibold text-(--accent-fg) transition-[filter,transform] hover:brightness-110 active:translate-y-px"
+        >
+          Send enquiry <Icon name="arrow-right" size={18} stroke={2} />
+        </button>
+        <p className="text-[0.85rem] text-(--muted)">
+          or call{" "}
+          <a href={company.phoneHref} className="font-semibold text-(--fg) underline decoration-(--line) underline-offset-4 hover:decoration-(--fg)">
+            {company.phoneDisplay}
+          </a>
+        </p>
+      </div>
+    </form>
+  );
+}

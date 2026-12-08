@@ -1,0 +1,82 @@
+# Krish Outdoor Media — website design concepts
+
+Three working homepage concepts for Krish Outdoor Media, the outdoor and transit advertising division of Krish Intratrade Pvt. Ltd.
+They are coded proofs of concept for the client to review, not the final site.
+
+| Page          | What it is                                                                             |
+| ------------- | -------------------------------------------------------------------------------------- |
+| `/`           | Overview for the client: the three concepts side by side, with live previews           |
+| `/concept-1/` | **Prestige** — light, editorial, corporate                                             |
+| `/concept-2/` | **Momentum** — dark, bold, high-impact                                                 |
+| `/concept-3/` | **Navigator** — an interactive media planner (filter → catalogue → media plan → quote) |
+
+Stack: Next.js 16 (App Router, static export), React 19, Tailwind CSS 4, TypeScript.
+
+## Run it locally
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+```
+
+## Put it on a server
+
+```bash
+npm run build      # writes plain HTML / CSS / JS to ./out
+```
+
+Upload the **contents of `out/`** to the web root of any server (Apache, Nginx, cPanel, S3…). No Node.js is needed on the server.
+`krish-design-concepts.zip` is the same export, ready to upload and extract.
+
+Hosting in a sub-folder (for example `https://example.com/krish/`)? Build with a base path:
+
+```powershell
+$env:NEXT_PUBLIC_BASE_PATH = '/krish'; npm run build; $env:NEXT_PUBLIC_BASE_PATH = $null
+```
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/krish npm run build   # in Git Bash add MSYS_NO_PATHCONV=1 in front
+```
+
+The build is hidden from search engines (`noindex` on every page plus `robots.txt`). Add password protection on the server if the link should stay private.
+
+## Where things are
+
+| Path                         | Contents                                                                                           |
+| ---------------------------- | -------------------------------------------------------------------------------------------------- |
+| `src/content/site.ts`        | **All copy and data** (networks, formats, FAQs, offices). Shapes mirror the planned Sanity schemas |
+| `src/app/concept-*/`         | One route per concept; each `layout.tsx` sets that concept's fonts and theme                       |
+| `src/components/c1, c2, c3/` | Sections and interactive pieces of each concept                                                    |
+| `src/components/shared/`     | Quote dialog and form, coverage map, icons, images, mobile action bar, concept switcher            |
+| `src/app/globals.css`        | Brand colour scales, motion rules and the three concept themes                                     |
+| `scripts/build-assets.mjs`   | Builds the logo SVG and image crops from the client's files in `docs/` (`npm run assets`)          |
+| `docs/`                      | Client source material (not in the repository: it includes the confidential rate card)             |
+
+The `docs/` folder is git-ignored on purpose. The site builds without it, because the logo and images it produces are already committed in `public/`. You only need the client files (ask the project lead) to re-run `npm run assets`.
+
+## Content rules these concepts follow
+
+- **No rates anywhere.** Prices exist only in the client's rate card; every path on the site leads to "Request a quotation".
+- Every number shown is an inventory fact from the client's deck or rate card (829 boards, 960 screens, 77 stations, and so on).
+- Left out until the client confirms them: audience and footfall figures, client names, testimonials, "exclusive rights" wording, and transport-authority logos.
+- The logo is used exactly as supplied; on dark backgrounds it sits on a white plate.
+
+## Placeholders to replace before a real launch
+
+- **Images** are crops from the client's deck and rate card ("representative visuals"). Replace the files in `public/images/` with real campaign photography, keeping the same file names.
+- **The enquiry form** validates and shows the full flow but does not send. Connect it to an email service or CRM.
+- **The coverage map** is illustrative: cities are placed by real coordinates, the state outline is simplified.
+- **Inner pages** (network, format, About, Contact) are not built; navigation links jump to sections of the homepage.
+
+## After the client chooses a direction
+
+1. Delete the two unused concepts and the concept switcher (`ConceptBar`).
+2. Build the inner page templates in the chosen style.
+3. Add Sanity and replace `src/content/site.ts` with CMS queries (keep price fields out of the schema).
+4. Connect the enquiry form, WhatsApp number and analytics, and add the privacy policy.
+5. If the site moves to a Node host, re-enable Cache Components in `next.config.ts` (not supported with static export in Next 16.5).
+
+## Notes for developers
+
+- Links between pages are plain `<a>` tags on purpose: the static export's prefetch files do not resolve on a plain static host, and full page loads keep every host happy.
+- `npm run lint` and `npm run format` are set up (ESLint, Prettier at 160 columns).

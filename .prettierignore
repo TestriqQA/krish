@@ -1,0 +1,8 @@
+.next
+out
+node_modules
+package-lock.json
+src/content/images.gen.ts
+next-env.d.ts
+docs
+public

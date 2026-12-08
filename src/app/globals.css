@@ -1,0 +1,353 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ Brand tokens
+   Purple and gold are sampled from the client's own artwork and logo file:
+   purple #693391 · gold #FFC905 · wordmark grey #6D6E71.                        */
+@theme {
+  --color-brand-50: #f8f5fb;
+  --color-brand-100: #efe8f6;
+  --color-brand-200: #dfd1ec;
+  --color-brand-300: #c5addc;
+  --color-brand-400: #a481c6;
+  --color-brand-500: #8658ae;
+  --color-brand-600: #693391;
+  --color-brand-700: #57297a;
+  --color-brand-800: #432060;
+  --color-brand-900: #2e1645;
+  --color-brand-950: #1b0c2b;
+
+  --color-gold-50: #fffbea;
+  --color-gold-100: #fff3c2;
+  --color-gold-200: #ffe685;
+  --color-gold-300: #ffd84a;
+  --color-gold-400: #ffc905;
+  --color-gold-500: #edb500;
+  --color-gold-600: #c99700;
+  --color-gold-700: #9a7200;
+  --color-gold-800: #7a5a00;
+
+  --color-ink-50: #f9f8fa;
+  --color-ink-100: #f2f1f4;
+  --color-ink-200: #e4e2e8;
+  --color-ink-300: #c7c4ce;
+  --color-ink-400: #9794a0;
+  --color-ink-500: #6d6e71;
+  --color-ink-600: #5a5563;
+  --color-ink-700: #403a4a;
+  --color-ink-800: #2b2435;
+  --color-ink-900: #1d1626;
+  --color-ink-950: #120c1a;
+
+  --color-paper: #fbf9f6;
+  --color-night: #120a1c;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --breakpoint-3xl: 112rem;
+}
+
+/* Fonts are set per concept (see each concept's layout.tsx), so resolve them where they are used. */
+@theme inline {
+  --font-display: var(--ff-display), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--ff-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--ff-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background: #fff;
+    color: var(--color-ink-900);
+  }
+  ::selection {
+    background: var(--color-gold-300);
+    color: var(--color-brand-950);
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus, var(--color-brand-600));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  button {
+    cursor: pointer;
+  }
+  dialog {
+    max-width: none;
+    max-height: none;
+  }
+}
+
+/* ------------------------------------------------------------------ Motion
+   One quiet effect, used sparingly: content eases up as it enters the viewport.
+   Pure CSS (scroll-driven); browsers without support simply show the content.
+   Switched off entirely for people who ask for reduced motion.                   */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 42%;
+    }
+    .reveal-fade {
+      animation: reveal-fade linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+    }
+  }
+  .rise {
+    animation: rise 0.9s var(--ease-out-expo) both;
+  }
+  .rise-1 {
+    animation-delay: 0.08s;
+  }
+  .rise-2 {
+    animation-delay: 0.16s;
+  }
+  .rise-3 {
+    animation-delay: 0.24s;
+  }
+  .rise-4 {
+    animation-delay: 0.32s;
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ Shared pieces */
+
+/* Quote dialog — themed by the CSS variables each concept defines on its root element. */
+.quote-dialog {
+  margin: auto;
+  width: min(100% - 1.5rem, 46rem);
+  max-height: min(100dvh - 1.5rem, 54rem);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) * 1.5);
+  background: var(--surface);
+  color: var(--fg);
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 40px 120px -20px rgb(18 10 28 / 0.55);
+}
+.quote-dialog::backdrop {
+  background: rgb(18 10 28 / 0.62);
+  backdrop-filter: blur(6px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .quote-dialog[open] {
+    animation: rise 0.45s var(--ease-out-expo) both;
+  }
+}
+
+.field {
+  width: 100%;
+  border: 1px solid var(--field-line, var(--line));
+  border-radius: var(--radius);
+  background: var(--field-bg);
+  color: var(--fg);
+  padding: 0.7rem 0.85rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.field::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+.field:hover {
+  border-color: var(--field-line-hover, var(--muted));
+}
+.field:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.field[aria-invalid="true"] {
+  border-color: #d92d20;
+}
+select.field {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%239794a0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.8rem center;
+  padding-right: 2.4rem;
+}
+
+/* Horizontal scrollers without a visible scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Map nodes */
+.map-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .map-pulse {
+    animation: pulse-ring 2.8s ease-out infinite;
+  }
+}
+
+/* ------------------------------------------------------------------ Layout helper */
+@layer components {
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 82.5rem;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 40rem) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .wrap {
+      padding-inline: 3rem;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ Concept themes
+   Shared components (quote dialog, form fields, mobile action bar) read these variables,
+   so each concept restyles them without duplicating any markup.                        */
+.theme-c1 {
+  --surface: #ffffff;
+  --fg: var(--color-ink-900);
+  --muted: var(--color-ink-600);
+  --line: var(--color-ink-200);
+  --accent: var(--color-brand-600);
+  --accent-fg: #ffffff;
+  --accent-text: var(--color-brand-600);
+  --radius: 4px;
+  --field-bg: var(--color-paper);
+  --bar-bg: rgb(255 255 255 / 0.94);
+  --focus: var(--color-brand-600);
+  background: var(--color-paper);
+  color: var(--color-ink-900);
+}
+.theme-c2 {
+  --surface: #1c1030;
+  --fg: #ffffff;
+  --muted: #b9a9cc;
+  --line: rgb(255 255 255 / 0.14);
+  --accent: var(--color-gold-400);
+  --accent-fg: var(--color-brand-950);
+  --accent-text: var(--color-gold-400);
+  --radius: 3px;
+  --field-bg: rgb(255 255 255 / 0.05);
+  --field-line: rgb(255 255 255 / 0.2);
+  --field-line-hover: rgb(255 255 255 / 0.4);
+  --bar-bg: rgb(18 10 28 / 0.92);
+  --focus: var(--color-gold-400);
+  background: var(--color-night);
+  color: #ffffff;
+  color-scheme: dark;
+}
+.theme-c3 {
+  --surface: #ffffff;
+  --fg: var(--color-ink-900);
+  --muted: var(--color-ink-600);
+  --line: var(--color-ink-200);
+  --accent: var(--color-brand-600);
+  --accent-fg: #ffffff;
+  --accent-text: var(--color-brand-600);
+  --radius: 12px;
+  --field-bg: var(--color-ink-50);
+  --bar-bg: rgb(255 255 255 / 0.94);
+  --focus: var(--color-brand-600);
+  background: #fafafc;
+  color: var(--color-ink-900);
+}
+
+/* ------------------------------------------------------------------ Concept 2 — "Momentum" type and shapes */
+.theme-c2 .display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.012em;
+}
+.theme-c2 .label {
+  font-weight: 600;
+  font-stretch: 112%;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.74rem;
+  line-height: 1.2;
+}
+/* Chamfered corners, echoing the diagonal cuts of the brand's presentation material. */
+.cut {
+  clip-path: polygon(0 0, calc(100% - var(--cut, 14px)) 0, 100% var(--cut, 14px), 100% 100%, var(--cut, 14px) 100%, 0 calc(100% - var(--cut, 14px)));
+}
+.cut-tr {
+  clip-path: polygon(0 0, calc(100% - var(--cut, 18px)) 0, 100% var(--cut, 18px), 100% 100%, 0 100%);
+}
+/* clip-path hides normal outlines, so clipped controls show an inner focus ring instead */
+.cut:focus-visible,
+.cut-tr:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 3px var(--focus-inner, #ffffff);
+}
+.slant {
+  clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%);
+}

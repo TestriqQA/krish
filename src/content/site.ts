@@ -1,0 +1,732 @@
+/**
+ * All copy and data for the design concepts, in one typed file.
+ *
+ * Every fact here comes from the client's questionnaire, company deck and 2026–27 rate card.
+ * Deliberately left out until the client confirms them: prices (never shown publicly),
+ * audience / footfall numbers, client names and testimonials.
+ *
+ * The shapes below mirror the document types planned for Sanity (network, mediaFormat, faq…),
+ * so moving to the CMS later is a data-source swap, not a redesign.
+ */
+import type { ImageName } from "./images.gen";
+
+/* ------------------------------------------------------------------ Company */
+
+export const company = {
+  legalName: "Krish Intratrade Pvt. Ltd.",
+  brand: "Krish Outdoor Media",
+  short: "KIPL",
+  tagline: "People. Places. Possibilities.",
+  founded: 2012,
+  team: "90+",
+  phoneDisplay: "+91 98500 99958",
+  phoneHref: "tel:+919850099958",
+  whatsapp: "919850099958",
+  email: "contactus@kiploutdoormedia.com",
+  offices: [
+    {
+      label: "Head office",
+      city: "Chhatrapati Sambhajinagar",
+      lines: ["Plot No. 25, 2nd Floor, #5 Saisakha", "Shardashram Colony", "Chh. Sambhajinagar 431001"],
+    },
+    {
+      label: "Mumbai office",
+      city: "Mumbai",
+      lines: ["177, Prem Kutir, Ground Floor", "Babu Bhai Chinai Road, near Yogkshema (LIC) Building", "Nariman Point, Mumbai 400021"],
+    },
+  ],
+  social: ["LinkedIn", "Instagram", "Facebook"],
+  disclaimer: "Media rights and availability are subject to the applicable authorisation/agreement and inventory status.",
+} as const;
+
+export const whatsappLink = (text = "Hello Krish Outdoor Media, I would like to enquire about advertising.") =>
+  `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(text)}`;
+
+export const nav = [
+  { label: "Media network", href: "#network" },
+  { label: "Formats", href: "#formats" },
+  { label: "Coverage", href: "#coverage" },
+  { label: "About", href: "#about" },
+  { label: "FAQ", href: "#faq" },
+  { label: "Contact", href: "#contact" },
+] as const;
+
+/* ------------------------------------------------------------------ Media network */
+
+export type NetworkId = "msrtc" | "central-railway" | "western-railway" | "nmmt" | "nagpur-metro";
+export type Mode = "Bus" | "Train" | "Metro";
+
+export type Network = {
+  id: NetworkId;
+  name: string;
+  fullName: string;
+  mode: Mode;
+  region: string;
+  headline: string;
+  blurb: string;
+  facts: readonly (readonly [label: string, value: string])[];
+  image: ImageName;
+  imageAlt: string;
+  /** One lead picture and two supporting ones, for richer network panels. */
+  gallery: readonly (readonly [image: ImageName, alt: string])[];
+};
+
+export const networks: readonly Network[] = [
+  {
+    id: "msrtc",
+    name: "MSRTC",
+    fullName: "Maharashtra State Road Transport Corporation",
+    mode: "Bus",
+    region: "Statewide",
+    headline: "Statewide bus-station and bus media",
+    blurb: "Reach travellers at major and district bus stations across Maharashtra, and on board MSRTC buses on routes throughout the state.",
+    facts: [
+      ["Coverage", "Major and district bus stations, statewide"],
+      ["On board", "Grab handles on all routes"],
+      ["Formats", "3 available · 6 coming soon"],
+    ],
+    image: "real-bus-stand",
+    imageAlt: "Branding across the front of an MSRTC bus station",
+    gallery: [
+      ["msrtc-bus-stand", "An MSRTC bus beside a digital advertising display at a bus station"],
+      ["real-bus-stand", "Signboard branding across an MSRTC bus station"],
+      ["real-grab-handles", "Branded grab handles inside an MSRTC bus"],
+    ],
+  },
+  {
+    id: "central-railway",
+    name: "Central Railway",
+    fullName: "Central Railway — Mumbai suburban",
+    mode: "Train",
+    region: "Mumbai suburban",
+    headline: "AC and non-AC local train branding",
+    blurb: "Put your brand on Mumbai's local trains along the CSMT–Kalyan, Kasara and Karjat corridors — about 121 km of daily commuter traffic.",
+    facts: [
+      ["Trains", "5 non-AC locals · 1 AC local"],
+      ["Corridor", "CSMT–Kalyan, Kasara and Karjat (≈ 121 km)"],
+      ["AC local", "14–15 runs every day"],
+    ],
+    image: "cr-local-train",
+    imageAlt: "A Central Railway local train at a Mumbai platform",
+    gallery: [
+      ["csmt-train", "A local train at Mumbai CSMT"],
+      ["cr-below-window-wrap", "Below-window advertising wrap on a local train"],
+      ["cr-ac-interior", "Interior side panels and route-map branding in an AC local"],
+    ],
+  },
+  {
+    id: "western-railway",
+    name: "Western Railway",
+    fullName: "Western Railway — Mumbai to Surat",
+    mode: "Train",
+    region: "Mumbai – Surat",
+    headline: "Train wraps, in-train screens and station displays",
+    blurb: "Exterior train wraps, 960 screens inside local trains, and digital displays at ticket counters in 77 stations from Mumbai to Surat.",
+    facts: [
+      ["Train wraps", "15 non-AC locals"],
+      ["In-train screens", "960 (20 trains × 48 screens)"],
+      ["Station displays", "77 stations, Mumbai to Surat"],
+    ],
+    image: "ddis-ticket-counters",
+    imageAlt: "Digital advertising screens above Western Railway ticket counters",
+    gallery: [
+      ["ddis-ticket-counters", "Digital displays above Western Railway ticket counters"],
+      ["in-train-screen", "A digital screen inside a local train"],
+      ["wr-ac-local", "A Western Railway local train at a platform"],
+    ],
+  },
+  {
+    id: "nmmt",
+    name: "N.M.M.T.",
+    fullName: "Navi Mumbai Municipal Transport",
+    mode: "Bus",
+    region: "Navi Mumbai · Mumbai · Thane",
+    headline: "Bus exterior and interior branding",
+    blurb: "150 buses covering Navi Mumbai and key routes into Mumbai, Thane and Borivali — outside the bus and inside the journey.",
+    facts: [
+      ["Fleet", "150 buses"],
+      ["Routes", "Navi Mumbai, Mumbai, Thane and Borivali"],
+      ["Inside the bus", "Grab handles, seat backs, window-top panels"],
+    ],
+    image: "nmmt-bus-exterior",
+    imageAlt: "An N.M.M.T. bus with a full exterior wrap",
+    gallery: [
+      ["nmmt-bus-exterior", "An N.M.M.T. bus with a full exterior wrap"],
+      ["nmmt-seat-back", "Seat-back advertising inside a bus"],
+      ["nmmt-window-top", "Window-top advertising panels inside a bus"],
+    ],
+  },
+  {
+    id: "nagpur-metro",
+    name: "Nagpur Metro",
+    fullName: "Nagpur Metro",
+    mode: "Metro",
+    region: "Nagpur",
+    headline: "Illuminated sign boards",
+    blurb: "829 backlit boards on platforms and concourses in 36 metro stations — about 37,350 sq ft of advertising area.",
+    facts: [
+      ["Boards", "829 illuminated sign boards"],
+      ["Stations", "36 metro stations"],
+      ["Sizes", "8 × 6 ft (platform) · 8 × 5 ft (concourse)"],
+    ],
+    image: "nagpur-metro-platform",
+    imageAlt: "An illuminated advertising board on a Nagpur Metro platform",
+    gallery: [
+      ["nagpur-metro-platform", "An illuminated board on a Nagpur Metro platform"],
+      ["nagpur-staircase", "An illuminated board in a metro concourse"],
+      ["nagpur-platform-boards", "Illuminated boards along a metro platform"],
+    ],
+  },
+] as const;
+
+export const networkById = (id: NetworkId) => networks.find((n) => n.id === id)!;
+
+/* ------------------------------------------------------------------ Formats */
+
+export type FormatKind = "Static" | "Digital" | "Wrap";
+export type Placement = "Station" | "Exterior" | "Interior";
+export type Region = "statewide" | "mumbai" | "navi-mumbai" | "nagpur" | "surat-corridor";
+
+export type MediaFormat = {
+  id: string;
+  network: NetworkId;
+  name: string;
+  short: string;
+  kind: FormatKind;
+  placement: Placement;
+  regions: readonly Region[];
+  summary: string;
+  /** Headline number for cards and tables, e.g. "960 screens". */
+  scale: string;
+  specs: readonly (readonly [label: string, value: string])[];
+  image: ImageName;
+  imageAlt: string;
+  status: "available" | "coming-soon";
+};
+
+export const formats: readonly MediaFormat[] = [
+  /* MSRTC */
+  {
+    id: "msrtc-bus-stand-branding",
+    network: "msrtc",
+    name: "Bus-stand branding and signboards",
+    short: "Bus-stand signboards",
+    kind: "Static",
+    placement: "Station",
+    regions: ["statewide"],
+    summary: "High-visibility branding at major and district bus stations across Maharashtra.",
+    scale: "Statewide",
+    specs: [
+      ["Locations", "Major and district bus stations"],
+      ["Minimum booking", "500 sq ft at one station, 1 month"],
+      ["Artwork", "Supplied to our specification"],
+    ],
+    image: "real-bus-stand",
+    imageAlt: "Signboard branding across an MSRTC bus station",
+    status: "available",
+  },
+  {
+    id: "msrtc-digital-led",
+    network: "msrtc",
+    name: "Digital LED hoardings at bus stands",
+    short: "Digital LED hoardings",
+    kind: "Digital",
+    placement: "Station",
+    regions: ["statewide"],
+    summary: "High-impact digital displays at prominent MSRTC bus stations, with flexible spot options.",
+    scale: "10-sec spots",
+    specs: [
+      ["Spot length", "10 seconds"],
+      ["File format", "MP4"],
+      ["Spots", "Multiple options to suit the campaign"],
+    ],
+    image: "real-led-hoarding",
+    imageAlt: "A digital LED hoarding at an MSRTC bus stand",
+    status: "available",
+  },
+  {
+    id: "msrtc-grab-handles",
+    network: "msrtc",
+    name: "Bus grab handles",
+    short: "Grab handles",
+    kind: "Static",
+    placement: "Interior",
+    regions: ["statewide"],
+    summary: "Direct engagement with daily passengers on MSRTC buses, on routes all across Maharashtra.",
+    scale: "12 per bus",
+    specs: [
+      ["Per bus", "12 handles"],
+      ["Minimum booking", "5 buses per depot"],
+      ["Routes", "All routes across Maharashtra"],
+    ],
+    image: "real-grab-handles",
+    imageAlt: "Branded grab handles inside an MSRTC bus",
+    status: "available",
+  },
+  /* Central Railway */
+  {
+    id: "cr-non-ac-wrap",
+    network: "central-railway",
+    name: "Non-AC local train wrap",
+    short: "Non-AC train wrap",
+    kind: "Wrap",
+    placement: "Exterior",
+    regions: ["mumbai"],
+    summary: "Below-window exterior branding that travels Mumbai's Central Railway suburban network all day.",
+    scale: "5 trains",
+    specs: [
+      ["Trains", "5 non-AC locals"],
+      ["Area", "Below-window exterior wrap"],
+      ["Booking", "Monthly"],
+    ],
+    image: "cr-local-train",
+    imageAlt: "A Central Railway local train at a Mumbai platform",
+    status: "available",
+  },
+  {
+    id: "cr-ac-local",
+    network: "central-railway",
+    name: "AC local: exterior and interior",
+    short: "AC local branding",
+    kind: "Wrap",
+    placement: "Exterior",
+    regions: ["mumbai"],
+    summary: "360° visibility on an AC local — full exterior wrap, interior side panels and route-map branding.",
+    scale: "≈ 121 km",
+    specs: [
+      ["Train", "AC local, 12 / 15 coaches"],
+      ["Route", "CSMT–Kalyan, Kasara, Karjat"],
+      ["Options", "Exterior, interior or both"],
+    ],
+    image: "cr-ac-exterior-wrap",
+    imageAlt: "Full exterior advertising wrap on an AC local train",
+    status: "available",
+  },
+  /* Western Railway */
+  {
+    id: "wr-non-ac-wrap",
+    network: "western-railway",
+    name: "Non-AC local train wrap",
+    short: "Non-AC train wrap",
+    kind: "Wrap",
+    placement: "Exterior",
+    regions: ["mumbai"],
+    summary: "Below-window exterior branding across Mumbai's busy Western suburban routes.",
+    scale: "15 trains",
+    specs: [
+      ["Trains", "15 non-AC locals"],
+      ["Area", "Below-window exterior wrap"],
+      ["Booking", "Monthly"],
+    ],
+    image: "wr-ac-local",
+    imageAlt: "A Western Railway local train at a platform",
+    status: "available",
+  },
+  {
+    id: "wr-in-train-screens",
+    network: "western-railway",
+    name: "Digital screens inside trains",
+    short: "In-train screens",
+    kind: "Digital",
+    placement: "Interior",
+    regions: ["mumbai"],
+    summary: "27-inch screens inside non-AC locals, playing 10-second spots to a seated, attentive audience.",
+    scale: "960 screens",
+    specs: [
+      ["Screens", "960 (20 trains × 48)"],
+      ["Screen", "27-inch LCD"],
+      ["Spot / loop", "10 seconds in a 6-minute loop"],
+    ],
+    image: "in-train-screen",
+    imageAlt: "A digital advertising screen inside a Mumbai local train",
+    status: "available",
+  },
+  {
+    id: "wr-station-displays",
+    network: "western-railway",
+    name: "Station digital displays (DDIS)",
+    short: "Station displays",
+    kind: "Digital",
+    placement: "Station",
+    regions: ["mumbai", "surat-corridor"],
+    summary: "32-inch displays at ticket counters across 77 Western Railway stations, from Mumbai to Surat.",
+    scale: "77 stations",
+    specs: [
+      ["Stations", "77, Mumbai to Surat"],
+      ["Screen", "32-inch LCD at UTS / PRS / UCP counters"],
+      ["Spot length", "10 seconds"],
+    ],
+    image: "ddis-ticket-counters",
+    imageAlt: "Digital displays above railway ticket counters",
+    status: "available",
+  },
+  /* N.M.M.T. */
+  {
+    id: "nmmt-exterior-wrap",
+    network: "nmmt",
+    name: "Bus exterior full wrap",
+    short: "Bus full wrap",
+    kind: "Wrap",
+    placement: "Exterior",
+    regions: ["navi-mumbai", "mumbai"],
+    summary: "A complete exterior wrap on N.M.M.T. buses across Navi Mumbai and key routes into the city.",
+    scale: "150 buses",
+    specs: [
+      ["Fleet", "150 buses"],
+      ["Minimum booking", "5 buses per depot"],
+      ["Routes", "Navi Mumbai, Mumbai, Thane, Borivali"],
+    ],
+    image: "nmmt-bus-exterior",
+    imageAlt: "An N.M.M.T. bus with a full exterior advertising wrap",
+    status: "available",
+  },
+  {
+    id: "nmmt-interior",
+    network: "nmmt",
+    name: "Bus interior branding",
+    short: "Bus interior",
+    kind: "Static",
+    placement: "Interior",
+    regions: ["navi-mumbai", "mumbai"],
+    summary: "Grab handles, seat backs and window-top panels that stay with passengers for the whole journey.",
+    scale: "3 touchpoints",
+    specs: [
+      ["Touchpoints", "Grab handles, seat backs, window top"],
+      ["Minimum booking", "5 buses per depot"],
+      ["Fleet", "150 buses"],
+    ],
+    image: "nmmt-seat-back",
+    imageAlt: "Seat-back advertising panels inside an N.M.M.T. bus",
+    status: "available",
+  },
+  /* Nagpur Metro */
+  {
+    id: "nagpur-platform-boards",
+    network: "nagpur-metro",
+    name: "Illuminated platform boards",
+    short: "Platform boards",
+    kind: "Static",
+    placement: "Station",
+    regions: ["nagpur"],
+    summary: "Backlit 8 × 6 ft boards on Nagpur Metro platforms, where passengers wait for every train.",
+    scale: "8 × 6 ft",
+    specs: [
+      ["Size", "8 × 6 ft (48 sq ft)"],
+      ["Station grades", "SP, A, B and C"],
+      ["Print", "Translit / eco-translit, backlit"],
+    ],
+    image: "nagpur-platform-boards",
+    imageAlt: "Illuminated advertising boards on a Nagpur Metro platform",
+    status: "available",
+  },
+  {
+    id: "nagpur-concourse-boards",
+    network: "nagpur-metro",
+    name: "Illuminated concourse boards",
+    short: "Concourse boards",
+    kind: "Static",
+    placement: "Station",
+    regions: ["nagpur"],
+    summary: "Backlit 8 × 5 ft boards in concourses, staircases and entry–exit areas of 36 metro stations.",
+    scale: "8 × 5 ft",
+    specs: [
+      ["Size", "8 × 5 ft (40 sq ft)"],
+      ["Network", "829 boards in 36 stations"],
+      ["Print", "Translit / eco-translit, backlit"],
+    ],
+    image: "nagpur-staircase",
+    imageAlt: "An illuminated advertising board in a Nagpur Metro concourse",
+    status: "available",
+  },
+  /* MSRTC — announced, not yet on sale */
+  {
+    id: "msrtc-hoardings",
+    network: "msrtc",
+    name: "Traditional hoardings",
+    short: "Hoardings",
+    kind: "Static",
+    placement: "Station",
+    regions: ["statewide"],
+    summary: "Large-format hoardings at MSRTC bus stations.",
+    scale: "Coming soon",
+    specs: [],
+    image: "hoarding",
+    imageAlt: "A large hoarding at a bus station",
+    status: "coming-soon",
+  },
+  {
+    id: "msrtc-glow-signs",
+    network: "msrtc",
+    name: "Glow sign boards",
+    short: "Glow signs",
+    kind: "Static",
+    placement: "Station",
+    regions: ["statewide"],
+    summary: "Backlit boards inside bus-station waiting areas.",
+    scale: "Coming soon",
+    specs: [],
+    image: "glow-sign",
+    imageAlt: "A glow sign board inside a bus station",
+    status: "coming-soon",
+  },
+  {
+    id: "msrtc-bus-wrap",
+    network: "msrtc",
+    name: "Bus full wrap",
+    short: "Bus full wrap",
+    kind: "Wrap",
+    placement: "Exterior",
+    regions: ["statewide"],
+    summary: "Full exterior wraps on MSRTC buses.",
+    scale: "Coming soon",
+    specs: [],
+    image: "bus-full-wrap",
+    imageAlt: "An MSRTC bus with a full exterior wrap",
+    status: "coming-soon",
+  },
+  {
+    id: "msrtc-electronic-media",
+    network: "msrtc",
+    name: "Electronic media",
+    short: "Electronic media",
+    kind: "Digital",
+    placement: "Station",
+    regions: ["statewide"],
+    summary: "Digital screens inside bus stations.",
+    scale: "Coming soon",
+    specs: [],
+    image: "electronic-media",
+    imageAlt: "A digital screen inside a bus station",
+    status: "coming-soon",
+  },
+  {
+    id: "msrtc-av-announcements",
+    network: "msrtc",
+    name: "Audio / visual announcement systems",
+    short: "AV announcements",
+    kind: "Digital",
+    placement: "Station",
+    regions: ["statewide"],
+    summary: "Sponsored announcement systems at bus terminals.",
+    scale: "Coming soon",
+    specs: [],
+    image: "av-announcement",
+    imageAlt: "A display totem at a bus terminus",
+    status: "coming-soon",
+  },
+  {
+    id: "msrtc-in-bus-led",
+    network: "msrtc",
+    name: "In-bus LED displays",
+    short: "In-bus LED",
+    kind: "Digital",
+    placement: "Interior",
+    regions: ["statewide"],
+    summary: "LED screens on board MSRTC buses.",
+    scale: "Coming soon",
+    specs: [],
+    image: "in-bus-led",
+    imageAlt: "An LED display inside a bus",
+    status: "coming-soon",
+  },
+] as const;
+
+export const liveFormats = formats.filter((f) => f.status === "available");
+export const upcomingFormats = formats.filter((f) => f.status === "coming-soon");
+export const formatsFor = (id: NetworkId) => formats.filter((f) => f.network === id);
+
+/* ------------------------------------------------------------------ Numbers (inventory facts only) */
+
+export const stats = [
+  { value: "5", label: "transit networks", detail: "Road, rail and metro" },
+  { value: "21", label: "local trains to brand", detail: "Central and Western lines" },
+  { value: "960", label: "screens inside trains", detail: "Western Railway locals" },
+  { value: "77", label: "stations with digital displays", detail: "Mumbai to Surat" },
+  { value: "829", label: "illuminated metro boards", detail: "36 Nagpur Metro stations" },
+  { value: "150", label: "N.M.M.T. buses", detail: "Navi Mumbai, Mumbai, Thane" },
+] as const;
+
+/* ------------------------------------------------------------------ Why Krish */
+
+export const strengths = [
+  {
+    title: "Authorised media access",
+    text: "Advertising media across major transit networks, handled by one team from the first call to the last day of the campaign.*",
+  },
+  {
+    title: "Road + rail",
+    text: "Bus stations, buses, local trains and metro stations planned together, so your budget follows the commuter rather than the contract.",
+  },
+  {
+    title: "Traditional + digital",
+    text: "Static boards, full wraps and digital screens in one media ecosystem — mix formats without juggling suppliers.",
+  },
+  {
+    title: "Statewide execution",
+    text: "Backed by KIPL's on-ground infrastructure and 90+ professionals working across Maharashtra.",
+  },
+  {
+    title: "End-to-end capability",
+    text: "Planning, execution, monitoring and maintenance all sit with us, so one partner is accountable for the result.",
+  },
+] as const;
+
+export const journey = [
+  { title: "Awareness", text: "at transit points" },
+  { title: "High visibility", text: "across journeys" },
+  { title: "Stronger brand impact", text: "through repetition" },
+  { title: "Lasting recall", text: "in people's minds" },
+] as const;
+
+export const process = [
+  {
+    title: "Share your brief",
+    text: "Tell us the markets, audience and dates you have in mind. A short call or a WhatsApp message is enough to start.",
+  },
+  {
+    title: "Get a media plan",
+    text: "We recommend networks, formats and locations, and send a customised quotation for your campaign.",
+  },
+  {
+    title: "Production and approvals",
+    text: "Artwork checks, printing, mounting and installation — plus the transport authority's approval of your creative.",
+  },
+  {
+    title: "Go live, stay visible",
+    text: "Your campaign goes up on schedule and our team monitors and maintains it until the last day.",
+  },
+] as const;
+
+export const sectors = [
+  "FMCG",
+  "Banking and finance",
+  "Real estate",
+  "Education",
+  "Government and public sector",
+  "Regional and national brands",
+  "Media and advertising agencies",
+] as const;
+
+/* ------------------------------------------------------------------ About / divisions */
+
+export const about = {
+  lead: "Krish Intratrade Pvt. Ltd. is a Maharashtra-based technology, infrastructure and media company, incorporated in 2012.",
+  body: "For more than a decade KIPL has delivered large-scale projects for government and public-sector organisations. Krish Outdoor Media is its dedicated outdoor and transit advertising division, built on the same statewide execution capability.",
+  facts: [
+    ["2012", "Established"],
+    ["90+", "Dedicated professionals"],
+    ["2", "Offices: Chh. Sambhajinagar and Mumbai"],
+    ["Statewide", "Execution capability"],
+  ],
+} as const;
+
+export const divisions = [
+  {
+    title: "Media and advertising",
+    items: ["Transit and outdoor media", "Digital out-of-home", "MSRTC, railway, bus and metro advertising"],
+    current: true,
+  },
+  { title: "Government technology", items: ["e-Challan systems", "Cyber forensic lab", "Aadhaar services"], current: false },
+  { title: "Digital infrastructure", items: ["Variable messaging systems", "IT and ICT infrastructure", "Digital systems"], current: false },
+  { title: "Statewide operations", items: ["Citizen facilitation centres", "Third-party audits", "Training and field support"], current: false },
+] as const;
+
+/* ------------------------------------------------------------------ FAQ (no prices, by design) */
+
+export const faqs = [
+  {
+    q: "Which advertising media do you offer?",
+    a: "Transit and outdoor media on five networks: MSRTC bus stations and buses across Maharashtra, Central Railway and Western Railway local trains and stations, N.M.M.T. buses in Navi Mumbai, and illuminated boards in Nagpur Metro stations. Formats include signboards, train and bus wraps, interior branding and digital screens.",
+  },
+  {
+    q: "Where is your media located?",
+    a: "MSRTC media covers major and district bus stations statewide. Central Railway branding runs on the CSMT–Kalyan, Kasara and Karjat corridors. Western Railway media covers Mumbai's western suburbs, with station displays in 77 stations up to Surat. N.M.M.T. buses serve Navi Mumbai, Mumbai, Thane and Borivali, and our metro boards are in 36 Nagpur Metro stations.",
+  },
+  {
+    q: "How is pricing worked out?",
+    a: "Rates depend on the network, the format, the location category, how long you book and how many units you take. Share your brief and our sales team will send a quotation built for your campaign.",
+  },
+  {
+    q: "What is the minimum booking?",
+    a: "Most media is booked for a minimum of one month, subject to availability. Some formats also have a minimum quantity — for example 500 sq ft at a single bus station, or five buses per depot for bus branding.",
+  },
+  {
+    q: "What do you need from us for the creative?",
+    a: "Approved artwork in the size and format of the media you book. Digital screens run 10-second spots supplied as MP4 files. We share an exact specification sheet with every quotation.",
+  },
+  {
+    q: "Do you handle printing and installation?",
+    a: "Yes. Printing, mounting and installation are arranged by our team and quoted alongside the media, and we monitor and maintain the display for the length of the campaign.",
+  },
+  {
+    q: "Does my advertisement need approval?",
+    a: "Yes. All advertisements are subject to the guidelines and permissions of the respective transport authority. We guide you through that approval before the campaign goes live.",
+  },
+] as const;
+
+/* ------------------------------------------------------------------ Coverage map */
+
+export type City = {
+  id: string;
+  name: string;
+  lon: number;
+  lat: number;
+  networks: readonly NetworkId[];
+  /** Label placement relative to the dot. */
+  label?: "left" | "right" | "top" | "bottom";
+  /** Different placement on phones, where the map is small and edge labels would be cut off. */
+  labelPhone?: "left" | "right" | "top" | "bottom";
+  major?: boolean;
+};
+
+export const cities: readonly City[] = [
+  {
+    id: "mumbai",
+    name: "Mumbai",
+    lon: 72.88,
+    lat: 19.07,
+    networks: ["msrtc", "central-railway", "western-railway", "nmmt"],
+    label: "left",
+    labelPhone: "bottom",
+    major: true,
+  },
+  { id: "navi-mumbai", name: "Navi Mumbai", lon: 73.1, lat: 18.9, networks: ["msrtc", "nmmt"], label: "bottom" },
+  { id: "thane", name: "Thane · Kalyan", lon: 73.12, lat: 19.28, networks: ["msrtc", "central-railway", "nmmt"], label: "right" },
+  { id: "pune", name: "Pune", lon: 73.86, lat: 18.52, networks: ["msrtc"], label: "right", major: true },
+  { id: "nashik", name: "Nashik", lon: 73.79, lat: 20.0, networks: ["msrtc"], label: "right", major: true },
+  { id: "sambhajinagar", name: "Chh. Sambhajinagar", lon: 75.34, lat: 19.88, networks: ["msrtc"], label: "top", major: true },
+  { id: "nagpur", name: "Nagpur", lon: 79.09, lat: 21.15, networks: ["msrtc", "nagpur-metro"], label: "bottom", major: true },
+  { id: "kolhapur", name: "Kolhapur", lon: 74.24, lat: 16.7, networks: ["msrtc"], label: "right", major: true },
+  { id: "solapur", name: "Solapur", lon: 75.91, lat: 17.66, networks: ["msrtc"], label: "right", major: true },
+  { id: "amravati", name: "Amravati", lon: 77.75, lat: 20.93, networks: ["msrtc"], label: "bottom", major: true },
+  { id: "nanded", name: "Nanded", lon: 77.32, lat: 19.15, networks: ["msrtc"], label: "right" },
+  { id: "jalgaon", name: "Jalgaon", lon: 75.57, lat: 21.0, networks: ["msrtc"], label: "top" },
+  { id: "latur", name: "Latur", lon: 76.57, lat: 18.4, networks: ["msrtc"], label: "right" },
+  { id: "ratnagiri", name: "Ratnagiri", lon: 73.3, lat: 16.99, networks: ["msrtc"], label: "right" },
+  { id: "chandrapur", name: "Chandrapur", lon: 79.3, lat: 19.95, networks: ["msrtc"], label: "left" },
+  { id: "ahilyanagar", name: "Ahilyanagar", lon: 74.74, lat: 19.09, networks: ["msrtc"], label: "right" },
+  { id: "satara", name: "Satara", lon: 74.0, lat: 17.69, networks: ["msrtc"], label: "right" },
+  { id: "akola", name: "Akola", lon: 77.0, lat: 20.71, networks: ["msrtc"], label: "bottom" },
+  { id: "dhule", name: "Dhule", lon: 74.78, lat: 20.9, networks: ["msrtc"], label: "top" },
+] as const;
+
+export const coverage: readonly { network: NetworkId; where: string }[] = [
+  { network: "msrtc", where: "Major and district bus stations across all of Maharashtra" },
+  { network: "central-railway", where: "Mumbai CSMT to Kalyan, Kasara and Karjat" },
+  { network: "western-railway", where: "Mumbai's western suburbs, and 77 stations up to Surat" },
+  { network: "nmmt", where: "Navi Mumbai, with routes into Mumbai, Thane and Borivali" },
+  { network: "nagpur-metro", where: "36 metro stations across Nagpur" },
+];
+
+/* ------------------------------------------------------------------ Gallery */
+
+export const gallery: readonly { image: ImageName; alt: string; format: string; network: string }[] = [
+  { image: "nmmt-bus-exterior", alt: "A fully wrapped N.M.M.T. bus", format: "Bus full wrap", network: "N.M.M.T." },
+  { image: "in-train-screen", alt: "A digital screen inside a local train", format: "In-train screens", network: "Western Railway" },
+  { image: "real-pillar-branding", alt: "Pillar branding inside an MSRTC bus station", format: "Bus-stand branding", network: "MSRTC" },
+  { image: "nagpur-metro-platform", alt: "A backlit board on a metro platform", format: "Platform boards", network: "Nagpur Metro" },
+  { image: "ddis-ticket-counters", alt: "Displays above railway ticket counters", format: "Station displays", network: "Western Railway" },
+  { image: "cr-ac-exterior-wrap", alt: "A fully wrapped AC local train", format: "AC local wrap", network: "Central Railway" },
+  { image: "real-led-hoarding", alt: "A digital LED hoarding at a bus stand", format: "Digital LED hoarding", network: "MSRTC" },
+  { image: "nmmt-window-top", alt: "Window-top advertising panels inside a bus", format: "Bus interior", network: "N.M.M.T." },
+];
