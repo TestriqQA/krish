@@ -16,7 +16,7 @@ import {
   whatsappLink,
 } from "@/content/site";
 import type { ImageName } from "@/content/images.gen";
-import { cx } from "@/lib/site";
+import { cx, pageHref } from "@/lib/site";
 import { Icon, type IconName } from "@/components/shared/Icon";
 import { Img, Logo } from "@/components/shared/Img";
 import { MaharashtraMap } from "@/components/shared/MaharashtraMap";
@@ -26,7 +26,7 @@ import { Panels } from "./Panels";
 
 /* ------------------------------------------------------------------ Small shared pieces */
 
-function Kicker({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
+export function Kicker({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
   return (
     <p className={cx("label flex items-center gap-3", dark ? "text-brand-900" : "text-gold-400")}>
       <span className={cx("h-[2px] w-8", dark ? "bg-brand-900" : "bg-gold-400")} aria-hidden="true" />
@@ -35,7 +35,7 @@ function Kicker({ children, dark = false }: { children: ReactNode; dark?: boolea
   );
 }
 
-function SectionHead({ kicker, title, children }: { kicker: string; title: ReactNode; children?: ReactNode }) {
+export function SectionHead({ kicker, title, children }: { kicker: string; title: ReactNode; children?: ReactNode }) {
   return (
     <div className="grid gap-x-12 gap-y-6 lg:grid-cols-12">
       <div className="lg:col-span-8">
@@ -48,7 +48,7 @@ function SectionHead({ kicker, title, children }: { kicker: string; title: React
 }
 
 const MODE_ICON = { Bus: "bus", Train: "train", Metro: "metro" } as const;
-const primaryBtn =
+export const primaryBtn =
   "cut label inline-flex items-center gap-3 bg-gold-400 px-7 py-[1.15rem] text-[0.82rem] text-brand-950 transition-colors [--cut:12px] [--focus-inner:var(--color-brand-950)] hover:bg-gold-300";
 
 /* ------------------------------------------------------------------ Hero */
@@ -430,6 +430,14 @@ export function About() {
               </div>
             ))}
           </dl>
+          <p className="mt-8 flex flex-wrap gap-x-7 gap-y-3">
+            <a href={pageHref(2, "about")} className="label inline-flex items-center gap-2 text-gold-400 hover:text-gold-300">
+              More about us <Icon name="arrow-right" size={15} stroke={2.2} />
+            </a>
+            <a href={pageHref(2, "team")} className="label inline-flex items-center gap-2 text-gold-400 hover:text-gold-300">
+              Meet the team <Icon name="arrow-right" size={15} stroke={2.2} />
+            </a>
+          </p>
         </div>
 
         <div className="lg:col-span-6">
@@ -592,7 +600,7 @@ export function Footer() {
           <ul className="mt-4 space-y-2.5 text-[0.98rem] text-white/80">
             {networks.map((n) => (
               <li key={n.id}>
-                <a href="#network" className="hover:text-gold-400">
+                <a href={pageHref(2, "", "network")} className="hover:text-gold-400">
                   {n.name}
                 </a>
               </li>
@@ -604,12 +612,12 @@ export function Footer() {
           <p className="label text-white/60">Company</p>
           <ul className="mt-4 space-y-2.5 text-[0.98rem] text-white/80">
             {[
-              ["About KIPL", "#about"],
-              ["Business divisions", "#about"],
-              ["What's available", "#formats"],
-              ["Coverage", "#coverage"],
-              ["FAQ", "#faq"],
-              ["Request a quotation", "#contact"],
+              ["About KIPL", pageHref(2, "about")],
+              ["Our team", pageHref(2, "team")],
+              ["Business divisions", pageHref(2, "about", "divisions")],
+              ["What's available", pageHref(2, "", "formats")],
+              ["FAQ", pageHref(2, "", "faq")],
+              ["Contact us", pageHref(2, "contact")],
             ].map(([label, href]) => (
               <li key={label}>
                 <a href={href} className="hover:text-gold-400">

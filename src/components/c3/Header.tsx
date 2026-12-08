@@ -1,15 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { company, nav, whatsappLink } from "@/content/site";
-import { cx } from "@/lib/site";
+import { company, whatsappLink } from "@/content/site";
+import { cx, pageHref } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
 import { Logo } from "@/components/shared/Img";
+import { useNav } from "@/components/shared/useNav";
 import { QuoteButton, useQuote } from "@/components/shared/Quote";
 import { usePlanner } from "./Planner";
 import { btnPrimary } from "./ui";
 
 export function Header() {
+  const { items, home } = useNav(3);
   const [open, setOpen] = useState(false);
   const { plan } = usePlanner();
   const quote = useQuote();
@@ -27,16 +29,20 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-ink-200/80 bg-white/90 backdrop-blur-md">
       <div className="wrap flex h-[4.5rem] items-center justify-between gap-4 lg:h-20">
-        <a href="#top" className="shrink-0" aria-label={`${company.brand} — home`}>
+        <a href={home} className="shrink-0" aria-label={`${company.brand} — home`}>
           <Logo className="h-11 w-auto lg:h-[3.25rem]" />
         </a>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
-          {nav.map((item) => (
+          {items.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="rounded-lg px-3 py-2 text-[0.92rem] font-medium text-ink-700 transition-colors hover:bg-ink-100 hover:text-ink-950"
+              aria-current={item.active ? "page" : undefined}
+              className={cx(
+                "rounded-lg px-3 py-2 text-[0.92rem] font-medium transition-colors hover:bg-ink-100 hover:text-ink-950",
+                item.active ? "bg-brand-50 text-brand-700" : "text-ink-700",
+              )}
             >
               {item.label}
             </a>
@@ -46,7 +52,13 @@ export function Header() {
         <div className="flex items-center gap-2 sm:gap-3">
           <button
             type="button"
-            onClick={() => (plan.length ? quote.open({ formatIds: plan }) : document.getElementById("formats")?.scrollIntoView())}
+            onClick={() => {
+              if (plan.length) return quote.open({ formatIds: plan });
+              // empty plan: go to the catalogue (on this page if it is here, otherwise on the homepage)
+              const catalogue = document.getElementById("formats");
+              if (catalogue) catalogue.scrollIntoView();
+              else window.location.href = pageHref(3, "", "formats");
+            }}
             className="relative hidden items-center gap-2 rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-[0.9rem] font-semibold text-ink-900 transition-colors hover:border-brand-300 sm:inline-flex"
             aria-label={`Your media plan: ${plan.length} ${plan.length === 1 ? "format" : "formats"}`}
           >
@@ -78,15 +90,19 @@ export function Header() {
       <div
         id="c3-menu"
         hidden={!open}
-        className="absolute inset-x-0 top-full h-[calc(100dvh-4.5rem-2.25rem)] overflow-y-auto border-t border-ink-200 bg-white lg:hidden"
+        className="absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-ink-200 bg-white lg:hidden"
       >
         <nav aria-label="Mobile" className="wrap flex flex-col py-4">
-          {nav.map((item) => (
+          {items.map((item) => (
             <a
               key={item.href}
               href={item.href}
+              aria-current={item.active ? "page" : undefined}
               onClick={() => setOpen(false)}
-              className="flex items-center justify-between border-b border-ink-100 py-4 text-[1.25rem] font-semibold tracking-[-0.02em] text-ink-950"
+              className={cx(
+                "flex items-center justify-between border-b border-ink-100 py-4 text-[1.25rem] font-semibold tracking-[-0.02em]",
+                item.active ? "text-brand-700" : "text-ink-950",
+              )}
             >
               {item.label}
               <Icon name="arrow-right" size={18} className="text-ink-400" />

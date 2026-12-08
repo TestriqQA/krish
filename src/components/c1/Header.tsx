@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { company, nav, whatsappLink } from "@/content/site";
+import { company, whatsappLink } from "@/content/site";
 import { cx } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
 import { Logo } from "@/components/shared/Img";
+import { useNav } from "@/components/shared/useNav";
 import { QuoteButton } from "@/components/shared/Quote";
 
 export function Header() {
+  const { items, home } = useNav(1);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -37,15 +39,28 @@ export function Header() {
       )}
     >
       <div className="wrap flex h-[4.5rem] items-center justify-between gap-6 lg:h-[5.5rem]">
-        <a href="#top" className="shrink-0" aria-label={`${company.brand} — home`}>
+        <a href={home} className="shrink-0" aria-label={`${company.brand} — home`}>
           <Logo className="h-11 w-auto lg:h-14" />
         </a>
 
         <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
-          {nav.map((item) => (
-            <a key={item.href} href={item.href} className="group relative py-2 text-[0.93rem] font-medium text-ink-700 transition-colors hover:text-brand-700">
+          {items.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              aria-current={item.active ? "page" : undefined}
+              className={cx(
+                "group relative py-2 text-[0.93rem] font-medium transition-colors hover:text-brand-700",
+                item.active ? "text-brand-700" : "text-ink-700",
+              )}
+            >
               {item.label}
-              <span className="absolute inset-x-0 -bottom-px h-px origin-left scale-x-0 bg-gold-500 transition-transform duration-300 ease-out-expo group-hover:scale-x-100" />
+              <span
+                className={cx(
+                  "absolute inset-x-0 -bottom-px h-px origin-left bg-gold-500 transition-transform duration-300 ease-out-expo group-hover:scale-x-100",
+                  item.active ? "scale-x-100" : "scale-x-0",
+                )}
+              />
             </a>
           ))}
         </nav>
@@ -75,15 +90,19 @@ export function Header() {
       <div
         id="c1-menu"
         hidden={!open}
-        className="absolute inset-x-0 top-full h-[calc(100dvh-4.5rem-2.25rem)] overflow-y-auto border-t border-ink-200 bg-paper lg:hidden"
+        className="absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-ink-200 bg-paper lg:hidden"
       >
         <nav aria-label="Mobile" className="wrap flex flex-col py-6">
-          {nav.map((item, i) => (
+          {items.map((item, i) => (
             <a
               key={item.href}
               href={item.href}
+              aria-current={item.active ? "page" : undefined}
               onClick={() => setOpen(false)}
-              className="flex items-baseline gap-4 border-b border-ink-200 py-4 font-display text-[1.9rem] leading-none text-ink-950"
+              className={cx(
+                "flex items-baseline gap-4 border-b border-ink-200 py-4 font-display text-[1.9rem] leading-none",
+                item.active ? "text-brand-700" : "text-ink-950",
+              )}
             >
               <span className="font-sans text-xs font-semibold tabular-nums text-gold-800">0{i + 1}</span>
               {item.label}

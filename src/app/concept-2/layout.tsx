@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { Anek_Latin } from "next/font/google";
-import { ConceptBar, MobileActionBar, SkipLink } from "@/components/shared/Chrome";
+import { MobileActionBar, SkipLink } from "@/components/shared/Chrome";
 import { QuoteProvider } from "@/components/shared/Quote";
 
 // Concept 2 — "Momentum": one variable family (weight + width axes) by the Mumbai foundry Ek Type.
@@ -18,7 +18,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <div className={`${anek.variable} theme-c2 min-h-dvh font-sans`} style={{ "--ff-body": "var(--ff-display)" } as CSSProperties}>
       <QuoteProvider>
         <SkipLink />
-        <ConceptBar current={2} />
         {children}
         <MobileActionBar />
       </QuoteProvider>

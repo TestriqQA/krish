@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Instrument_Sans, Instrument_Serif } from "next/font/google";
-import { ConceptBar, MobileActionBar, SkipLink } from "@/components/shared/Chrome";
+import { MobileActionBar, SkipLink } from "@/components/shared/Chrome";
 import { QuoteProvider } from "@/components/shared/Quote";
 
 // Concept 1 — "Prestige": an editorial serif for headlines, paired with its sans companion for everything else.
@@ -17,7 +17,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <div className={`${display.variable} ${body.variable} theme-c1 min-h-dvh font-sans`}>
       <QuoteProvider>
         <SkipLink />
-        <ConceptBar current={1} />
         {children}
         <MobileActionBar />
       </QuoteProvider>

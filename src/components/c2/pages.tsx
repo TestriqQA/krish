@@ -1,0 +1,451 @@
+import type { ReactNode } from "react";
+import { about, aboutPage, company, contactFaqs, contactPage, directionsLink, divisions, teamPage, whatsappLink } from "@/content/site";
+import { cx, pageHref } from "@/lib/site";
+import { Icon } from "@/components/shared/Icon";
+import { Img, Logo } from "@/components/shared/Img";
+import { QuoteForm } from "@/components/shared/Quote";
+import { Cta, Kicker, SectionHead, Why } from "./sections";
+
+/* ------------------------------------------------------------------ Shared pieces */
+
+function PageHero({ crumb, label, title, lead, children }: { crumb: string; label: string; title: ReactNode; lead: string; children?: ReactNode }) {
+  return (
+    <section id="top" className="relative overflow-hidden">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute -right-[18%] -top-[45%] size-[62rem] rounded-full bg-brand-600/35 blur-[140px]" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-night to-transparent" />
+      </div>
+      <div className="wrap relative grid items-end gap-x-12 gap-y-12 pb-16 pt-6 lg:grid-cols-12 lg:pb-24 lg:pt-10">
+        <div className="lg:col-span-7">
+          <nav aria-label="Breadcrumb" className="label rise text-[0.7rem] text-white/60">
+            <a href={pageHref(2)} className="hover:text-gold-400">
+              Home
+            </a>
+            <span aria-hidden="true" className="mx-2.5 text-white/30">
+              /
+            </span>
+            <span aria-current="page" className="text-white">
+              {crumb}
+            </span>
+          </nav>
+          <div className="rise mt-10">
+            <Kicker>{label}</Kicker>
+          </div>
+          <h1 className="display rise rise-1 mt-6 text-[clamp(2.3rem,6.2vw,5.4rem)] text-white">{title}</h1>
+          <p className="rise rise-2 mt-7 max-w-[34rem] text-[1.12rem] leading-relaxed text-white/75">{lead}</p>
+        </div>
+        {children && <div className="rise rise-3 lg:col-span-5">{children}</div>}
+      </div>
+    </section>
+  );
+}
+
+function FactsBand({ facts }: { facts: readonly (readonly [string, string])[] }) {
+  return (
+    <section aria-label="Key facts" className="bg-gold-400 text-brand-950" style={{ clipPath: "polygon(0 0, 100% 2.4vw, 100% 100%, 0 calc(100% - 2.4vw))" }}>
+      <div className="wrap py-[calc(3rem+2.4vw)]">
+        <dl className="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-4">
+          {facts.map(([value, label]) => (
+            <div key={label} className="reveal flex flex-col-reverse justify-end">
+              <dt className="label mt-3 text-[0.7rem] leading-snug text-brand-950">{label}</dt>
+              <dd className="display flex h-[0.9em] items-end text-[clamp(2.3rem,4.6vw,4rem)]">
+                {/* long words ("Statewide") are set smaller but share the numbers' baseline */}
+                <span className={value.length > 4 ? "text-[0.55em]" : undefined}>{value}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+/** A vertical route line with gold stops, as used for milestones and next steps. */
+function Route({ stops }: { stops: readonly { tag: string; title: string; text: string }[] }) {
+  return (
+    <ol className="relative">
+      <span
+        aria-hidden="true"
+        className="absolute left-[0.7rem] top-2 h-[calc(100%-1rem)] w-px bg-gradient-to-b from-gold-400 via-gold-400/60 to-gold-400/10"
+      />
+      {stops.map((s) => (
+        <li key={s.title} className="reveal relative pb-10 pl-12 last:pb-0">
+          <span aria-hidden="true" className="absolute left-0 top-0.5 grid size-[1.45rem] place-items-center rounded-full border-2 border-gold-400 bg-night">
+            <span className="size-1.5 rounded-full bg-gold-400" />
+          </span>
+          <p className="label text-white/60">{s.tag}</p>
+          <h3 className="display mt-2.5 text-[1.45rem] text-white">{s.title}</h3>
+          <p className="mt-2 max-w-[52ch] text-[1rem] leading-relaxed text-white/70">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+const goldLink = "label inline-flex items-center gap-2.5 text-gold-400 transition-colors hover:text-gold-300";
+
+/* ------------------------------------------------------------------ About */
+
+export function AboutPage() {
+  return (
+    <>
+      <PageHero
+        crumb="About"
+        label="About us"
+        title={
+          <>
+            Built on experience. <span className="text-gold-400">Ready for scale.</span>
+          </>
+        }
+        lead={aboutPage.lead}
+      >
+        <figure className="cut-tr relative overflow-hidden bg-brand-900 [--cut:34px]">
+          <Img name="key-visual" alt="Maharashtra's buses and trains connected across the state" priority className="aspect-[4/3] w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/10 to-transparent" />
+          <figcaption className="absolute inset-x-0 bottom-0 p-6">
+            <p className="label text-gold-400">{company.tagline}</p>
+          </figcaption>
+        </figure>
+      </PageHero>
+
+      <FactsBand facts={about.facts} />
+
+      {/* story */}
+      <section>
+        <div className="wrap grid gap-x-16 gap-y-12 py-20 lg:grid-cols-12 lg:py-28">
+          <div className="lg:col-span-6">
+            <Kicker>Our story</Kicker>
+            <h2 className="display reveal mt-5 text-[clamp(2.1rem,4.4vw,3.8rem)] text-white">
+              From public projects <span className="text-gold-400">to public spaces</span>
+            </h2>
+            <p className="mt-8 text-[1.18rem] leading-relaxed text-white">{aboutPage.story[0]}</p>
+            <p className="mt-5 text-[1.02rem] leading-relaxed text-white/70">{aboutPage.story[1]}</p>
+          </div>
+          <div className="lg:col-span-5 lg:col-start-8 lg:pt-4">
+            <div className="border border-white/12 bg-[#170d26] p-7 sm:p-9">
+              <p className="label text-white/60">Milestones</p>
+              <div className="mt-7">
+                <Route stops={aboutPage.milestones.map((m) => ({ tag: m.when, title: m.title, text: m.text }))} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* values */}
+      <section className="border-t border-white/10 bg-[#170d26]">
+        <div className="wrap py-20 lg:py-28">
+          <SectionHead
+            kicker="What we stand for"
+            title={
+              <>
+                Three ideas <span className="text-gold-400">we work by</span>
+              </>
+            }
+          >
+            Innovation, collaboration and impact: behind how we plan, build and look after every campaign.
+          </SectionHead>
+          <ul className="mt-12 grid gap-3 md:grid-cols-3 lg:mt-14">
+            {aboutPage.values.map((v, i) => (
+              <li
+                key={v.title}
+                className={cx("cut-tr reveal flex flex-col p-8 [--cut:26px] lg:p-10", i === 0 ? "bg-gold-400 text-brand-950" : "bg-[#241338] text-white")}
+              >
+                <span className={cx("label tabular-nums", i === 0 ? "text-brand-950/60" : "text-white/55")}>0{i + 1}</span>
+                <h3 className="display mt-10 text-[1.6rem] sm:text-[2rem]">{v.title}</h3>
+                <p className={cx("mt-3 text-[1rem] leading-relaxed", i === 0 ? "text-brand-950/80" : "text-white/70")}>{v.text}</p>
+              </li>
+            ))}
+          </ul>
+          <ul className="mt-8 flex flex-wrap gap-2">
+            {aboutPage.pillars.map((p) => (
+              <li key={p} className="label border border-white/15 px-4 py-3 text-[0.7rem] text-white/80">
+                {p}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* divisions */}
+      <section id="divisions" className="border-t border-white/10">
+        <div className="wrap py-20 lg:py-28">
+          <SectionHead
+            kicker="Business divisions"
+            title={
+              <>
+                Four divisions. <span className="text-gold-400">One company.</span>
+              </>
+            }
+          >
+            Krish Outdoor Media draws on the people, systems and statewide reach of Krish Intratrade&rsquo;s other divisions.
+          </SectionHead>
+          <ul className="mt-12 grid gap-px bg-white/10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+            {divisions.map((d, i) => (
+              <li key={d.title} className={cx("reveal flex flex-col p-7 lg:p-8", d.current ? "bg-brand-700" : "bg-night")}>
+                <span className={cx("label tabular-nums", d.current ? "text-gold-400" : "text-white/55")}>0{i + 1}</span>
+                <h3 className={cx("display mt-6 text-[1.45rem]", d.current ? "text-gold-400" : "text-white")}>{d.title}</h3>
+                <ul className="mt-4 space-y-2 text-[0.95rem] leading-snug text-white/70">
+                  {d.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                {d.current && <span className="label mt-6 self-start bg-gold-400 px-2 py-1 text-[0.6rem] text-brand-950">This website</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <Why />
+      <Cta />
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ Team */
+
+function PortraitPlaceholder() {
+  return (
+    <div className="relative grid aspect-[16/10] place-items-center overflow-hidden bg-gradient-to-br from-brand-800 to-[#170d26] sm:aspect-[4/5]">
+      <div aria-hidden="true" className="absolute -right-10 -top-10 size-40 rounded-full bg-brand-500/40 blur-3xl" />
+      <span className="cut-tr relative bg-white/90 p-3 [--cut:12px]">
+        <Logo variant="mark" className="w-12" />
+      </span>
+      <span className="label absolute bottom-5 left-5 text-[0.62rem] text-white/55">Photo to come</span>
+    </div>
+  );
+}
+
+export function TeamPage() {
+  return (
+    <>
+      <PageHero
+        crumb="Team"
+        label="Our team"
+        title={
+          <>
+            The people behind <span className="text-gold-400">every campaign.</span>
+          </>
+        }
+        lead={teamPage.lead}
+      >
+        <div className="border border-white/12 bg-[#170d26] p-7 sm:p-9">
+          <p className="label text-white/60">How every campaign runs</p>
+          <ol className="mt-6 grid grid-cols-2 gap-px bg-white/10">
+            {teamPage.workflow.map((step, i) => (
+              <li key={step} className="bg-[#170d26] p-5">
+                <span className="label tabular-nums text-gold-400">0{i + 1}</span>
+                <p className="display mt-3 text-[1.02rem] text-white sm:text-[1.25rem]">{step}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 text-[0.95rem] leading-relaxed text-white/65">
+            One team handles all four stages, so one partner is accountable for your campaign.
+          </p>
+        </div>
+      </PageHero>
+
+      <FactsBand facts={teamPage.facts} />
+
+      {/* leadership */}
+      <section>
+        <div className="wrap py-20 lg:py-28">
+          <SectionHead
+            kicker="Leadership"
+            title={
+              <>
+                Led by people <span className="text-gold-400">who deliver</span>
+              </>
+            }
+          >
+            The leadership team brings Krish Intratrade&rsquo;s experience in statewide projects to every media campaign.
+          </SectionHead>
+          <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+            {teamPage.leaders.map((l) => (
+              <li key={l.role} className="cut-tr reveal overflow-hidden bg-[#1c1030] [--cut:26px]">
+                <PortraitPlaceholder />
+                <div className="p-6">
+                  <p className="label text-[0.62rem] text-white/55">Name to be confirmed</p>
+                  <h3 className="display mt-2.5 text-[1.35rem] text-white">{l.role}</h3>
+                  <p className="mt-2.5 text-[0.95rem] leading-relaxed text-white/70">{l.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-[0.84rem] text-white/55">{teamPage.note}</p>
+        </div>
+      </section>
+
+      {/* functions */}
+      <section className="border-t border-white/10 bg-[#170d26]">
+        <div className="wrap py-20 lg:py-28">
+          <SectionHead
+            kicker="How the team works"
+            title={
+              <>
+                Five teams. <span className="text-gold-400">One campaign.</span>
+              </>
+            }
+          >
+            You deal with one point of contact, while these teams work together behind the scenes.
+          </SectionHead>
+          <ul className="mt-12 border border-white/12 bg-night lg:mt-14">
+            {teamPage.functions.map((f, i) => (
+              <li
+                key={f.title}
+                className="reveal grid grid-cols-[auto_1fr] items-start gap-x-5 gap-y-2 border-b border-white/[0.08] px-5 py-6 last:border-b-0 sm:px-8 lg:grid-cols-[auto_minmax(0,1fr)_minmax(0,1.6fr)_auto] lg:items-center lg:gap-x-8"
+              >
+                <span className="grid size-11 place-items-center rounded-full border border-gold-400/60 text-gold-400">
+                  <Icon name={f.icon} size={19} stroke={1.7} />
+                </span>
+                <h3 className="text-[1.15rem] font-bold text-white">{f.title}</h3>
+                <p className="col-start-2 text-[0.98rem] leading-relaxed text-white/70 lg:col-start-auto">{f.text}</p>
+                <span className="label hidden tabular-nums text-white/40 lg:block">0{i + 1}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* careers */}
+      <section className="border-t border-white/10">
+        <div className="wrap py-20 lg:py-24">
+          <div className="cut-tr grid gap-x-12 gap-y-6 border border-gold-400/40 bg-[#1c1030] p-8 [--cut:30px] sm:p-12 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <Kicker>Careers</Kicker>
+              <h2 className="display reveal mt-5 text-[clamp(2rem,4vw,3.2rem)] text-white">
+                Grow <span className="text-gold-400">with Krish</span>
+              </h2>
+            </div>
+            <div className="self-end lg:col-span-6 lg:col-start-7">
+              <p className="text-[1.08rem] leading-relaxed text-white/75">{teamPage.careers}</p>
+              <a href={`mailto:${company.email}?subject=${encodeURIComponent("Careers at Krish Outdoor Media")}`} className={cx(goldLink, "mt-6")}>
+                Write to us <Icon name="arrow-right" size={16} stroke={2.2} />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Cta />
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ Contact */
+
+export function ContactPage() {
+  const channels = [
+    { icon: "phone" as const, label: "Call the sales team", value: company.phoneDisplay, href: company.phoneHref, external: false },
+    { icon: "whatsapp" as const, label: "WhatsApp", value: "Chat with us", href: whatsappLink(), external: true },
+    { icon: "mail" as const, label: "Email", value: company.email, href: `mailto:${company.email}`, external: false },
+  ];
+  return (
+    <>
+      <PageHero
+        crumb="Contact"
+        label="Contact"
+        title={
+          <>
+            Let&rsquo;s put your brand <span className="text-gold-400">in motion.</span>
+          </>
+        }
+        lead={contactPage.lead}
+      >
+        <ul className="grid gap-3">
+          {channels.map((c) => (
+            <li key={c.label}>
+              <a
+                href={c.href}
+                {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="cut-tr group flex items-center gap-4 bg-[#1c1030] p-5 transition-colors [--cut:18px] hover:bg-brand-800"
+              >
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-gold-400 text-brand-950">
+                  <Icon name={c.icon} size={19} />
+                </span>
+                <span className="min-w-0">
+                  <span className="label block text-[0.62rem] text-white/55">{c.label}</span>
+                  <span className="mt-1 block break-all text-[1.12rem] font-bold text-white group-hover:text-gold-400">{c.value}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </PageHero>
+
+      <section className="border-t border-white/10 bg-[#170d26]">
+        <div className="wrap grid gap-x-14 gap-y-14 py-16 lg:grid-cols-12 lg:py-24">
+          <div className="border border-white/12 bg-night p-6 sm:p-10 lg:col-span-7">
+            <Kicker>Request a quotation</Kicker>
+            <h2 className="display mt-5 text-[clamp(1.8rem,3vw,2.5rem)] text-white">Tell us about your campaign</h2>
+            <QuoteForm className="mt-8" />
+          </div>
+
+          <div className="lg:col-span-5">
+            <p className="label text-white/60">Visit us · by appointment</p>
+            <div className="mt-5 grid gap-3">
+              {company.offices.map((o, i) => (
+                <address key={o.label} className="cut-tr not-italic border border-white/12 bg-night p-7 [--cut:22px]">
+                  <p className="label tabular-nums text-gold-400">0{i + 1}</p>
+                  <p className="display mt-3 text-[1.35rem] text-white">{o.label}</p>
+                  <p className="mt-3 text-[0.98rem] leading-relaxed text-white/75">
+                    {o.lines.map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </p>
+                  <a href={directionsLink(o.lines)} target="_blank" rel="noopener noreferrer" className={cx(goldLink, "mt-5")}>
+                    Get directions <Icon name="arrow-up-right" size={15} stroke={2.2} />
+                  </a>
+                </address>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-white/10">
+        <div className="wrap grid gap-x-16 gap-y-12 py-20 lg:grid-cols-12 lg:py-24">
+          <div className="lg:col-span-5">
+            <Kicker>What happens next</Kicker>
+            <h2 className="display reveal mt-5 text-[clamp(2rem,4vw,3.2rem)] text-white">
+              From enquiry <span className="text-gold-400">to quotation</span>
+            </h2>
+          </div>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <Route stops={contactPage.next.map((s, i) => ({ tag: `Step 0${i + 1}`, title: s.title, text: s.text }))} />
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-white/10 bg-[#170d26]">
+        <div className="wrap grid gap-x-16 gap-y-10 py-20 lg:grid-cols-12 lg:py-24">
+          <div className="lg:col-span-4">
+            <Kicker>Before you book</Kicker>
+            <h2 className="display reveal mt-5 text-[clamp(2rem,4vw,3.2rem)] text-white">
+              Good <span className="text-gold-400">to know</span>
+            </h2>
+            <a href={pageHref(2, "", "faq")} className={cx(goldLink, "mt-6")}>
+              All questions <Icon name="arrow-right" size={15} stroke={2.2} />
+            </a>
+          </div>
+          <div className="lg:col-span-8">
+            {contactFaqs.map((f) => (
+              <details key={f.q} className="group border-t border-white/12 last:border-b">
+                <summary className="flex items-center justify-between gap-6 py-6 text-[1.18rem] font-semibold text-white transition-colors hover:text-gold-400">
+                  {f.q}
+                  <span className="grid size-9 shrink-0 place-items-center border border-white/25 text-white transition-[transform,background-color,color,border-color] duration-300 group-open:rotate-45 group-open:border-gold-400 group-open:bg-gold-400 group-open:text-brand-950">
+                    <Icon name="plus" size={16} stroke={2} />
+                  </span>
+                </summary>
+                <p className="max-w-[68ch] pb-7 pr-12 text-[1.02rem] leading-relaxed text-white/70">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

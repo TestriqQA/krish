@@ -1,9 +1,9 @@
 import { about, company, divisions, faqs, gallery, networks, process, sectors, stats, strengths } from "@/content/site";
-import { cx } from "@/lib/site";
+import { cx, pageHref } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
 import { Img, Logo } from "@/components/shared/Img";
 import { QuoteButton } from "@/components/shared/Quote";
-import { btnPrimary, card, monoLabel, sectionTitle } from "./ui";
+import { btnGhost, btnPrimary, card, monoLabel, sectionTitle } from "./ui";
 
 /* ------------------------------------------------------------------ Numbers */
 
@@ -87,6 +87,14 @@ export function HowWhy() {
             <h2 className="mt-3 text-[clamp(1.6rem,2.6vw,2.2rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink-950">Part of {company.legalName}</h2>
             <p className="mt-4 text-[1rem] leading-relaxed text-ink-700">{about.lead}</p>
             <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-600">{about.body}</p>
+            <p className="mt-6 flex flex-wrap gap-2.5">
+              <a href={pageHref(3, "about")} className={btnGhost}>
+                About us <Icon name="arrow-right" size={16} stroke={2} />
+              </a>
+              <a href={pageHref(3, "team")} className={btnGhost}>
+                Our team <Icon name="arrow-right" size={16} stroke={2} />
+              </a>
+            </p>
           </div>
           <div className="lg:col-span-7">
             <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-ink-200 bg-ink-200 md:grid-cols-4">
@@ -229,7 +237,7 @@ export function Footer() {
           <ul className="mt-4 space-y-2.5 text-[0.94rem] text-ink-800">
             {networks.map((n) => (
               <li key={n.id}>
-                <a href="#formats" className="hover:text-brand-700">
+                <a href={pageHref(3, "", "formats")} className="hover:text-brand-700">
                   {n.name}
                 </a>
               </li>
@@ -241,11 +249,12 @@ export function Footer() {
           <p className={monoLabel}>Explore</p>
           <ul className="mt-4 space-y-2.5 text-[0.94rem] text-ink-800">
             {[
-              ["Media catalogue", "#formats"],
-              ["Placement guide", "#placements"],
-              ["About KIPL", "#about"],
-              ["FAQ", "#faq"],
-              ["Request a quotation", "#contact"],
+              ["Media catalogue", pageHref(3, "", "formats")],
+              ["Placement guide", pageHref(3, "", "placements")],
+              ["About KIPL", pageHref(3, "about")],
+              ["Our team", pageHref(3, "team")],
+              ["FAQ", pageHref(3, "", "faq")],
+              ["Contact us", pageHref(3, "contact")],
             ].map(([label, href]) => (
               <li key={label}>
                 <a href={href} className="hover:text-brand-700">

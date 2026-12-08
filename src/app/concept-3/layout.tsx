@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
-import { ConceptBar, MobileActionBar, SkipLink } from "@/components/shared/Chrome";
+import { MobileActionBar, SkipLink } from "@/components/shared/Chrome";
 import { QuoteProvider } from "@/components/shared/Quote";
 import { PlannerProvider } from "@/components/c3/Planner";
 
@@ -20,7 +20,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <QuoteProvider>
         <PlannerProvider>
           <SkipLink />
-          <ConceptBar current={3} />
           {children}
           <MobileActionBar />
         </PlannerProvider>

@@ -8,6 +8,8 @@
  * The shapes below mirror the document types planned for Sanity (network, mediaFormat, faq…),
  * so moving to the CMS later is a data-source swap, not a redesign.
  */
+import type { ConceptId, SubPage } from "@/lib/site";
+import type { IconName } from "@/components/shared/Icon";
 import type { ImageName } from "./images.gen";
 
 /* ------------------------------------------------------------------ Company */
@@ -42,14 +44,35 @@ export const company = {
 export const whatsappLink = (text = "Hello Krish Outdoor Media, I would like to enquire about advertising.") =>
   `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(text)}`;
 
-export const nav = [
-  { label: "Media network", href: "#network" },
-  { label: "Formats", href: "#formats" },
-  { label: "Coverage", href: "#coverage" },
-  { label: "About", href: "#about" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#contact" },
-] as const;
+/* ------------------------------------------------------------------ Navigation */
+
+export type NavItem = { label: string; page?: SubPage; hash?: string };
+
+/** Each concept's homepage sections, followed by the three inner pages. */
+const homeSections: Record<ConceptId, NavItem[]> = {
+  1: [
+    { label: "Media network", hash: "network" },
+    { label: "Formats", hash: "formats" },
+    { label: "Coverage", hash: "coverage" },
+  ],
+  2: [
+    { label: "Media network", hash: "network" },
+    { label: "Formats", hash: "formats" },
+    { label: "Coverage", hash: "coverage" },
+  ],
+  3: [
+    { label: "Plan a campaign", hash: "top" },
+    { label: "Media catalogue", hash: "formats" },
+    { label: "Placement guide", hash: "placements" },
+  ],
+};
+
+export const navFor = (id: ConceptId): NavItem[] => [
+  ...homeSections[id],
+  { label: "About", page: "about" },
+  { label: "Team", page: "team" },
+  { label: "Contact", page: "contact" },
+];
 
 /* ------------------------------------------------------------------ Media network */
 
@@ -730,3 +753,91 @@ export const gallery: readonly { image: ImageName; alt: string; format: string; 
   { image: "real-led-hoarding", alt: "A digital LED hoarding at a bus stand", format: "Digital LED hoarding", network: "MSRTC" },
   { image: "nmmt-window-top", alt: "Window-top advertising panels inside a bus", format: "Bus interior", network: "N.M.M.T." },
 ];
+
+/* ------------------------------------------------------------------ About page */
+
+export const aboutPage = {
+  lead: "Krish Intratrade Pvt. Ltd. is a Maharashtra-based technology, infrastructure and media company. Krish Outdoor Media is its outdoor and transit advertising division.",
+  story: [
+    "KIPL was incorporated in 2012. For more than a decade it has delivered large-scale projects for government and public-sector organisations across Maharashtra: work that needs careful planning, reliable execution and people on the ground in every district.",
+    "Krish Outdoor Media builds on that capability. It brings MSRTC bus stations and buses, Central and Western Railway local trains and stations, N.M.M.T. buses and Nagpur Metro stations together under one media partner, so a brand can reach Maharashtra's commuters through a single team.",
+  ],
+  milestones: [
+    {
+      when: "2012",
+      title: "Krish Intratrade is incorporated",
+      text: "A Maharashtra-based company focused on technology, infrastructure and statewide operations.",
+    },
+    {
+      when: "A decade of delivery",
+      title: "Statewide projects for the public sector",
+      text: "Government technology, digital infrastructure and citizen services, delivered across Maharashtra.",
+    },
+    {
+      when: "Today",
+      title: "Krish Outdoor Media",
+      text: "A dedicated outdoor and transit media division across five networks, from Mumbai's local trains to Nagpur Metro.",
+    },
+  ],
+  values: [
+    { title: "Innovation", text: "New formats and digital media that keep brands visible as Maharashtra's transit networks grow." },
+    { title: "Collaboration", text: "Close work with transport authorities, agencies and brand teams to deliver every campaign properly." },
+    { title: "Impact", text: "Media placed where people are every day, for visibility that turns into lasting recall." },
+  ],
+  pillars: ["Technology", "Infrastructure", "Digital solutions", "Operational excellence"],
+} as const;
+
+/* ------------------------------------------------------------------ Team page
+   Leadership names, photographs and designations are not in the client's material yet,
+   so the profiles below are clearly marked placeholders.                              */
+
+export const teamPage = {
+  lead: "More than 90 professionals across Maharashtra plan, install, monitor and maintain the media your brand runs on.",
+  facts: [
+    ["90+", "Dedicated professionals"],
+    ["35+", "Statewide support team"],
+    ["2", "Offices: Chh. Sambhajinagar and Mumbai"],
+    ["Statewide", "Execution capability"],
+  ],
+  leaders: [
+    { role: "Managing Director", text: "Leads Krish Intratrade's strategy across technology, infrastructure and media." },
+    { role: "Director, Outdoor Media", text: "Heads Krish Outdoor Media and its work with the transport networks." },
+    { role: "Head of Sales", text: "Works with brands and agencies on media plans and quotations." },
+    { role: "Head of Operations", text: "Oversees production, installation, monitoring and maintenance statewide." },
+  ],
+  functions: [
+    {
+      title: "Sales and client servicing",
+      text: "Your first point of contact. Understands the brief, shares media options and prepares the quotation.",
+      icon: "users",
+    },
+    { title: "Media planning", text: "Recommends networks, formats and locations to match your audience, markets and dates.", icon: "route" },
+    {
+      title: "Production and installation",
+      text: "Artwork checks, printing, mounting and installation to each transport authority's specifications.",
+      icon: "layers",
+    },
+    { title: "Monitoring and maintenance", text: "Keeps every display in place and in good condition until the last day of the campaign.", icon: "eye" },
+    { title: "Statewide field support", text: "A support team of 35+ people on the ground, so campaigns run the same way in every district.", icon: "pin" },
+  ] satisfies { title: string; text: string; icon: IconName }[],
+  workflow: ["Planning", "Execution", "Monitoring", "Maintenance"],
+  careers: "We are growing with Maharashtra's transit networks. If you would like to work with us, write to us with a little about yourself.",
+  note: "Leadership profiles are placeholders. Names, photographs and designations will come from Krish Intratrade.",
+} as const;
+
+/* ------------------------------------------------------------------ Contact page */
+
+export const contactPage = {
+  lead: "Tell us where you want to be seen. Our sales team will reply with media options and a quotation built for your campaign.",
+  next: [
+    { title: "We review your brief", text: "Our sales team reads every enquiry, and may call you to understand the campaign better." },
+    { title: "We check availability", text: "We confirm which locations and dates are open across the networks you are interested in." },
+    { title: "You receive a quotation", text: "A customised quotation covering media, production and timelines for your campaign." },
+  ],
+} as const;
+
+/** Directions link for an office (opens Google Maps with the address). */
+export const directionsLink = (lines: readonly string[]) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lines.join(", "))}`;
+
+/** The questions most useful on the contact page: pricing, minimum booking, creative. */
+export const contactFaqs = faqs.slice(2, 5);

@@ -16,7 +16,7 @@ import {
   upcomingFormats,
   whatsappLink,
 } from "@/content/site";
-import { cx } from "@/lib/site";
+import { cx, pageHref } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
 import { Img, Logo } from "@/components/shared/Img";
 import { MaharashtraMap } from "@/components/shared/MaharashtraMap";
@@ -25,7 +25,7 @@ import { NetworkExplorer } from "./NetworkExplorer";
 
 /* ------------------------------------------------------------------ Small shared pieces */
 
-function Eyebrow({ index, children, dark = false }: { index?: string; children: ReactNode; dark?: boolean }) {
+export function Eyebrow({ index, children, dark = false }: { index?: string; children: ReactNode; dark?: boolean }) {
   return (
     <p className={cx("flex items-center gap-3 text-[0.76rem] font-semibold uppercase tracking-[0.2em]", dark ? "text-gold-400" : "text-brand-600")}>
       {index && <span className={cx("tabular-nums", dark ? "text-white/60" : "text-ink-500")}>{index}</span>}
@@ -35,7 +35,7 @@ function Eyebrow({ index, children, dark = false }: { index?: string; children: 
   );
 }
 
-function SectionHead({ index, label, title, children }: { index: string; label: string; title: ReactNode; children?: ReactNode }) {
+export function SectionHead({ index, label, title, children }: { index?: string; label: string; title: ReactNode; children?: ReactNode }) {
   return (
     <div className="grid gap-x-12 gap-y-6 lg:grid-cols-12">
       <div className="lg:col-span-7">
@@ -182,7 +182,7 @@ export function Statement() {
             <p className="text-[0.98rem] leading-relaxed text-ink-600">
               {company.brand} is the outdoor and transit advertising division of {company.legalName}, established in {company.founded}.
             </p>
-            <a href="#about" className="group mt-4 inline-flex items-center gap-2 text-[0.95rem] font-semibold text-brand-700">
+            <a href={pageHref(1, "about")} className="group mt-4 inline-flex items-center gap-2 text-[0.95rem] font-semibold text-brand-700">
               <span className="border-b border-gold-500 pb-0.5">About the company</span>
               <Icon name="arrow-right" size={16} className="transition-transform duration-300 ease-out-expo group-hover:translate-x-1" />
             </a>
@@ -296,7 +296,7 @@ export function Formats() {
 
 /* ------------------------------------------------------------------ Why Krish (dark band) */
 
-export function Why() {
+export function Why({ index = "03" }: { index?: string }) {
   return (
     <section className="relative overflow-hidden bg-brand-950 text-white">
       <svg aria-hidden="true" viewBox="0 0 100 100" fill="none" className="pointer-events-none absolute -bottom-72 -left-60 size-[56rem] text-white/[0.07]">
@@ -307,7 +307,7 @@ export function Why() {
       <div className="wrap relative grid gap-x-16 gap-y-12 py-20 lg:grid-cols-12 lg:py-28">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">
-            <Eyebrow index="03" dark>
+            <Eyebrow index={index} dark>
               Why Krish
             </Eyebrow>
             <h2 className="reveal mt-5 font-display text-[clamp(2.3rem,4.4vw,3.8rem)] leading-[1.03] tracking-[-0.012em]">
@@ -410,11 +410,11 @@ export function Gallery() {
 
 /* ------------------------------------------------------------------ 06 Process */
 
-export function Process() {
+export function Process({ index = "06" }: { index?: string }) {
   return (
     <section className="bg-paper">
       <div className="wrap py-20 lg:py-28">
-        <SectionHead index="06" label="How it works" title={<>From brief to live, in four steps.</>}>
+        <SectionHead index={index} label="How it works" title={<>From brief to live, in four steps.</>}>
           You deal with one team throughout. No handoffs between media owner, printer and installer.
         </SectionHead>
         <ol className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
@@ -452,6 +452,14 @@ export function About() {
               </div>
             ))}
           </dl>
+          <p className="mt-7 flex flex-wrap gap-x-7 gap-y-3 text-[0.95rem] font-semibold text-brand-700">
+            <a href={pageHref(1, "about")} className="border-b border-gold-500 pb-0.5 hover:text-brand-900">
+              More about us →
+            </a>
+            <a href={pageHref(1, "team")} className="border-b border-gold-500 pb-0.5 hover:text-brand-900">
+              Meet the team →
+            </a>
+          </p>
         </div>
 
         <div className="lg:col-span-7">
@@ -633,7 +641,7 @@ export function Footer() {
           <ul className="mt-4 space-y-2.5 text-[0.95rem] text-ink-800">
             {networks.map((n) => (
               <li key={n.id}>
-                <a href="#network" className="hover:text-brand-700">
+                <a href={pageHref(1, "", "network")} className="hover:text-brand-700">
                   {n.name}
                 </a>
               </li>
@@ -645,12 +653,12 @@ export function Footer() {
           <p className="text-[0.74rem] font-semibold uppercase tracking-[0.18em] text-ink-500">Company</p>
           <ul className="mt-4 space-y-2.5 text-[0.95rem] text-ink-800">
             {[
-              ["About KIPL", "#about"],
-              ["Business divisions", "#about"],
-              ["Advertising formats", "#formats"],
-              ["Coverage", "#coverage"],
-              ["FAQ", "#faq"],
-              ["Request a quotation", "#contact"],
+              ["About KIPL", pageHref(1, "about")],
+              ["Our team", pageHref(1, "team")],
+              ["Business divisions", pageHref(1, "about", "divisions")],
+              ["Advertising formats", pageHref(1, "", "formats")],
+              ["FAQ", pageHref(1, "", "faq")],
+              ["Contact us", pageHref(1, "contact")],
             ].map(([label, href]) => (
               <li key={label}>
                 <a href={href} className="hover:text-brand-700">

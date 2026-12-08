@@ -1,7 +1,7 @@
 "use client";
 
 import { company, liveFormats, networkById, whatsappLink } from "@/content/site";
-import { cx } from "@/lib/site";
+import { cx, pageHref } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
 import { QuoteForm, useQuote } from "@/components/shared/Quote";
 import { usePlanner } from "./Planner";
@@ -46,7 +46,8 @@ export function PlanBar() {
 }
 
 /** The closing section: the plan on the left, the enquiry form on the right. */
-export function QuoteSection() {
+/** `showChannels` is off on the contact page, which already lists phone, WhatsApp and email at the top. */
+export function QuoteSection({ showChannels = true }: { showChannels?: boolean }) {
   const { plan, togglePlan } = usePlanner();
   const items = liveFormats.filter((f) => plan.includes(f.id));
 
@@ -91,7 +92,7 @@ export function QuoteSection() {
             ) : (
               <p className="mt-3 text-[0.93rem] leading-relaxed text-ink-600">
                 Nothing added yet. Pick formats in the{" "}
-                <a href="#formats" className="font-semibold text-brand-700 underline decoration-brand-200 underline-offset-4 hover:decoration-brand-600">
+                <a href={pageHref(3, "", "formats")} className="font-semibold text-brand-700 underline decoration-brand-200 underline-offset-4 hover:decoration-brand-600">
                   media catalogue
                 </a>
                 , or just send the form and tell us what you have in mind.
@@ -99,23 +100,25 @@ export function QuoteSection() {
             )}
           </div>
 
-          <ul className="mt-8 space-y-3 text-[0.98rem] font-semibold text-ink-950">
-            <li>
-              <a href={company.phoneHref} className="flex items-center gap-3 hover:text-brand-700">
-                <Icon name="phone" size={18} className="text-brand-600" /> {company.phoneDisplay}
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${company.email}`} className="flex items-center gap-3 break-all hover:text-brand-700">
-                <Icon name="mail" size={18} className="shrink-0 text-brand-600" /> {company.email}
-              </a>
-            </li>
-            <li>
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-brand-700">
-                <Icon name="whatsapp" size={18} className="text-brand-600" /> Chat on WhatsApp
-              </a>
-            </li>
-          </ul>
+          {showChannels && (
+            <ul className="mt-8 space-y-3 text-[0.98rem] font-semibold text-ink-950">
+              <li>
+                <a href={company.phoneHref} className="flex items-center gap-3 hover:text-brand-700">
+                  <Icon name="phone" size={18} className="text-brand-600" /> {company.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${company.email}`} className="flex items-center gap-3 break-all hover:text-brand-700">
+                  <Icon name="mail" size={18} className="shrink-0 text-brand-600" /> {company.email}
+                </a>
+              </li>
+              <li>
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-brand-700">
+                  <Icon name="whatsapp" size={18} className="text-brand-600" /> Chat on WhatsApp
+                </a>
+              </li>
+            </ul>
+          )}
         </div>
 
         <div className={cx(card, "p-6 sm:p-9 lg:col-span-7")}>

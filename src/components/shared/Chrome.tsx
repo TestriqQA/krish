@@ -1,8 +1,7 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import { company, whatsappLink } from "@/content/site";
-import { asset, concepts, cx } from "@/lib/site";
+import { cx } from "@/lib/site";
 import { Icon } from "./Icon";
 import { useQuote } from "./Quote";
 
@@ -15,52 +14,6 @@ export function SkipLink() {
     >
       Skip to content
     </a>
-  );
-}
-
-const noop = () => () => {};
-
-/**
- * Slim presentation strip above each concept: shows which concept is on screen and lets the
- * client jump between the three. It is not part of the design itself and would not ship.
- */
-export function ConceptBar({ current }: { current: 1 | 2 | 3 }) {
-  // Hidden when the concept is shown inside a preview frame on the overview page.
-  const embedded = useSyncExternalStore(
-    noop,
-    () => window.self !== window.top,
-    () => false,
-  );
-  if (embedded) return null;
-  return (
-    <div className="relative z-50 bg-ink-950 text-[0.78rem] text-ink-300">
-      <div className="mx-auto flex h-9 max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6">
-        <a href={asset("/")} className="flex items-center gap-2 whitespace-nowrap font-medium text-ink-200 hover:text-white">
-          <span aria-hidden="true">←</span>
-          <span className="hidden sm:inline">All design concepts</span>
-          <span className="sm:hidden">All concepts</span>
-        </a>
-        <nav aria-label="Design concepts" className="flex items-center gap-1">
-          {concepts.map((c) => {
-            const on = c.id === current;
-            return (
-              <a
-                key={c.id}
-                href={asset(`/${c.slug}/`)}
-                aria-current={on ? "page" : undefined}
-                className={cx(
-                  "rounded-full px-2.5 py-1 font-medium transition-colors",
-                  on ? "bg-gold-400 text-ink-950" : "text-ink-300 hover:bg-white/10 hover:text-white",
-                )}
-              >
-                <span className="tabular-nums">{c.id}</span>
-                <span className="hidden sm:inline"> · {c.name}</span>
-              </a>
-            );
-          })}
-        </nav>
-      </div>
-    </div>
   );
 }
 

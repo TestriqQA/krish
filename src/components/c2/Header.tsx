@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { company, nav, whatsappLink } from "@/content/site";
+import { company, whatsappLink } from "@/content/site";
 import { cx } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
 import { Logo } from "@/components/shared/Img";
+import { useNav } from "@/components/shared/useNav";
 import { QuoteButton } from "@/components/shared/Quote";
 
 export function Header() {
+  const { items, home } = useNav(2);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -37,13 +39,18 @@ export function Header() {
     >
       <div className="wrap flex h-[4.75rem] items-center justify-between gap-6 lg:h-[5.5rem]">
         {/* The logo keeps its original colours, so on dark it always sits on a white plate. */}
-        <a href="#top" aria-label={`${company.brand} — home`} className="cut-tr shrink-0 bg-white px-3.5 py-2 [--cut:12px]">
+        <a href={home} aria-label={`${company.brand} — home`} className="cut-tr shrink-0 bg-white px-3.5 py-2 [--cut:12px]">
           <Logo className="h-9 w-auto lg:h-11" />
         </a>
 
         <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
-          {nav.map((item) => (
-            <a key={item.href} href={item.href} className="label text-[0.78rem] text-white/80 transition-colors hover:text-gold-400">
+          {items.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              aria-current={item.active ? "page" : undefined}
+              className={cx("label text-[0.78rem] transition-colors hover:text-gold-400", item.active ? "text-gold-400" : "text-white/80")}
+            >
               {item.label}
             </a>
           ))}
@@ -70,10 +77,16 @@ export function Header() {
         </div>
       </div>
 
-      <div id="c2-menu" hidden={!open} className="absolute inset-x-0 top-full h-[calc(100dvh-4.75rem-2.25rem)] overflow-y-auto bg-night lg:hidden">
+      <div id="c2-menu" hidden={!open} className="absolute inset-x-0 top-full h-[calc(100dvh-4.75rem)] overflow-y-auto bg-night lg:hidden">
         <nav aria-label="Mobile" className="wrap flex flex-col pb-10 pt-4">
-          {nav.map((item, i) => (
-            <a key={item.href} href={item.href} onClick={() => setOpen(false)} className="flex items-baseline gap-4 border-b border-white/10 py-4 text-white">
+          {items.map((item, i) => (
+            <a
+              key={item.href}
+              href={item.href}
+              aria-current={item.active ? "page" : undefined}
+              onClick={() => setOpen(false)}
+              className={cx("flex items-baseline gap-4 border-b border-white/10 py-4", item.active ? "text-gold-400" : "text-white")}
+            >
               <span className="label text-gold-400">0{i + 1}</span>
               <span className="display text-[1.9rem]">{item.label}</span>
             </a>
