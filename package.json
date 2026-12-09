@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "assets": "node scripts/build-assets.mjs",
+    "photos": "node scripts/build-photos.mjs",
     "format": "prettier --write ."
   },
   "dependencies": {

@@ -6,3 +6,4 @@ src/content/images.gen.ts
 next-env.d.ts
 docs
 public
+src/content/photos.gen.ts

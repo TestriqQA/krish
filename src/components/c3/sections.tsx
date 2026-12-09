@@ -1,4 +1,4 @@
-import { about, company, divisions, faqs, gallery, networks, process, sectors, stats, strengths } from "@/content/site";
+import { about, company, divisions, faqs, gallery, installations, msrtcReach, networks, process, sectors, stats, strengths } from "@/content/site";
 import { cx, pageHref } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
 import { Img, Logo } from "@/components/shared/Img";
@@ -147,7 +147,9 @@ export function Field() {
             <p className={monoLabel}>In the field</p>
             <h2 className={cx(sectionTitle, "mt-3")}>What the media looks like in place.</h2>
           </div>
-          <p className="max-w-[26rem] text-[1rem] leading-relaxed text-ink-600">A quick look across our networks. Images shown are representative visuals.</p>
+          <p className="max-w-[26rem] text-[1rem] leading-relaxed text-ink-600">
+            MSRTC photos are from our boards installed at bus stands. Other networks are shown with representative visuals.
+          </p>
         </div>
         <ul className="mt-9 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
           {gallery.map((g, i) => (
@@ -164,6 +166,25 @@ export function Field() {
             </li>
           ))}
         </ul>
+
+        {/* more real MSRTC installations */}
+        <div className={cx(card, "mt-6 p-5 sm:p-6")}>
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+            <p className="text-[1.05rem] font-semibold text-ink-950">
+              Boards installed at <span className="font-mono text-brand-700">{msrtcReach.stands}</span> MSRTC bus stands
+            </p>
+            <p className={monoLabel}>{msrtcReach.districts} districts · a few of them below</p>
+          </div>
+          <ul className="mt-5 grid grid-cols-3 gap-3 md:grid-cols-6">
+            {installations.map((p) => (
+              <li key={p.image}>
+                <Img name={p.image} alt={p.alt} className="aspect-square w-full rounded-xl bg-ink-100 object-cover" />
+                <p className="mt-2 text-[0.85rem] font-semibold leading-tight text-ink-950">{p.city}</p>
+                <p className="font-mono text-[0.64rem] uppercase tracking-[0.06em] text-ink-500">{p.stand}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

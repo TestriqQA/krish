@@ -7,6 +7,8 @@ import {
   faqs,
   formats,
   gallery,
+  installations,
+  msrtcReach,
   networkById,
   networks,
   process,
@@ -87,7 +89,8 @@ export function Hero() {
             Maharashtra.
           </h1>
           <p className="rise rise-2 mt-7 max-w-[33rem] text-[1.12rem] leading-[1.65] text-ink-700">
-            From Mumbai&rsquo;s local trains to bus stations in every district, {company.brand} places your brand where millions of people travel every day.
+            From Mumbai&rsquo;s local trains to {msrtcReach.stands} bus stands in {msrtcReach.districts} districts, {company.brand} places your brand where
+            millions of people travel every day.
           </p>
           <div className="rise rise-3 mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
             <QuoteButton className="group inline-flex items-center gap-3 rounded-[4px] bg-brand-600 px-7 py-4 text-[1rem] font-semibold text-white transition-colors hover:bg-brand-700">
@@ -103,8 +106,8 @@ export function Hero() {
           <dl className="rise rise-4 mt-12 grid max-w-[34rem] grid-cols-3 border-t border-ink-200">
             {[
               ["5", "transit networks"],
+              [msrtcReach.stands, "MSRTC bus stands"],
               ["960", "screens inside trains"],
-              ["829", "metro boards"],
             ].map(([value, label], i) => (
               <div key={label} className={cx("flex flex-col-reverse pt-5", i > 0 && "border-l border-ink-200 pl-5 sm:pl-7")}>
                 <dt className="mt-1.5 text-[0.82rem] leading-snug text-ink-600">{label}</dt>
@@ -126,7 +129,12 @@ export function Hero() {
               />
             </div>
             <div className="absolute bottom-0 left-0 w-[56%] overflow-hidden rounded-[4px] border-[6px] border-paper bg-ink-100 shadow-[0_34px_60px_-34px_rgb(46_22_69/0.55)]">
-              <Img name="csmt-train" alt="A Mumbai local train arriving at the platform" priority className="aspect-[3/2] w-full object-cover" />
+              <Img
+                name="msrtc-parel-depot"
+                alt="MSRTC buses at the Parel depot in Mumbai, with Krish advertising boards along the building"
+                priority
+                className="aspect-[3/2] w-full object-cover"
+              />
             </div>
             <div className="absolute left-[2%] top-[9%] w-[10.5rem] rounded-[4px] border-t-[3px] border-gold-400 bg-white p-4 shadow-[0_24px_50px_-28px_rgb(46_22_69/0.5)] sm:w-[11.5rem] sm:p-5">
               <p className="font-display text-[2.7rem] leading-none text-brand-700">77</p>
@@ -351,7 +359,7 @@ export function Coverage() {
         <div className="lg:order-2 lg:col-span-5">
           <Eyebrow index="04">Coverage</Eyebrow>
           <h2 className="reveal mt-5 font-display text-[clamp(2.3rem,4.4vw,3.8rem)] leading-[1.03] tracking-[-0.012em] text-ink-950">
-            From Mumbai&rsquo;s lifeline to <em className="text-brand-600">every district.</em>
+            From Mumbai&rsquo;s lifeline to <em className="text-brand-600">{msrtcReach.districts} districts.</em>
           </h2>
           <ul className="mt-9 border-b border-ink-200">
             {coverage.map((c) => (
@@ -394,7 +402,7 @@ export function Gallery() {
     <section id="work" className="bg-white">
       <div className="wrap py-20 lg:py-28">
         <SectionHead index="05" label="On the ground" title={<>Where your brand will be seen.</>}>
-          A look at the media in place across our networks. Images shown are representative visuals.
+          MSRTC photos are from our boards installed at bus stands across Maharashtra. Other networks are shown with representative visuals.
         </SectionHead>
         <div className="mt-14 grid gap-x-6 gap-y-10 md:grid-cols-12 lg:mt-16">
           <GalleryFigure item={a} className="md:col-span-7" height="h-60 sm:h-80 md:h-[27rem]" />
@@ -402,6 +410,27 @@ export function Gallery() {
           <GalleryFigure item={c} className="md:col-span-4" height="h-56 md:h-[17rem]" />
           <GalleryFigure item={d} className="md:col-span-4" height="h-56 md:h-[17rem]" />
           <GalleryFigure item={e} className="md:col-span-4" height="h-56 md:h-[17rem]" />
+        </div>
+
+        {/* more real installations, one per city */}
+        <div className="mt-16 border-t border-ink-200 pt-8 lg:mt-20">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+            <p className="font-display text-[1.7rem] leading-tight text-ink-950">
+              Installed at <span className="text-brand-700">{msrtcReach.stands}</span> MSRTC bus stands
+            </p>
+            <p className="text-[0.88rem] text-ink-500">A few of them, from {msrtcReach.districts} districts</p>
+          </div>
+          <ul className="no-scrollbar -mx-5 mt-7 flex gap-4 overflow-x-auto px-5 sm:mx-0 sm:grid sm:grid-cols-3 sm:px-0 lg:grid-cols-6">
+            {installations.map((p) => (
+              <li key={p.image} className="reveal w-[44vw] shrink-0 sm:w-auto">
+                <div className="overflow-hidden rounded-[4px] bg-ink-100">
+                  <Img name={p.image} alt={p.alt} className="aspect-[4/5] w-full object-cover" />
+                </div>
+                <p className="mt-3 text-[0.9rem] font-semibold text-ink-950">{p.city}</p>
+                <p className="text-[0.8rem] text-ink-500">{p.stand}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

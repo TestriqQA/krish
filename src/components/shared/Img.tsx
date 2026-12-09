@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { IMAGES, type ImageName } from "@/content/images.gen";
+import { MEDIA, type ImageName } from "@/content/media";
 import { asset } from "@/lib/site";
 
 type Props = {
@@ -16,7 +16,7 @@ type Props = {
  * intrinsic width/height come from the generated manifest so nothing shifts while loading.
  */
 export function Img({ name, alt, className, style, priority = false }: Props) {
-  const { w, h } = IMAGES[name];
+  const { w, h } = MEDIA[name];
   return (
     // eslint-disable-next-line @next/next/no-img-element -- static export: images are optimised at build time
     <img

@@ -10,7 +10,7 @@
  */
 import type { ConceptId, SubPage } from "@/lib/site";
 import type { IconName } from "@/components/shared/Icon";
-import type { ImageName } from "./images.gen";
+import type { ImageName } from "./media";
 
 /* ------------------------------------------------------------------ Company */
 
@@ -76,6 +76,12 @@ export const navFor = (id: ConceptId): NavItem[] => [
 
 /* ------------------------------------------------------------------ Media network */
 
+/**
+ * MSRTC bus-stand boards already installed, counted from the client's installation photo records
+ * ("Fabric Installation" Drive folder: 427 bus-stand folders in 35 district folders, 423 with photos).
+ */
+export const msrtcReach = { stands: "420+", districts: "35" } as const;
+
 export type NetworkId = "msrtc" | "central-railway" | "western-railway" | "nmmt" | "nagpur-metro";
 export type Mode = "Bus" | "Train" | "Metro";
 
@@ -100,20 +106,20 @@ export const networks: readonly Network[] = [
     name: "MSRTC",
     fullName: "Maharashtra State Road Transport Corporation",
     mode: "Bus",
-    region: "Statewide",
-    headline: "Statewide bus-station and bus media",
-    blurb: "Reach travellers at major and district bus stations across Maharashtra, and on board MSRTC buses on routes throughout the state.",
+    region: `Statewide · ${msrtcReach.districts} districts`,
+    headline: `Advertising boards at ${msrtcReach.stands} bus stands`,
+    blurb: `Our boards are already up at ${msrtcReach.stands} MSRTC bus stands in ${msrtcReach.districts} districts — at entrances, platforms and waiting areas — and on board MSRTC buses on routes across the state.`,
     facts: [
-      ["Coverage", "Major and district bus stations, statewide"],
+      ["Bus stands", `${msrtcReach.stands} in ${msrtcReach.districts} districts`],
       ["On board", "Grab handles on all routes"],
       ["Formats", "3 available · 6 coming soon"],
     ],
-    image: "real-bus-stand",
-    imageAlt: "Branding across the front of an MSRTC bus station",
+    image: "msrtc-kolhapur-cbs",
+    imageAlt: "Krish advertising boards across the bus shelter at Kolhapur central bus stand",
     gallery: [
-      ["msrtc-bus-stand", "An MSRTC bus beside a digital advertising display at a bus station"],
-      ["real-bus-stand", "Signboard branding across an MSRTC bus station"],
-      ["real-grab-handles", "Branded grab handles inside an MSRTC bus"],
+      ["msrtc-parel-depot", "MSRTC buses at the Parel depot in Mumbai, with Krish boards along the building"],
+      ["msrtc-nagpur-ganeshpeth", "A Krish advertising board over the platform at Nagpur's Ganeshpeth bus stand"],
+      ["msrtc-mumbai-central-standee", "A Krish pillar board beside waiting passengers at Mumbai Central bus stand"],
     ],
   },
   {
@@ -232,20 +238,20 @@ export const formats: readonly MediaFormat[] = [
   {
     id: "msrtc-bus-stand-branding",
     network: "msrtc",
-    name: "Bus-stand branding and signboards",
-    short: "Bus-stand signboards",
+    name: "Bus-stand advertising boards",
+    short: "Bus-stand boards",
     kind: "Static",
     placement: "Station",
     regions: ["statewide"],
-    summary: "High-visibility branding at major and district bus stations across Maharashtra.",
-    scale: "Statewide",
+    summary: `Framed boards at entrances, platforms, pillars and waiting areas, already installed at ${msrtcReach.stands} MSRTC bus stands.`,
+    scale: `${msrtcReach.stands} bus stands`,
     specs: [
-      ["Locations", "Major and district bus stations"],
+      ["Locations", `${msrtcReach.stands} bus stands, ${msrtcReach.districts} districts`],
+      ["Placements", "Entrances, platforms, pillars, waiting areas"],
       ["Minimum booking", "500 sq ft at one station, 1 month"],
-      ["Artwork", "Supplied to our specification"],
     ],
-    image: "real-bus-stand",
-    imageAlt: "Signboard branding across an MSRTC bus station",
+    image: "msrtc-kolhapur-waiting",
+    imageAlt: "A Krish advertising board above the passenger seating at Kolhapur central bus stand",
     status: "available",
   },
   {
@@ -561,7 +567,7 @@ export const formatsFor = (id: NetworkId) => formats.filter((f) => f.network ===
 /* ------------------------------------------------------------------ Numbers (inventory facts only) */
 
 export const stats = [
-  { value: "5", label: "transit networks", detail: "Road, rail and metro" },
+  { value: msrtcReach.stands, label: "MSRTC bus stands", detail: `Boards installed in ${msrtcReach.districts} districts` },
   { value: "21", label: "local trains to brand", detail: "Central and Western lines" },
   { value: "960", label: "screens inside trains", detail: "Western Railway locals" },
   { value: "77", label: "stations with digital displays", detail: "Mumbai to Surat" },
@@ -586,7 +592,7 @@ export const strengths = [
   },
   {
     title: "Statewide execution",
-    text: "Backed by KIPL's on-ground infrastructure and 90+ professionals working across Maharashtra.",
+    text: `Boards already installed at ${msrtcReach.stands} bus stands in ${msrtcReach.districts} districts, backed by KIPL's 90+ professionals on the ground.`,
   },
   {
     title: "End-to-end capability",
@@ -663,7 +669,7 @@ export const faqs = [
   },
   {
     q: "Where is your media located?",
-    a: "MSRTC media covers major and district bus stations statewide. Central Railway branding runs on the CSMT–Kalyan, Kasara and Karjat corridors. Western Railway media covers Mumbai's western suburbs, with station displays in 77 stations up to Surat. N.M.M.T. buses serve Navi Mumbai, Mumbai, Thane and Borivali, and our metro boards are in 36 Nagpur Metro stations.",
+    a: `MSRTC boards are installed at ${msrtcReach.stands} bus stands in ${msrtcReach.districts} districts, from Mumbai and Pune to Nagpur and Kolhapur. Central Railway branding runs on the CSMT–Kalyan, Kasara and Karjat corridors. Western Railway media covers Mumbai's western suburbs, with station displays in 77 stations up to Surat. N.M.M.T. buses serve Navi Mumbai, Mumbai, Thane and Borivali, and our metro boards are in 36 Nagpur Metro stations.`,
   },
   {
     q: "How is pricing worked out?",
@@ -721,7 +727,7 @@ export const cities: readonly City[] = [
   { id: "nagpur", name: "Nagpur", lon: 79.09, lat: 21.15, networks: ["msrtc", "nagpur-metro"], label: "bottom", major: true },
   { id: "kolhapur", name: "Kolhapur", lon: 74.24, lat: 16.7, networks: ["msrtc"], label: "right", major: true },
   { id: "solapur", name: "Solapur", lon: 75.91, lat: 17.66, networks: ["msrtc"], label: "right", major: true },
-  { id: "amravati", name: "Amravati", lon: 77.75, lat: 20.93, networks: ["msrtc"], label: "bottom", major: true },
+  { id: "amravati", name: "Amravati", lon: 77.75, lat: 20.93, networks: ["msrtc"], label: "top", major: true },
   { id: "nanded", name: "Nanded", lon: 77.32, lat: 19.15, networks: ["msrtc"], label: "right" },
   { id: "jalgaon", name: "Jalgaon", lon: 75.57, lat: 21.0, networks: ["msrtc"], label: "top" },
   { id: "latur", name: "Latur", lon: 76.57, lat: 18.4, networks: ["msrtc"], label: "right" },
@@ -731,10 +737,28 @@ export const cities: readonly City[] = [
   { id: "satara", name: "Satara", lon: 74.0, lat: 17.69, networks: ["msrtc"], label: "right" },
   { id: "akola", name: "Akola", lon: 77.0, lat: 20.71, networks: ["msrtc"], label: "bottom" },
   { id: "dhule", name: "Dhule", lon: 74.78, lat: 20.9, networks: ["msrtc"], label: "top" },
+  // more district towns where MSRTC boards are installed (from the installation photo records)
+  { id: "yavatmal", name: "Yavatmal", lon: 78.12, lat: 20.39, networks: ["msrtc"], label: "right" },
+  { id: "wardha", name: "Wardha", lon: 78.6, lat: 20.74, networks: ["msrtc"], label: "left" },
+  { id: "sangli", name: "Sangli", lon: 74.58, lat: 16.85, networks: ["msrtc"], label: "top" },
+  { id: "beed", name: "Beed", lon: 75.76, lat: 18.99, networks: ["msrtc"], label: "bottom" },
+  { id: "parbhani", name: "Parbhani", lon: 76.77, lat: 19.27, networks: ["msrtc"], label: "top" },
+  { id: "jalna", name: "Jalna", lon: 75.88, lat: 19.84, networks: ["msrtc"], label: "right" },
+  { id: "buldhana", name: "Buldhana", lon: 76.18, lat: 20.53, networks: ["msrtc"], label: "right" },
+  { id: "washim", name: "Washim", lon: 77.13, lat: 20.11, networks: ["msrtc"], label: "right" },
+  { id: "hingoli", name: "Hingoli", lon: 77.15, lat: 19.72, networks: ["msrtc"], label: "right" },
+  { id: "gondia", name: "Gondia", lon: 80.2, lat: 21.46, networks: ["msrtc"], label: "left" },
+  { id: "bhandara", name: "Bhandara", lon: 79.65, lat: 21.17, networks: ["msrtc"], label: "right" },
+  { id: "gadchiroli", name: "Gadchiroli", lon: 80.0, lat: 20.18, networks: ["msrtc"], label: "right" },
+  { id: "nandurbar", name: "Nandurbar", lon: 74.24, lat: 21.37, networks: ["msrtc"], label: "top" },
+  { id: "palghar", name: "Palghar", lon: 72.77, lat: 19.7, networks: ["msrtc"], label: "right" },
+  { id: "alibag", name: "Alibag", lon: 72.87, lat: 18.64, networks: ["msrtc"], label: "bottom" },
+  { id: "dharashiv", name: "Dharashiv", lon: 76.04, lat: 18.19, networks: ["msrtc"], label: "right" },
+  { id: "sindhudurg", name: "Kudal", lon: 73.68, lat: 16.03, networks: ["msrtc"], label: "right" },
 ] as const;
 
 export const coverage: readonly { network: NetworkId; where: string }[] = [
-  { network: "msrtc", where: "Major and district bus stations across all of Maharashtra" },
+  { network: "msrtc", where: `${msrtcReach.stands} bus stands in ${msrtcReach.districts} districts, across all of Maharashtra` },
   { network: "central-railway", where: "Mumbai CSMT to Kalyan, Kasara and Karjat" },
   { network: "western-railway", where: "Mumbai's western suburbs, and 77 stations up to Surat" },
   { network: "nmmt", where: "Navi Mumbai, with routes into Mumbai, Thane and Borivali" },
@@ -743,15 +767,54 @@ export const coverage: readonly { network: NetworkId; where: string }[] = [
 
 /* ------------------------------------------------------------------ Gallery */
 
+/**
+ * "On the ground" pictures. MSRTC entries are real installation photos (with the bus stand in `network`);
+ * the other networks still use representative visuals from the client's deck.
+ */
 export const gallery: readonly { image: ImageName; alt: string; format: string; network: string }[] = [
-  { image: "nmmt-bus-exterior", alt: "A fully wrapped N.M.M.T. bus", format: "Bus full wrap", network: "N.M.M.T." },
+  {
+    image: "msrtc-vasai-navghar",
+    alt: "A long Krish advertising board along the bus shelter at Vasai Navghar bus stand",
+    format: "Bus-stand boards",
+    network: "MSRTC · Vasai",
+  },
+  {
+    image: "msrtc-sambhajinagar-cbs",
+    alt: "A Krish board beside the platform destination sign at Chhatrapati Sambhajinagar central bus stand, above waiting passengers",
+    format: "Bus-stand boards",
+    network: "MSRTC · Chh. Sambhajinagar",
+  },
   { image: "in-train-screen", alt: "A digital screen inside a local train", format: "In-train screens", network: "Western Railway" },
-  { image: "real-pillar-branding", alt: "Pillar branding inside an MSRTC bus station", format: "Bus-stand branding", network: "MSRTC" },
+  {
+    image: "msrtc-mumbai-central",
+    alt: "A Krish advertising board across the front of Mumbai Central bus stand",
+    format: "Bus-stand boards",
+    network: "MSRTC · Mumbai Central",
+  },
   { image: "nagpur-metro-platform", alt: "A backlit board on a metro platform", format: "Platform boards", network: "Nagpur Metro" },
-  { image: "ddis-ticket-counters", alt: "Displays above railway ticket counters", format: "Station displays", network: "Western Railway" },
-  { image: "cr-ac-exterior-wrap", alt: "A fully wrapped AC local train", format: "AC local wrap", network: "Central Railway" },
-  { image: "real-led-hoarding", alt: "A digital LED hoarding at a bus stand", format: "Digital LED hoarding", network: "MSRTC" },
-  { image: "nmmt-window-top", alt: "Window-top advertising panels inside a bus", format: "Bus interior", network: "N.M.M.T." },
+  {
+    image: "msrtc-nashik-mahamarg",
+    alt: "A Krish board above the platform entrance at Nashik Mahamarg bus stand, with passengers below",
+    format: "Bus-stand boards",
+    network: "MSRTC · Nashik",
+  },
+  { image: "nmmt-bus-exterior", alt: "A fully wrapped N.M.M.T. bus", format: "Bus full wrap", network: "N.M.M.T." },
+  {
+    image: "msrtc-swargate",
+    alt: "A large Krish advertising board at Swargate bus stand in Pune",
+    format: "Bus-stand boards",
+    network: "MSRTC · Pune Swargate",
+  },
+];
+
+/** More real bus-stand photos, one per city, for the MSRTC showcase strip. */
+export const installations: readonly { image: ImageName; alt: string; city: string; stand: string }[] = [
+  { image: "msrtc-nanded-gate", alt: "A Krish board over the entrance gate of Nanded central bus stand", city: "Nanded", stand: "Central bus stand" },
+  { image: "msrtc-thane-khopat", alt: "A Krish board under the canopy at Khopat bus stand, Thane", city: "Thane", stand: "Khopat" },
+  { image: "msrtc-wardha", alt: "A Krish advertising board on a wall at Wardha bus stand", city: "Wardha", stand: "Wardha bus stand" },
+  { image: "msrtc-jalgaon-standee", alt: "A Krish pillar board among waiting passengers at Jalgaon bus stand", city: "Jalgaon", stand: "New bus stand" },
+  { image: "msrtc-nanded-bus", alt: "An MSRTC bus pulling in below a Krish board at Nanded bus stand", city: "Nanded", stand: "Central bus stand" },
+  { image: "msrtc-chandrapur-platform", alt: "Krish boards over the platforms at Chandrapur bus stand", city: "Chandrapur", stand: "Chandrapur bus stand" },
 ];
 
 /* ------------------------------------------------------------------ About page */

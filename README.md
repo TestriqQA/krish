@@ -45,28 +45,30 @@ The build is hidden from search engines (`noindex` on every page plus `robots.tx
 
 ## Where things are
 
-| Path                         | Contents                                                                                           |
-| ---------------------------- | -------------------------------------------------------------------------------------------------- |
-| `src/content/site.ts`        | **All copy and data** (networks, formats, FAQs, offices). Shapes mirror the planned Sanity schemas |
-| `src/app/concept-*/`         | Each concept's homepage plus `about/`, `team/` and `contact/`; `layout.tsx` sets fonts and theme   |
-| `src/components/c1, c2, c3/` | Each concept's header, homepage sections (`sections.tsx`) and inner pages (`pages.tsx`)            |
-| `src/components/shared/`     | Quote dialog and form, coverage map, icons, images, mobile action bar, navigation                  |
-| `src/app/globals.css`        | Brand colour scales, motion rules and the three concept themes                                     |
-| `scripts/build-assets.mjs`   | Builds the logo SVG and image crops from the client's files in `docs/` (`npm run assets`)          |
-| `docs/`                      | Client source material (not in the repository: it includes the confidential rate card)             |
+| Path                         | Contents                                                                                              |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `src/content/site.ts`        | **All copy and data** (networks, formats, FAQs, offices). Shapes mirror the planned Sanity schemas    |
+| `src/app/concept-*/`         | Each concept's homepage plus `about/`, `team/` and `contact/`; `layout.tsx` sets fonts and theme      |
+| `src/components/c1, c2, c3/` | Each concept's header, homepage sections (`sections.tsx`) and inner pages (`pages.tsx`)               |
+| `src/components/shared/`     | Quote dialog and form, coverage map, icons, images, mobile action bar, navigation                     |
+| `src/app/globals.css`        | Brand colour scales, motion rules and the three concept themes                                        |
+| `scripts/build-assets.mjs`   | Builds the logo SVG and image crops from the client's files in `docs/` (`npm run assets`)             |
+| `scripts/build-photos.mjs`   | Downloads and crops the real MSRTC bus-stand photos from the client's Drive folder (`npm run photos`) |
+| `docs/`                      | Client source material (not in the repository: it includes the confidential rate card)                |
 
 The `docs/` folder is git-ignored on purpose. The site builds without it, because the logo and images it produces are already committed in `public/`. You only need the client files (ask the project lead) to re-run `npm run assets`.
 
 ## Content rules these concepts follow
 
 - **No rates anywhere.** Prices exist only in the client's rate card; every path on the site leads to "Request a quotation".
-- Every number shown is an inventory fact from the client's deck or rate card (829 boards, 960 screens, 77 stations, and so on).
+- Every number shown is an inventory fact from the client's deck, rate card or installation records (829 boards, 960 screens, 77 stations, 420+ bus stands in 35 districts, and so on).
 - Left out until the client confirms them: audience and footfall figures, client names, testimonials, "exclusive rights" wording, and transport-authority logos.
 - The logo is used exactly as supplied; on dark backgrounds it sits on a white plate.
 
 ## Placeholders to replace before a real launch
 
-- **Images** are crops from the client's deck and rate card ("representative visuals"). Replace the files in `public/images/` with real campaign photography, keeping the same file names.
+- **MSRTC images are real**: photos of Krish boards installed at bus stands, from the client's "Fabric Installation" Drive folder (`npm run photos`, list in `scripts/build-photos.mjs`). The boards still carry Krish's own "advertise here" artwork; swap in photos with brand campaigns when they exist.
+- **Other networks' images** (railway, N.M.M.T., Nagpur Metro) are still crops from the client's deck and rate card ("representative visuals"). Replace the files in `public/images/` with real photography, keeping the same file names.
 - **The enquiry form** validates and shows the full flow but does not send. Connect it to an email service or CRM.
 - **The coverage map** is illustrative: cities are placed by real coordinates, the state outline is simplified.
 - **Team profiles** are placeholders ("Name to be confirmed", no photos) until the client supplies names, photographs and designations.

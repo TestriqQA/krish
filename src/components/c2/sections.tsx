@@ -6,7 +6,9 @@ import {
   divisions,
   faqs,
   gallery,
+  installations,
   journey,
+  msrtcReach,
   networkById,
   networks,
   process,
@@ -15,7 +17,7 @@ import {
   strengths,
   whatsappLink,
 } from "@/content/site";
-import type { ImageName } from "@/content/images.gen";
+import type { ImageName } from "@/content/media";
 import { cx, pageHref } from "@/lib/site";
 import { Icon, type IconName } from "@/components/shared/Icon";
 import { Img, Logo } from "@/components/shared/Img";
@@ -54,7 +56,13 @@ export const primaryBtn =
 /* ------------------------------------------------------------------ Hero */
 
 const HERO_PANELS: { image: ImageName; alt: string; pos: string; title: string; sub: string }[] = [
-  { image: "msrtc-bus-stand", alt: "An MSRTC bus at a bus station", pos: "16% 50%", title: "Road", sub: "MSRTC · N.M.M.T." },
+  {
+    image: "msrtc-nashik-mahamarg",
+    alt: "Passengers below a Krish advertising board at Nashik Mahamarg bus stand",
+    pos: "50% 40%",
+    title: "Road",
+    sub: "MSRTC · N.M.M.T.",
+  },
   { image: "csmt-train", alt: "A Mumbai local train at the platform", pos: "66% 50%", title: "Rail", sub: "Central · Western Railway" },
   { image: "nagpur-metro-platform", alt: "A Nagpur Metro train at a station", pos: "22% 50%", title: "Metro", sub: "Nagpur Metro" },
 ];
@@ -384,11 +392,12 @@ export function Filmstrip() {
             </>
           }
         >
-          A look at the media in place across our networks. Images shown are representative visuals.
+          Our boards are up at {msrtcReach.stands} MSRTC bus stands in {msrtcReach.districts} districts — these photos are from them. Other networks are shown
+          with representative visuals.
         </SectionHead>
       </div>
       <div className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-20 sm:scroll-px-8 sm:px-8 lg:mt-14 lg:scroll-px-[max(3rem,calc((100vw-82.5rem)/2+3rem))] lg:px-[max(3rem,calc((100vw-82.5rem)/2+3rem))] lg:pb-28">
-        {gallery.map((g, i) => (
+        {[...gallery, ...installations.map((p) => ({ image: p.image, alt: p.alt, format: p.city, network: `MSRTC · ${p.stand}` }))].map((g, i) => (
           <figure key={g.image} className="cut-tr group relative w-[76vw] shrink-0 snap-start overflow-hidden bg-brand-900 [--cut:26px] sm:w-[23rem]">
             <Img
               name={g.image}
@@ -398,7 +407,7 @@ export function Filmstrip() {
             <div className="absolute inset-0 bg-gradient-to-t from-night/95 via-night/5 to-transparent" />
             <figcaption className="absolute inset-x-0 bottom-0 p-6">
               <p className="label text-gold-400">
-                <span className="tabular-nums">0{i + 1}</span> · {g.network}
+                <span className="tabular-nums">{String(i + 1).padStart(2, "0")}</span> · {g.network}
               </p>
               <p className="display mt-2 text-[1.5rem] text-white">{g.format}</p>
             </figcaption>

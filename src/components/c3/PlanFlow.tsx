@@ -92,7 +92,10 @@ export function QuoteSection({ showChannels = true }: { showChannels?: boolean }
             ) : (
               <p className="mt-3 text-[0.93rem] leading-relaxed text-ink-600">
                 Nothing added yet. Pick formats in the{" "}
-                <a href={pageHref(3, "", "formats")} className="font-semibold text-brand-700 underline decoration-brand-200 underline-offset-4 hover:decoration-brand-600">
+                <a
+                  href={pageHref(3, "", "formats")}
+                  className="font-semibold text-brand-700 underline decoration-brand-200 underline-offset-4 hover:decoration-brand-600"
+                >
                   media catalogue
                 </a>
                 , or just send the form and tell us what you have in mind.
