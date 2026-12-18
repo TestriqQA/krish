@@ -5,7 +5,7 @@ For a new Claude Code session, or a developer, picking this project up on anothe
 ## Start here
 
 1. Read these before doing anything: this file, [PROJECT-NOTES.md](PROJECT-NOTES.md) (history, decisions, what is left), [README.md](README.md) (running and deploying) and [AGENTS.md](AGENTS.md) (rules for this Next.js version).
-2. If `docs/PROJECT-NOTES-FULL.md` exists, read it too. It is the confidential version, with the client's brief, the problems found in their material and the status of every open question. If it is missing, tell the user: it has to be copied by hand (see "Setting up a new computer").
+2. Read `docs/PROJECT-NOTES-FULL.md` too. It is the confidential version, with the client's brief, the problems found in their material and the status of every open question. The client's own files are in the same folder.
 3. Check what has changed since this was written: `git log --oneline -10`, `git status`, and the live demo.
 4. Then tell the user in a few lines where the project stands and ask what they want next. Do not start building until they say so.
 
@@ -40,7 +40,7 @@ Each concept also has `about/`, `team/` and `contact/`.
 
    The site opens at <http://localhost:3000>.
 
-3. Copy the `docs/` folder from the old computer into the project folder, by USB drive or a private share. It is not in the repository because it holds the client's confidential rate card, questionnaire, deck and logo. The site runs and builds without it. You need it for `npm run assets` and for the full project notes.
+3. The `docs/` folder comes with the clone: the client's rate card, questionnaire, deck and logo, and the full project notes. Nothing in it is published on the website.
 4. Sign in to GitHub, and commit with the same GitHub account as before. Vercel has blocked a deployment once, probably because it did not recognise the commit's author.
 
 Claude's memory from the old computer does not move across. Everything it held that matters is in these files.
@@ -62,7 +62,8 @@ Claude's memory from the old computer does not move across. Everything it held t
 
 - The user often writes in Hinglish. Reply in simple Hinglish when they do, and keep it short and clear. Code and project files stay in English.
 - Commit and push only when the user asks.
-- The repository was public on 18 December 2026. Before pushing, check that nothing confidential is included: no `docs/`, rates, or private phone numbers and emails.
+- `docs/` holds confidential client material, and the repository was still public when it was added on 18 December 2026. The user plans to make the repository private. Check with `gh repo view --json visibility`, and remind them if it is still public.
+- Never copy rates or private contact details from `docs/` into the website.
 - Read the relevant guide in `node_modules/next/dist/docs/` before writing Next.js code. This version differs from older ones.
 
 ## Where to change things

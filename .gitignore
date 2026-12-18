@@ -43,8 +43,5 @@ next-env.d.ts
 # packaged static export
 *.zip
 
-# client source material (includes the confidential rate card): shared outside the repository
-/docs/
-
 # local, per-developer tool settings
 .claude/settings.local.json

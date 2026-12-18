@@ -56,9 +56,9 @@ The build is hidden from search engines (`noindex` on every page plus `robots.tx
 | `src/app/globals.css`        | Brand colour scales, motion rules and the three concept themes                                        |
 | `scripts/build-assets.mjs`   | Builds the logo SVG and image crops from the client's files in `docs/` (`npm run assets`)             |
 | `scripts/build-photos.mjs`   | Downloads and crops the real MSRTC bus-stand photos from the client's Drive folder (`npm run photos`) |
-| `docs/`                      | Client source material (not in the repository: it includes the confidential rate card)                |
+| `docs/`                      | Client source material, including the confidential rate card, and the full project notes              |
 
-The `docs/` folder is git-ignored on purpose. The site builds without it, because the logo and images it produces are already committed in `public/`. You only need the client files (ask the project lead) to re-run `npm run assets`.
+The `docs/` folder is not part of the website: nothing in it is published by the build. It holds confidential client material, so keep this repository private. The files are only needed to re-run `npm run assets`.
 
 ## Content rules these concepts follow
 
