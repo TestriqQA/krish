@@ -41,6 +41,21 @@
   --color-paper: #fbf9f6;
   --color-night: #120a1c;
 
+  /* Text sizes for Concept 2. Use only these, so the same kind of text has the same size on every page.
+     note: captions and details · copy: normal text · lead: introductions and questions ·
+     title-s and title: cards · h3, h2, h1, hero: headings · stat: big numbers.
+     Small uppercase labels and buttons take their size from .label.                                   */
+  --text-note: 0.9375rem;
+  --text-copy: 1.0625rem;
+  --text-lead: 1.1875rem;
+  --text-title-s: 1.3125rem;
+  --text-title: 1.625rem;
+  --text-h3: clamp(1.625rem, 2.8vw, 2.375rem);
+  --text-h2: clamp(2rem, 4.2vw, 3.5rem);
+  --text-h1: clamp(2.25rem, 5.4vw, 4.75rem);
+  --text-hero: clamp(1.75rem, 9vw, 6.5rem);
+  --text-stat: clamp(2.375rem, 4.2vw, 3.75rem);
+
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --breakpoint-3xl: 112rem;
 }
@@ -293,6 +308,9 @@ select.field {
   --accent-fg: var(--color-brand-950);
   --accent-text: var(--color-gold-400);
   --radius: 14px;
+  --map-text: 0.75rem;
+  --map-text-sm: 0.7rem;
+  --map-tip: 0.9375rem;
   --button-radius: 999px;
   --field-bg: rgb(255 255 255 / 0.05);
   --field-line: rgb(255 255 255 / 0.2);
@@ -328,13 +346,25 @@ select.field {
   line-height: 0.9;
   letter-spacing: -0.012em;
 }
+/* Headings break into lines of similar length instead of leaving one word alone. */
+.theme-c2 :is(h1, h2, h3).display {
+  text-wrap: balance;
+}
 .theme-c2 .label {
   font-weight: 600;
   font-stretch: 112%;
   text-transform: uppercase;
-  letter-spacing: 0.16em;
-  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  font-size: 0.8125rem;
   line-height: 1.2;
+}
+/* The quote form and the phone bar are shared with the other concepts; here they follow this concept's sizes. */
+.theme-c2 :is(.quote-dialog, .quote-form) :is(label, legend, button[aria-pressed], p:not(:has(+ h2))) {
+  font-size: var(--text-note);
+}
+.theme-c2 .action-bar > * {
+  font-size: 0.8125rem;
+  letter-spacing: 0;
 }
 /* A slim scrollbar without a track, so it does not square off the round corners of the quote dialog. */
 .theme-c2 .quote-dialog {

@@ -39,7 +39,7 @@ export function followPointer(e: PointerEvent<HTMLElement>) {
 }
 
 const firstName = (person: Person) => person.name?.split(" ")[0];
-const pill = "inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 text-[0.86rem] font-semibold text-white/75";
+const pill = "inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 text-note font-semibold text-white/75";
 
 /* ------------------------------------------------------------------ Leadership */
 
@@ -61,24 +61,24 @@ function LeaderCard({ person }: { person: Person }) {
             <Icon name="linkedin" size={17} /> Connect on LinkedIn
           </a>
         ) : (
-          <p className="mt-6 text-[0.9rem] text-white/65">Photo and LinkedIn to come</p>
+          <p className="mt-6 text-note text-white/65">Photo and LinkedIn to come</p>
         )}
       </div>
 
       <div className="max-md:text-center">
         <p className="label text-gold-400">{person.role}</p>
-        <h3 className="mt-3 text-[clamp(1.6rem,3vw,2.3rem)] font-bold leading-tight text-white">{person.name ?? "Name to be confirmed"}</h3>
+        <h3 className="mt-3 text-h3 font-bold leading-tight text-white">{person.name ?? "Name to be confirmed"}</h3>
         <p className={cx(pill, "mt-4")}>
           <span aria-hidden="true" className="size-1.5 rounded-full bg-gold-400" />
           {person.experience ?? "Experience to be confirmed"}
         </p>
-        <p className="mt-5 text-[1.02rem] leading-relaxed text-white/75">{person.bio}</p>
+        <p className="mt-5 text-copy leading-relaxed text-white/75">{person.bio}</p>
         {person.owns && (
           <div className="mt-6 border-t border-white/12 pt-5 text-left">
-            <h4 className="text-[0.95rem] font-bold text-white">What {firstName(person) ?? "this role"} looks after</h4>
+            <h4 className="text-copy font-bold text-white">What {firstName(person) ?? "this role"} looks after</h4>
             <ul className="mt-3 grid gap-2.5">
               {person.owns.map((item) => (
-                <li key={item} className="flex gap-3 text-[0.98rem] leading-snug text-white/75">
+                <li key={item} className="flex gap-3 text-copy leading-snug text-white/75">
                   <Icon name="check" size={17} stroke={2.4} className="mt-0.5 shrink-0 text-gold-400" />
                   {item}
                 </li>
@@ -204,24 +204,24 @@ export function TeamCards() {
             <div className="flex items-center gap-4">
               <Portrait person={p} className="size-20" />
               <div className="min-w-0">
-                <h4 className="text-[1.15rem] font-bold leading-tight text-white">{p.name ?? "Name to be confirmed"}</h4>
-                <p className="mt-1.5 text-[0.9rem] font-semibold leading-snug text-gold-400">{p.role}</p>
+                <h4 className="text-title-s font-bold leading-tight text-white">{p.name ?? "Name to be confirmed"}</h4>
+                <p className="mt-1.5 text-note font-semibold leading-snug text-gold-400">{p.role}</p>
               </div>
             </div>
-            <p className="mb-6 mt-5 text-[0.98rem] leading-relaxed text-white/75">{p.bio}</p>
+            <p className="mb-6 mt-5 text-copy leading-relaxed text-white/75">{p.bio}</p>
             {p.skills && (
               <ul className="mt-auto flex flex-wrap gap-2">
                 {p.skills.map((s) => (
                   <li
                     key={s}
-                    className="rounded-full border border-white/12 bg-white/[0.05] px-3 py-1 text-[0.82rem] font-semibold text-white/75 transition-colors duration-300 group-hover:border-gold-400/50 group-hover:text-white"
+                    className="rounded-full border border-white/12 bg-white/[0.05] px-3 py-1 text-note font-semibold text-white/75 transition-colors duration-300 group-hover:border-gold-400/50 group-hover:text-white"
                   >
                     {s}
                   </li>
                 ))}
               </ul>
             )}
-            <div className="mt-5 border-t border-white/12 pt-4 text-[0.92rem]">
+            <div className="mt-5 border-t border-white/12 pt-4 text-note">
               {p.linkedin ? (
                 <a
                   href={p.linkedin}

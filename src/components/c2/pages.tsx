@@ -38,7 +38,7 @@ export function PageHero({ parent, crumb, label, title, lead, actions, children 
       </div>
       <div className="wrap relative grid items-end gap-x-12 gap-y-12 pb-16 pt-6 lg:grid-cols-12 lg:pb-24 lg:pt-10">
         <div className="lg:col-span-7">
-          <nav aria-label="Breadcrumb" className="label rise text-[0.7rem] text-white/60">
+          <nav aria-label="Breadcrumb" className="label rise text-white/60">
             <a href={pageHref(2)} className="hover:text-gold-400">
               Home
             </a>
@@ -58,8 +58,8 @@ export function PageHero({ parent, crumb, label, title, lead, actions, children 
           <div className="rise mt-10">
             <Kicker>{label}</Kicker>
           </div>
-          <h1 className="display rise rise-1 mt-6 text-[clamp(2.3rem,6.2vw,5.4rem)] text-white">{title}</h1>
-          <p className="rise rise-2 mt-7 max-w-[34rem] text-[1.12rem] leading-relaxed text-white/75">{lead}</p>
+          <h1 className="display rise rise-1 mt-6 text-h1 text-white">{title}</h1>
+          <p className="rise rise-2 mt-7 max-w-[34rem] text-lead leading-relaxed text-white/75">{lead}</p>
           {actions && <div className="rise rise-3 mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">{actions}</div>}
         </div>
         {children && <div className="rise rise-3 lg:col-span-5">{children}</div>}
@@ -71,11 +71,11 @@ export function PageHero({ parent, crumb, label, title, lead, actions, children 
 export function FactsBand({ facts }: { facts: readonly (readonly [string, string])[] }) {
   return (
     <GoldPanel aria-label="Key facts" className="py-12 lg:py-16">
-      <dl className={cx("grid grid-cols-2 gap-x-8 gap-y-10", facts.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4")}>
+      <dl className={cx("grid grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-8", facts.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4")}>
         {facts.map(([value, label]) => (
           <div key={label} className="reveal flex flex-col-reverse justify-end">
-            <dt className="label mt-3 text-[0.7rem] leading-snug text-brand-950">{label}</dt>
-            <dd className="display flex h-[0.9em] items-end text-[clamp(2.3rem,4.6vw,4rem)]">
+            <dt className="label mt-3 leading-snug text-brand-950 max-sm:tracking-[0.01em]!">{label}</dt>
+            <dd className="display flex h-[0.9em] items-end text-stat">
               {/* long words ("Statewide") are set smaller but share the numbers' baseline */}
               <span className={value.length > 4 ? "text-[0.55em]" : undefined}>{value}</span>
             </dd>
@@ -100,8 +100,8 @@ function Route({ stops }: { stops: readonly { tag: string; title: string; text: 
             <span className="size-1.5 rounded-full bg-gold-400" />
           </span>
           <p className="label text-white/60">{s.tag}</p>
-          <h3 className="display mt-2.5 text-[1.45rem] text-white">{s.title}</h3>
-          <p className="mt-2 max-w-[52ch] text-[1rem] leading-relaxed text-white/70">{s.text}</p>
+          <h3 className="display mt-2.5 text-title-s text-white">{s.title}</h3>
+          <p className="mt-2 max-w-[52ch] text-copy leading-relaxed text-white/70">{s.text}</p>
         </li>
       ))}
     </ol>
@@ -141,11 +141,11 @@ export function AboutPage() {
         <div className="wrap grid gap-x-16 gap-y-12 py-20 lg:grid-cols-12 lg:py-28">
           <div className="lg:col-span-6">
             <Kicker>Our story</Kicker>
-            <h2 className="display reveal mt-5 text-[clamp(2.1rem,4.4vw,3.8rem)] text-white">
+            <h2 className="display reveal mt-5 text-h2 text-white">
               From public projects <span className="text-gold-400">to public spaces</span>
             </h2>
-            <p className="mt-8 text-[1.18rem] leading-relaxed text-white">{aboutPage.story[0]}</p>
-            <p className="mt-5 text-[1.02rem] leading-relaxed text-white/70">{aboutPage.story[1]}</p>
+            <p className="mt-8 text-lead leading-relaxed text-white">{aboutPage.story[0]}</p>
+            <p className="mt-5 text-copy leading-relaxed text-white/70">{aboutPage.story[1]}</p>
           </div>
           <div className="lg:col-span-5 lg:col-start-8 lg:pt-4">
             <div className="rounded-3xl border border-white/12 bg-[#170d26] p-7 sm:p-9">
@@ -171,21 +171,21 @@ export function AboutPage() {
           >
             Innovation, collaboration and impact: behind how we plan, build and look after every campaign.
           </SectionHead>
-          <ul className="mt-12 grid gap-3 md:grid-cols-3 lg:mt-14">
+          <ul className="mt-12 grid gap-3 lg:mt-14 lg:grid-cols-3">
             {aboutPage.values.map((v, i) => (
               <li
                 key={v.title}
                 className={cx("rounded-3xl reveal flex flex-col p-8 lg:p-10", i === 0 ? "bg-gold-400 text-brand-950" : "bg-[#241338] text-white")}
               >
                 <span className={cx("label tabular-nums", i === 0 ? "text-brand-950/60" : "text-white/55")}>0{i + 1}</span>
-                <h3 className="display mt-10 text-[1.6rem] sm:text-[2rem]">{v.title}</h3>
-                <p className={cx("mt-3 text-[1rem] leading-relaxed", i === 0 ? "text-brand-950/80" : "text-white/70")}>{v.text}</p>
+                <h3 className="display mt-10 text-title lg:text-title-s xl:text-title">{v.title}</h3>
+                <p className={cx("mt-3 text-copy leading-relaxed", i === 0 ? "text-brand-950/80" : "text-white/70")}>{v.text}</p>
               </li>
             ))}
           </ul>
           <ul className="mt-8 flex flex-wrap gap-2">
             {aboutPage.pillars.map((p) => (
-              <li key={p} className="label rounded-full border border-white/15 px-5 py-3 text-[0.7rem] text-white/80">
+              <li key={p} className="label rounded-full border border-white/15 px-5 py-3 text-white/80">
                 {p}
               </li>
             ))}
@@ -206,29 +206,29 @@ export function AboutPage() {
           >
             Krish Outdoor Media draws on the people, systems and statewide reach of Krish Intratrade&rsquo;s other divisions.
           </SectionHead>
-          <ul className="mt-12 grid gap-px overflow-clip rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+          <ul className="mt-12 grid gap-px overflow-clip rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:mt-14 xl:grid-cols-4">
             {divisions.map((d, i) => (
               <li key={d.title} className={cx("reveal flex flex-col p-7 lg:p-8", d.current ? "bg-brand-700" : "bg-night")}>
                 <span className={cx("label tabular-nums", d.current ? "text-gold-400" : "text-white/55")}>0{i + 1}</span>
-                <h3 className={cx("display mt-6 text-[1.45rem]", d.current ? "text-gold-400" : "text-white")}>{d.title}</h3>
-                <ul className="mt-4 space-y-2 text-[0.95rem] leading-snug text-white/70">
+                <h3 className={cx("display mt-6 text-title-s", d.current ? "text-gold-400" : "text-white")}>{d.title}</h3>
+                <ul className="mt-4 space-y-2 text-copy leading-snug text-white/70">
                   {d.items.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-                {d.current && <span className="label mt-6 self-start rounded-full bg-gold-400 px-2.5 py-1 text-[0.6rem] text-brand-950">This website</span>}
+                {d.current && <span className="label mt-6 self-start rounded-full bg-gold-400 px-2.5 py-1 text-brand-950">This website</span>}
               </li>
             ))}
           </ul>
           <div className="mt-16 grid gap-x-12 gap-y-8 lg:mt-20 lg:grid-cols-12">
-            <h3 className="display text-[clamp(1.6rem,2.8vw,2.4rem)] text-white lg:col-span-4">
+            <h3 className="display text-h3 text-white lg:col-span-4">
               Proven in <span className="text-gold-400">public projects</span>
             </h3>
             <dl className="grid gap-x-8 gap-y-8 sm:grid-cols-3 lg:col-span-8">
               {publicWork.map((w) => (
                 <div key={w.label} className="reveal flex flex-col-reverse justify-end border-t-2 border-gold-400/60 pt-5">
-                  <dt className="mt-3 max-w-[26ch] text-[1rem] leading-snug text-white/75">{w.label}</dt>
-                  <dd className="display text-[clamp(2.2rem,4vw,3.4rem)] text-gold-400">{w.value}</dd>
+                  <dt className="mt-3 max-w-[26ch] text-copy leading-snug text-white/75">{w.label}</dt>
+                  <dd className="display text-stat text-gold-400">{w.value}</dd>
                 </div>
               ))}
             </dl>
@@ -281,13 +281,13 @@ export function TeamPage() {
         </div>
         <LeadershipCarousel />
         <div className="wrap pb-20 pt-20 lg:pb-28 lg:pt-24">
-          <h3 id="wider-team" className="display text-center text-[clamp(1.6rem,3vw,2.5rem)] text-white">
+          <h3 id="wider-team" className="display text-center text-h3 text-white">
             The <span className="text-gold-400">wider team</span>
           </h3>
           <div className="mt-10">
             <TeamCards />
           </div>
-          <p className="mt-8 text-center text-[0.84rem] text-white/60">{peopleNote}</p>
+          <p className="mt-8 text-center text-note text-white/60">{peopleNote}</p>
         </div>
       </section>
 
@@ -313,8 +313,8 @@ export function TeamPage() {
                 <span className="grid size-11 place-items-center rounded-full border border-gold-400/60 text-gold-400">
                   <Icon name={f.icon} size={19} stroke={1.7} />
                 </span>
-                <h3 className="text-[1.15rem] font-bold text-white">{f.title}</h3>
-                <p className="col-start-2 text-[0.98rem] leading-relaxed text-white/70 lg:col-start-auto">{f.text}</p>
+                <h3 className="text-title-s font-bold text-white">{f.title}</h3>
+                <p className="col-start-2 text-copy leading-relaxed text-white/70 lg:col-start-auto">{f.text}</p>
                 <span className="label hidden tabular-nums text-white/40 lg:block">0{i + 1}</span>
               </li>
             ))}
@@ -330,12 +330,12 @@ export function TeamPage() {
           <div className="rounded-[2rem] grid gap-x-12 gap-y-6 border border-gold-400/40 bg-[#1c1030] p-8 sm:p-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <Kicker>Careers</Kicker>
-              <h2 className="display reveal mt-5 text-[clamp(2rem,4vw,3.2rem)] text-white">
+              <h2 className="display reveal mt-5 text-h2 text-white">
                 Grow <span className="text-gold-400">with Krish</span>
               </h2>
             </div>
             <div className="self-end lg:col-span-6 lg:col-start-7">
-              <p className="text-[1.08rem] leading-relaxed text-white/75">{teamPage.careers}</p>
+              <p className="text-copy leading-relaxed text-white/75">{teamPage.careers}</p>
               <a href={pageHref(2, "careers")} className={cx(goldLink, "mt-6")}>
                 See careers <Icon name="arrow-right" size={16} stroke={2.2} />
               </a>
@@ -381,8 +381,8 @@ export function ContactPage() {
                   <Icon name={c.icon} size={19} />
                 </span>
                 <span className="min-w-0">
-                  <span className="label block text-[0.62rem] text-white/55">{c.label}</span>
-                  <span className="mt-1 block break-all text-[1.12rem] font-bold text-white group-hover:text-gold-400">{c.value}</span>
+                  <span className="label block text-white/55">{c.label}</span>
+                  <span className="mt-1 block break-all text-copy font-bold text-white xl:text-title-s group-hover:text-gold-400">{c.value}</span>
                 </span>
               </a>
             </li>
@@ -394,7 +394,7 @@ export function ContactPage() {
         <div className="wrap grid gap-x-14 gap-y-14 py-16 lg:grid-cols-12 lg:py-24">
           <div className="rounded-3xl border border-white/12 bg-night p-6 sm:p-10 lg:col-span-7">
             <Kicker>Request a quotation</Kicker>
-            <h2 className="display mt-5 text-[clamp(1.8rem,3vw,2.5rem)] text-white">Tell us about your campaign</h2>
+            <h2 className="display mt-5 text-h3 text-white">Tell us about your campaign</h2>
             <QuoteForm className="mt-8" />
           </div>
 
@@ -404,8 +404,8 @@ export function ContactPage() {
               {company.offices.map((o, i) => (
                 <address key={o.label} className="rounded-3xl not-italic border border-white/12 bg-night p-7">
                   <p className="label tabular-nums text-gold-400">0{i + 1}</p>
-                  <p className="display mt-3 text-[1.35rem] text-white">{o.label}</p>
-                  <p className="mt-3 text-[0.98rem] leading-relaxed text-white/75">
+                  <p className="display mt-3 text-title text-white">{o.label}</p>
+                  <p className="mt-3 text-copy leading-relaxed text-white/75">
                     {o.lines.map((line) => (
                       <span key={line} className="block">
                         {line}
@@ -426,7 +426,7 @@ export function ContactPage() {
         <div className="wrap grid gap-x-16 gap-y-12 py-20 lg:grid-cols-12 lg:py-24">
           <div className="lg:col-span-5">
             <Kicker>What happens next</Kicker>
-            <h2 className="display reveal mt-5 text-[clamp(2rem,4vw,3.2rem)] text-white">
+            <h2 className="display reveal mt-5 text-h2 text-white">
               From enquiry <span className="text-gold-400">to quotation</span>
             </h2>
           </div>
@@ -440,7 +440,7 @@ export function ContactPage() {
         <div className="wrap grid gap-x-16 gap-y-10 py-20 lg:grid-cols-12 lg:py-24">
           <div className="lg:col-span-4">
             <Kicker>Before you book</Kicker>
-            <h2 className="display reveal mt-5 text-[clamp(2rem,4vw,3.2rem)] text-white">
+            <h2 className="display reveal mt-5 text-h2 text-white">
               Good <span className="text-gold-400">to know</span>
             </h2>
             <a href={pageHref(2, "", "faq")} className={cx(goldLink, "mt-6")}>
@@ -450,13 +450,13 @@ export function ContactPage() {
           <div className="lg:col-span-8">
             {contactFaqs.map((f) => (
               <details key={f.q} className="group border-t border-white/12 last:border-b">
-                <summary className="flex items-center justify-between gap-6 py-6 text-[1.18rem] font-semibold text-white transition-colors hover:text-gold-400">
+                <summary className="flex items-center justify-between gap-6 py-6 text-lead font-semibold text-white transition-colors hover:text-gold-400">
                   {f.q}
                   <span className="grid size-9 shrink-0 place-items-center rounded-full border border-white/25 text-white transition-[transform,background-color,color,border-color] duration-300 group-open:rotate-45 group-open:border-gold-400 group-open:bg-gold-400 group-open:text-brand-950">
                     <Icon name="plus" size={16} stroke={2} />
                   </span>
                 </summary>
-                <p className="max-w-[68ch] pb-7 pr-12 text-[1.02rem] leading-relaxed text-white/70">{f.a}</p>
+                <p className="max-w-[68ch] pb-7 pr-12 text-copy leading-relaxed text-white/70">{f.a}</p>
               </details>
             ))}
           </div>

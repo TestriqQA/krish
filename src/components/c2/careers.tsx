@@ -48,8 +48,8 @@ export function CareersWall() {
                   <Img name={tile.image} alt="" priority={j < 4} className="aspect-[4/5] w-full rounded-3xl bg-brand-900 object-cover" />
                 ) : (
                   <div className={cx("rounded-3xl p-5 sm:p-7", i === 0 ? "bg-gold-400 text-brand-950" : "bg-brand-700 text-white")}>
-                    <p className="display text-[2.4rem] sm:text-[3.4rem]">{tile.value}</p>
-                    <p className="mt-2 text-[0.95rem] font-semibold leading-snug">{tile.label}</p>
+                    <p className="display text-h3 sm:text-stat">{tile.value}</p>
+                    <p className="mt-2 text-copy font-semibold leading-snug">{tile.label}</p>
                   </div>
                 )}
               </div>
@@ -98,8 +98,8 @@ export function Teams() {
                 <span className="grid size-13 place-items-center rounded-2xl bg-white/[0.08] text-gold-400 transition-colors duration-300 group-hover:bg-gold-400 group-hover:text-brand-950">
                   <Icon name={f.icon} size={24} stroke={1.7} />
                 </span>
-                <h3 className="mt-6 text-[1.3rem] font-bold leading-tight text-white">{f.title}</h3>
-                <p className="mb-6 mt-2.5 text-[0.98rem] leading-relaxed text-white/70">{f.text}</p>
+                <h3 className="mt-6 text-title-s font-bold leading-tight text-white">{f.title}</h3>
+                <p className="mb-6 mt-2.5 text-copy leading-relaxed text-white/70">{f.text}</p>
                 <span className="mt-auto inline-flex items-center gap-2 font-semibold text-gold-400">
                   See openings
                   <Icon name="arrow-right" size={16} stroke={2.2} className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -113,8 +113,8 @@ export function Teams() {
               onClick={() => setRole(ANY_ROLE)}
               className="group flex h-full flex-col rounded-3xl bg-gold-400 p-6 text-brand-950 transition-transform duration-500 ease-out-expo hover:-translate-y-2 motion-reduce:translate-none sm:p-7"
             >
-              <h3 className="display text-[1.7rem]">Not sure where you fit?</h3>
-              <p className="mb-6 mt-3 text-[1rem] leading-relaxed text-brand-950/80">Send us your CV and tell us what you are good at.</p>
+              <h3 className="display text-title">Not sure where you fit?</h3>
+              <p className="mb-6 mt-3 text-copy leading-relaxed text-brand-950/80">Send us your CV and tell us what you are good at.</p>
               <span className="mt-auto inline-flex items-center gap-2 font-bold">
                 Apply for any role
                 <Icon name="arrow-right" size={16} stroke={2.2} className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -158,7 +158,7 @@ export function Openings() {
                 aria-pressed={team === t}
                 onClick={() => setTeam(t)}
                 className={cx(
-                  "rounded-full border px-4 py-2.5 text-[0.92rem] font-semibold transition-colors",
+                  "rounded-full border px-4 py-2.5 text-note font-semibold transition-colors",
                   team === t ? "border-gold-400 bg-gold-400 text-brand-950" : "border-white/20 text-white/80 hover:border-white/50 hover:text-white",
                 )}
               >
@@ -175,7 +175,7 @@ export function Openings() {
         </div>
 
         {jobs.some((j) => j.sample) && (
-          <p className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.95rem] text-white/75">
+          <p className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-copy text-white/75">
             <PlaceholderTag>Sample listings</PlaceholderTag> These show the layout only. They are not real vacancies.
           </p>
         )}
@@ -190,9 +190,9 @@ export function Openings() {
               <li key={job.id}>
                 <details className="group rounded-3xl border border-white/12 bg-night transition-colors open:border-gold-400/60 hover:border-gold-400/60">
                   <summary className="grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 rounded-3xl p-5 sm:px-8 sm:py-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1.2fr)_minmax(0,1fr)_auto]">
-                    <span className="text-[1.2rem] font-bold text-white">{job.title}</span>
-                    <span className="col-start-1 text-[0.96rem] text-white/70 lg:col-start-auto">{job.team}</span>
-                    <span className="col-start-1 flex items-center gap-2 text-[0.96rem] text-white/70 lg:col-start-auto">
+                    <span className="text-title-s font-bold text-white">{job.title}</span>
+                    <span className="col-start-1 text-copy text-white/70 lg:col-start-auto">{job.team}</span>
+                    <span className="col-start-1 flex items-center gap-2 text-copy text-white/70 lg:col-start-auto">
                       <Icon name="pin" size={16} className="shrink-0 text-gold-400" /> {job.place}
                     </span>
                     <span className="col-start-2 row-start-1 grid size-10 place-items-center rounded-full border border-white/25 text-white transition-[transform,background-color,color,border-color] duration-300 group-open:rotate-45 group-open:border-gold-400 group-open:bg-gold-400 group-open:text-brand-950 lg:col-start-auto lg:row-start-auto">
@@ -202,20 +202,20 @@ export function Openings() {
                   <div className="grid gap-x-12 gap-y-7 border-t border-white/10 p-5 sm:p-8 lg:grid-cols-[1fr_1fr_auto]">
                     <div>
                       <h3 className="font-bold text-white">What the team does</h3>
-                      <p className="mt-2 text-[0.98rem] leading-relaxed text-white/70">{work?.text}</p>
+                      <p className="mt-2 text-copy leading-relaxed text-white/70">{work?.text}</p>
                     </div>
                     <div>
                       <h3 className="font-bold text-white">What we look for</h3>
                       {job.lookingFor ? (
-                        <ul className="mt-2 list-disc space-y-1 pl-5 text-[0.98rem] leading-relaxed text-white/70">
+                        <ul className="mt-2 list-disc space-y-1 pl-5 text-copy leading-relaxed text-white/70">
                           {job.lookingFor.map((l) => (
                             <li key={l}>{l}</li>
                           ))}
                         </ul>
                       ) : (
-                        <p className="mt-2 text-[0.98rem] leading-relaxed text-white/70">Skills and qualifications to be confirmed.</p>
+                        <p className="mt-2 text-copy leading-relaxed text-white/70">Skills and qualifications to be confirmed.</p>
                       )}
-                      <p className="mt-2 text-[0.98rem] text-white/70">
+                      <p className="mt-2 text-copy text-white/70">
                         {job.experience ?? "Experience to be confirmed"} · {job.type ?? "Job type to be confirmed"}
                       </p>
                     </div>
@@ -235,7 +235,7 @@ export function Openings() {
 
         {list.length === 0 && (
           <div className="mt-5 rounded-3xl border border-dashed border-white/25 p-8 text-center">
-            <p className="text-[1.15rem] font-bold text-white">No openings here right now</p>
+            <p className="text-title-s font-bold text-white">No openings here right now</p>
             <p className="mt-2 text-white/70">
               Try another team or location, or{" "}
               <a href="#apply" onClick={() => setRole(ANY_ROLE)} className="font-semibold text-gold-400 underline underline-offset-4">
@@ -258,15 +258,15 @@ const MAX_MB = 5;
 export function ApplySection() {
   return (
     <section id="apply" className="border-t border-white/10 bg-[#170d26]">
-      <div className="wrap grid gap-x-16 gap-y-12 py-20 lg:grid-cols-12 lg:py-28">
+      <div className="wrap grid gap-x-16 gap-y-12 py-20 *:min-w-0 lg:grid-cols-12 lg:py-28">
         <div className="lg:col-span-5">
           <Kicker>Apply</Kicker>
-          <h2 className="display reveal mt-5 text-[clamp(2.1rem,4vw,3.5rem)] text-white">
+          <h2 className="display reveal mt-5 text-h2 text-white">
             Come and <span className="text-gold-400">work with us</span>
           </h2>
-          <p className="mt-7 max-w-[42ch] text-[1.08rem] leading-relaxed text-white/75">Tell us who you are and attach your CV.</p>
+          <p className="mt-7 max-w-[42ch] text-copy leading-relaxed text-white/75">Tell us who you are and attach your CV.</p>
           <p className="mt-8 text-white/70">Prefer email?</p>
-          <a href={careersMail} className="mt-1 inline-flex items-center gap-2.5 break-all text-[1.1rem] font-bold text-white hover:text-gold-400">
+          <a href={careersMail} className="mt-1 inline-flex items-center gap-2.5 break-all text-title-s font-bold text-white hover:text-gold-400">
             <Icon name="mail" size={18} className="shrink-0 text-gold-400" /> {company.email}
           </a>
         </div>
@@ -321,7 +321,7 @@ function ApplyForm() {
         <span className="grid size-14 place-items-center rounded-full bg-gold-400 text-brand-950">
           <Icon name="check" size={26} stroke={2.2} />
         </span>
-        <h3 className="mt-6 text-[1.7rem] font-bold text-white">Thank you, {sent}.</h3>
+        <h3 className="mt-6 text-title font-bold text-white">Thank you, {sent}.</h3>
         <p className="mt-4 max-w-[52ch] leading-relaxed text-white/75">
           Prototype note: this form is not connected yet, so nothing was sent and your CV was not uploaded. To apply now, write to{" "}
           <a href={careersMail} className="font-semibold text-gold-400 underline underline-offset-4">
@@ -333,10 +333,10 @@ function ApplyForm() {
     );
   }
 
-  const label = "mb-1.5 block text-[0.9rem] font-medium text-white";
+  const label = "mb-1.5 block text-note font-medium text-white";
   const error = (key: FieldName) =>
     errors[key] && (
-      <p id={`${uid}-${key}-err`} className="mt-1.5 text-[0.88rem] font-medium text-[#ff9b8f]">
+      <p id={`${uid}-${key}-err`} className="mt-1.5 text-note font-medium text-[#ff9b8f]">
         {errors[key]}
       </p>
     );
@@ -405,8 +405,8 @@ function ApplyForm() {
             <Icon name={file ? "check" : "file"} size={19} stroke={2} />
           </span>
           <span className="min-w-0">
-            <span className="block truncate font-semibold text-white">{file ?? "Choose a file or drop it here"}</span>
-            <span className="block text-[0.88rem] text-white/65">{file ? "Click to choose another file" : `PDF or Word, up to ${MAX_MB} MB`}</span>
+            <span className="block truncate font-semibold text-white">{file ?? "Choose or drop a file"}</span>
+            <span className="block text-note text-white/65">{file ? "Click to choose another file" : `PDF or Word, up to ${MAX_MB} MB`}</span>
           </span>
           <input
             {...field("cv")}
@@ -427,7 +427,7 @@ function ApplyForm() {
       </div>
 
       <div className="mt-5">
-        <label className="flex items-start gap-3 text-[0.92rem] leading-snug text-white/70">
+        <label className="flex items-start gap-3 text-note leading-snug text-white/70">
           <input {...field("consent")} type="checkbox" className="mt-0.5 size-[1.05rem] shrink-0 accent-gold-400" />
           <span>I agree that {company.brand} may keep my details and CV to consider me for a job and to contact me about it.</span>
         </label>

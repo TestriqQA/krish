@@ -42,8 +42,8 @@ export function CaseGrid() {
               <span className="label block text-gold-400">
                 {networkById(c.network).name} · {c.kind}
               </span>
-              <span className="display mt-3 block text-[clamp(1.6rem,2.8vw,2.5rem)] text-white">{c.title}</span>
-              <span className="mt-3 block max-w-[44ch] text-[1rem] leading-relaxed text-white/80">{c.summary}</span>
+              <span className="display mt-3 block text-h3 text-white">{c.title}</span>
+              <span className="mt-3 block max-w-[44ch] text-copy leading-relaxed text-white/80">{c.summary}</span>
               <span className="label mt-6 inline-flex items-center gap-2.5 text-gold-400">
                 Read the story
                 <Icon name="arrow-right" size={16} stroke={2.2} className="transition-transform duration-300 ease-out-expo group-hover:translate-x-1" />
@@ -56,8 +56,8 @@ export function CaseGrid() {
         <li key={s.title} className="reveal flex flex-col overflow-clip rounded-3xl border border-dashed border-white/20 bg-[#1c1030] lg:col-span-3">
           <PhotoSlot icon={s.icon} className="h-52 lg:h-auto lg:flex-1" />
           <div className="p-6">
-            <h3 className="display text-[1.2rem] text-white">{s.title}</h3>
-            <p className="mt-2.5 text-[0.92rem] leading-relaxed text-white/65">Needed from the client: {caseNeeds.toLowerCase()}.</p>
+            <h3 className="display text-title-s text-white">{s.title}</h3>
+            <p className="mt-2.5 text-note leading-relaxed text-white/65">Needed from the client: {caseNeeds.toLowerCase()}.</p>
           </div>
         </li>
       ))}
@@ -107,9 +107,9 @@ export function Testimonials() {
         <ul className="mt-12 grid gap-3 md:grid-cols-3 lg:mt-14">
           {testimonials.map((t) => (
             <li key={t.name} className="reveal flex flex-col rounded-3xl bg-[#1c1030] p-8">
-              <blockquote className="text-[1.15rem] leading-relaxed text-white">&ldquo;{t.quote}&rdquo;</blockquote>
+              <blockquote className="text-lead leading-relaxed text-white">&ldquo;{t.quote}&rdquo;</blockquote>
               <p className="mt-auto pt-8 font-semibold text-white">{t.name}</p>
-              <p className="mt-1 text-[0.92rem] text-white/65">
+              <p className="mt-1 text-note text-white/65">
                 {t.role}, {t.company}
               </p>
             </li>
@@ -118,10 +118,8 @@ export function Testimonials() {
             Array.from({ length: testimonialSlots }, (_, i) => (
               <li key={i} className="reveal flex min-h-64 flex-col items-start rounded-3xl border border-dashed border-white/20 bg-[#1c1030] p-8">
                 <PlaceholderTag />
-                <p className="mt-6 text-[1.05rem] leading-relaxed text-white/75">
-                  A client&rsquo;s words about working with Krish Outdoor Media will appear here.
-                </p>
-                <p className="mt-auto pt-8 text-[0.92rem] text-white/60">Name, designation and company to be confirmed</p>
+                <p className="mt-6 text-copy leading-relaxed text-white/75">A client&rsquo;s words about working with Krish Outdoor Media will appear here.</p>
+                <p className="mt-auto pt-8 text-note text-white/60">Name, designation and company to be confirmed</p>
               </li>
             ))}
         </ul>
@@ -151,13 +149,13 @@ export function TeamLife() {
             <li key={item.title} className={cx("reveal relative overflow-hidden rounded-3xl", i === 0 || i === 3 ? "lg:col-span-7" : "lg:col-span-5")}>
               <PhotoSlot icon={item.icon} className="h-72 lg:h-80" />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/90 to-transparent p-6 pt-14">
-                <h3 className="display text-[1.35rem] text-white">{item.title}</h3>
-                <p className="mt-1.5 text-[0.96rem] text-white/75">{item.text}</p>
+                <h3 className="display text-title text-white">{item.title}</h3>
+                <p className="mt-1.5 text-copy text-white/75">{item.text}</p>
               </div>
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-[0.84rem] text-white/60">{teamLife.note}</p>
+        <p className="mt-6 text-note text-white/60">{teamLife.note}</p>
       </div>
     </section>
   );

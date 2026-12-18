@@ -163,7 +163,7 @@ export function QuoteForm({ preset = {}, onDone, className }: { preset?: Preset;
   const aria = (key: keyof Errors) => ({ "aria-invalid": !!errors[key], "aria-describedby": errors[key] ? `${uid}-${key}-err` : undefined });
 
   return (
-    <form onSubmit={submit} onInput={clearError} onChange={clearError} noValidate className={className}>
+    <form onSubmit={submit} onInput={clearError} onChange={clearError} noValidate className={cx("quote-form", className)}>
       {planned.length > 0 && (
         <div className="mb-6 rounded-(--radius) border border-(--line) bg-(--field-bg) p-4">
           <p className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-(--muted)">

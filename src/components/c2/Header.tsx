@@ -43,7 +43,7 @@ export function Header() {
           <Logo className="h-9 w-auto lg:h-11" />
         </a>
 
-        <nav aria-label="Main" className="hidden items-center gap-4 lg:flex xl:gap-7">
+        <nav aria-label="Main" className="hidden items-center gap-4 lg:flex xl:gap-6">
           {items.map((item) => (
             <a
               key={item.href}
@@ -51,7 +51,7 @@ export function Header() {
               aria-current={item.active ? "page" : undefined}
               className={cx(
                 // seven items: tighter between 1024 and 1280 px so the bar stays on one line
-                "label whitespace-nowrap transition-colors hover:text-gold-400 max-xl:text-[0.68rem]! max-xl:tracking-[0.07em]!",
+                "label whitespace-nowrap tracking-[0.06em]! transition-colors hover:text-gold-400 max-xl:text-[0.75rem]! max-xl:tracking-[0.03em]!",
                 item.active ? "text-gold-400" : "text-white/80",
               )}
             >
@@ -63,12 +63,12 @@ export function Header() {
         <div className="flex items-center gap-2 sm:gap-5">
           <a
             href={company.phoneHref}
-            className="hidden items-center gap-2 text-[0.98rem] font-semibold tabular-nums text-white hover:text-gold-400 min-[1400px]:flex"
+            className="hidden items-center gap-2 whitespace-nowrap text-copy font-semibold tabular-nums text-white hover:text-gold-400 min-[1400px]:flex"
           >
             <Icon name="phone" size={16} className="text-gold-400" />
             {company.phoneDisplay}
           </a>
-          <QuoteButton className="label rounded-full hidden bg-gold-400 px-5 py-3.5 text-brand-950 transition-colors hover:bg-gold-300 sm:inline-flex">
+          <QuoteButton className="label rounded-full hidden whitespace-nowrap bg-gold-400 px-5 py-3.5 text-brand-950 transition-colors hover:bg-gold-300 sm:inline-flex">
             Get a quote
           </QuoteButton>
           <button
@@ -95,21 +95,21 @@ export function Header() {
               className={cx("flex items-baseline gap-4 border-b border-white/10 py-4", item.active ? "text-gold-400" : "text-white")}
             >
               <span className="label text-gold-400">0{i + 1}</span>
-              <span className="display text-[1.9rem]">{item.label}</span>
+              <span className="display text-title">{item.label}</span>
             </a>
           ))}
           <div className="mt-8 grid gap-3">
-            <QuoteButton className="label rounded-full bg-gold-400 px-5 py-4 text-[0.85rem] text-brand-950">Get a quote</QuoteButton>
+            <QuoteButton className="label rounded-full bg-gold-400 px-5 py-4 text-brand-950">Get a quote</QuoteButton>
             <a
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="label flex items-center justify-center gap-2 rounded-full border border-white/25 px-5 py-4 text-[0.85rem] text-white"
+              className="label flex items-center justify-center gap-2 rounded-full border border-white/25 px-5 py-4 text-white"
             >
               <Icon name="whatsapp" size={18} /> WhatsApp us
             </a>
           </div>
-          <p className="mt-8 text-sm text-white/60">
+          <p className="mt-8 text-note text-white/60">
             {company.phoneDisplay}
             <br />
             {company.email}

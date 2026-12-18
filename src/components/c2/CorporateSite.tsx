@@ -15,8 +15,8 @@ export function CorporateSite() {
         <Logo className="h-14 w-auto" />
       </span>
       <div className="lg:flex-1">
-        <h3 className="text-[1.4rem] font-bold leading-tight text-white">More about {company.legalName}</h3>
-        <p className="mt-2 max-w-[56ch] text-[1.02rem] leading-relaxed text-white/70">
+        <h3 className="text-title font-bold leading-tight text-white">More about {company.legalName}</h3>
+        <p className="mt-2 max-w-[56ch] text-copy leading-relaxed text-white/70">
           See our other business verticals, company background and capabilities on the corporate website.
         </p>
       </div>

@@ -56,7 +56,7 @@ export function Board() {
         </div>
 
         {/* column heads — desktop */}
-        <div className="label hidden grid-cols-[minmax(0,2.4fr)_minmax(0,1.3fr)_5.5rem_minmax(0,1fr)_8.5rem_3rem] gap-x-5 border-b border-white/12 px-7 py-3.5 text-[0.66rem] text-white/60 lg:grid">
+        <div className="label hidden grid-cols-[minmax(0,2.4fr)_minmax(0,1.3fr)_5.5rem_minmax(0,1fr)_8.5rem_3rem] gap-x-5 border-b border-white/12 px-7 py-3.5 text-white/60 lg:grid">
           <span>Format</span>
           <span>Network</span>
           <span>Type</span>
@@ -76,20 +76,20 @@ export function Board() {
                   className="absolute inset-y-0 left-0 w-[3px] origin-top scale-y-0 bg-gold-400 transition-transform duration-300 ease-out-expo group-hover:scale-y-100"
                 />
                 <div className="grid grid-cols-[1fr_auto] items-center gap-x-5 gap-y-1.5 px-5 py-4 transition-colors group-hover:bg-white/[0.035] sm:px-7 lg:grid-cols-[minmax(0,2.4fr)_minmax(0,1.3fr)_5.5rem_minmax(0,1fr)_8.5rem_3rem] lg:py-[1.05rem]">
-                  <p className={cx("text-[1.06rem] font-semibold leading-snug", live ? "text-white" : "text-white/55")}>{f.name}</p>
+                  <p className={cx("text-copy font-semibold leading-snug", live ? "text-white" : "text-white/55")}>{f.name}</p>
 
-                  <p className="col-start-1 flex items-center gap-2.5 text-[0.9rem] text-white/65 lg:col-start-auto">
+                  <p className="col-start-1 flex items-center gap-2.5 text-note text-white/65 lg:col-start-auto">
                     <Icon name={MODE_ICON[n.mode]} size={16} className="shrink-0 text-brand-300" />
                     {n.name}
                     <span className="text-white/55 lg:hidden">· {f.kind}</span>
                   </p>
 
-                  <p className="hidden text-[0.9rem] text-white/65 lg:block">{f.kind}</p>
-                  <p className="hidden text-[0.95rem] font-semibold tabular-nums text-white lg:block">{live ? f.scale : "—"}</p>
+                  <p className="hidden text-note text-white/65 lg:block">{f.kind}</p>
+                  <p className="hidden text-copy font-semibold tabular-nums text-white lg:block">{live ? f.scale : "—"}</p>
 
                   <p
                     className={cx(
-                      "label col-start-2 row-start-1 flex items-center gap-2 justify-self-end text-[0.66rem] lg:col-start-auto lg:row-start-auto lg:justify-self-start",
+                      "label col-start-2 row-start-1 flex items-center gap-2 justify-self-end lg:col-start-auto lg:row-start-auto lg:justify-self-start",
                       live ? "text-gold-400" : "text-white/60",
                     )}
                   >

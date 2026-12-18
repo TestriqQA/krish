@@ -43,9 +43,9 @@ export function SectionHead({ kicker, title, children }: { kicker: string; title
     <div className="grid gap-x-12 gap-y-6 lg:grid-cols-12">
       <div className="lg:col-span-8">
         <Kicker>{kicker}</Kicker>
-        <h2 className="display reveal mt-5 text-[clamp(2.2rem,5.2vw,4.6rem)] text-white">{title}</h2>
+        <h2 className="display reveal mt-5 text-h2 text-white">{title}</h2>
       </div>
-      {children && <div className="self-end text-[1.05rem] leading-relaxed text-white/70 lg:col-span-4">{children}</div>}
+      {children && <div className="self-end text-copy leading-relaxed text-white/70 lg:col-span-4">{children}</div>}
     </div>
   );
 }
@@ -62,8 +62,7 @@ export function GoldPanel({ className, children, ...rest }: ComponentProps<"sect
 }
 
 const MODE_ICON = { Bus: "bus", Train: "train", Metro: "metro" } as const;
-export const primaryBtn =
-  "label rounded-full inline-flex items-center gap-3 bg-gold-400 px-7 py-[1.15rem] text-[0.82rem] text-brand-950 transition-colors hover:bg-gold-300";
+export const primaryBtn = "label rounded-full inline-flex items-center gap-3 bg-gold-400 px-7 py-[1.15rem] text-brand-950 transition-colors hover:bg-gold-300";
 
 /* ------------------------------------------------------------------ Hero */
 
@@ -93,7 +92,7 @@ export function Hero() {
         <div className="rise">
           <Kicker>Outdoor &amp; transit media · Maharashtra</Kicker>
         </div>
-        <h1 className="display rise rise-1 mt-6 text-[clamp(2.05rem,8.7vw,7.4rem)] text-white">
+        <h1 className="display rise rise-1 mt-6 text-hero text-white">
           Your brand.
           <br />
           <span className="whitespace-nowrap text-gold-400">Every journey.</span>
@@ -101,14 +100,14 @@ export function Hero() {
 
         <div className="mt-9 grid items-start gap-x-12 gap-y-12 lg:mt-11 lg:grid-cols-12">
           <div className="rise rise-2 lg:col-span-4">
-            <p className="max-w-[30rem] text-[1.14rem] leading-relaxed text-white/75">
+            <p className="max-w-[30rem] text-lead leading-relaxed text-white/75">
               Wherever Maharashtra moves, your brand can be seen — at bus stations, on local trains, across city buses and inside metro stations.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               <QuoteButton className={primaryBtn}>
                 Get a quote <Icon name="arrow-right" size={17} stroke={2.2} />
               </QuoteButton>
-              <a href="#formats" className="label group inline-flex items-center gap-2.5 py-3 text-[0.82rem] text-white">
+              <a href="#formats" className="label group inline-flex items-center gap-2.5 py-3 text-white">
                 <span className="border-b-2 border-white/25 pb-1 transition-colors group-hover:border-gold-400">See what&rsquo;s available</span>
                 <Icon name="arrow-down" size={16} stroke={2.2} className="text-gold-400" />
               </a>
@@ -130,9 +129,9 @@ export function Hero() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-night/95 via-night/10 to-transparent" />
                   <div className="absolute bottom-5 left-3.5 sm:bottom-7 sm:left-7">
-                    <p className="label text-[0.62rem] text-gold-400 sm:text-[0.7rem]">0{i + 1}</p>
-                    <p className="display mt-1 text-[1.05rem] text-white sm:text-[2rem]">{p.title}</p>
-                    <p className="mt-1 hidden text-[0.82rem] text-white/70 sm:block">{p.sub}</p>
+                    <p className="label text-gold-400">0{i + 1}</p>
+                    <p className="display mt-1 text-title-s text-white sm:text-h3">{p.title}</p>
+                    <p className="mt-1 hidden text-note text-white/70 sm:block">{p.sub}</p>
                   </div>
                 </div>
               </div>
@@ -157,8 +156,8 @@ export function NetworkStrip() {
                 <Icon name={MODE_ICON[n.mode]} size={18} stroke={1.7} />
               </span>
               <div>
-                <p className="text-[1.02rem] font-semibold leading-tight text-white">{n.name}</p>
-                <p className="mt-0.5 text-[0.8rem] text-white/60">{n.region}</p>
+                <p className="text-copy font-semibold leading-tight text-white">{n.name}</p>
+                <p className="mt-0.5 text-note text-white/60">{n.region}</p>
               </div>
             </li>
           ))}
@@ -201,10 +200,10 @@ export function StatsBand() {
         {stats.map((s) => (
           <div key={s.label} className="reveal flex flex-col-reverse justify-end">
             <dt className="mt-3">
-              <span className="label block text-[0.72rem] text-brand-950">{s.label}</span>
-              <span className="mt-1 block text-[0.85rem] text-brand-900/70">{s.detail}</span>
+              <span className="label block text-brand-950">{s.label}</span>
+              <span className="mt-1 block text-note text-brand-900/70">{s.detail}</span>
             </dt>
-            <dd className="display text-[clamp(2.8rem,4.6vw,4.1rem)]">{s.value}</dd>
+            <dd className="display text-stat">{s.value}</dd>
           </div>
         ))}
       </dl>
@@ -245,11 +244,11 @@ export function Journey() {
         <div className="grid gap-x-12 gap-y-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <Kicker>The commuter journey</Kicker>
-            <h2 className="display reveal mt-5 text-[clamp(1.9rem,3.6vw,3.1rem)] text-white">
+            <h2 className="display reveal mt-5 text-h2 text-white">
               From first glance <span className="text-gold-400">to lasting recall</span>
             </h2>
           </div>
-          <p className="self-end text-[1.02rem] leading-relaxed text-white/70 lg:col-span-5">
+          <p className="self-end text-copy leading-relaxed text-white/70 lg:col-span-5">
             Transit media works by repetition. The same people see your brand at the stand, on the platform and during the ride — day after day.
           </p>
         </div>
@@ -268,8 +267,8 @@ export function Journey() {
                 <span className="size-1.5 rounded-full bg-gold-400" />
               </span>
               <p className="label text-white/60">Stop 0{i + 1}</p>
-              <h3 className="display mt-2.5 text-[1.5rem] text-white md:text-[1.12rem] lg:text-[1.5rem]">{step.title}</h3>
-              <p className="mt-2 text-[1rem] text-white/70">{step.text}</p>
+              <h3 className="display mt-2.5 text-title text-white md:text-copy lg:text-title">{step.title}</h3>
+              <p className="mt-2 text-copy text-white/70">{step.text}</p>
             </li>
           ))}
         </ol>
@@ -290,18 +289,18 @@ export function Coverage() {
       <div className="wrap relative grid items-center gap-x-14 gap-y-12 py-20 lg:grid-cols-12 lg:py-28">
         <div className="lg:col-span-5">
           <Kicker>Coverage</Kicker>
-          <h2 className="display reveal mt-5 text-[clamp(2.1rem,4.4vw,3.9rem)] text-white">
+          <h2 className="display reveal mt-5 text-h2 text-white">
             From major cities <span className="text-gold-400">to regional markets</span>
           </h2>
           <ul className="mt-9 border-b border-white/12">
             {coverage.map((c) => (
-              <li key={c.network} className="grid grid-cols-[9rem_1fr] gap-x-4 border-t border-white/12 py-4 text-[0.98rem] sm:grid-cols-[11rem_1fr]">
+              <li key={c.network} className="grid grid-cols-[9rem_1fr] gap-x-4 border-t border-white/12 py-4 text-copy sm:grid-cols-[11rem_1fr]">
                 <span className="font-semibold text-white">{networkById(c.network).name}</span>
                 <span className="leading-snug text-white/65">{c.where}</span>
               </li>
             ))}
           </ul>
-          <p className="mt-5 text-[0.82rem] text-white/60">Illustrative map. Hover or tap a city to see the networks available there.</p>
+          <p className="mt-5 text-note text-white/60">Illustrative map. Hover or tap a city to see the networks available there.</p>
         </div>
         <div className="reveal-fade lg:col-span-7">
           <MaharashtraMap tone="dark" id="c2-map" />
@@ -330,7 +329,7 @@ export function Why() {
           One team plans, installs, monitors and maintains your campaign — across every network we offer.
         </SectionHead>
 
-        <ul className="mt-12 grid gap-3 md:grid-cols-6 lg:mt-14">
+        <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:mt-14 lg:grid-cols-6">
           {strengths.map((s, i) => {
             const lead = i === 0;
             return (
@@ -338,7 +337,8 @@ export function Why() {
                 key={s.title}
                 className={cx(
                   "rounded-3xl reveal flex flex-col p-8 lg:p-10",
-                  i < 2 ? "md:col-span-3" : "md:col-span-2",
+                  i < 2 ? "lg:col-span-3" : "lg:col-span-2",
+                  lead && "sm:col-span-2",
                   lead ? "bg-gold-400 text-brand-950" : i === 1 ? "bg-brand-700 text-white" : "bg-[#1c1030] text-white",
                 )}
               >
@@ -346,13 +346,13 @@ export function Why() {
                   <Icon name={WHY_ICONS[i]} size={34} stroke={1.5} className={lead ? "text-brand-950" : "text-gold-400"} />
                   <span className={cx("label tabular-nums", lead ? "text-brand-950/60" : "text-white/60")}>0{i + 1}</span>
                 </div>
-                <h3 className={cx("display mt-10 text-[1.55rem] lg:text-[1.8rem]", i < 2 && "lg:text-[2.2rem]")}>{s.title}</h3>
-                <p className={cx("mt-3 max-w-[46ch] text-[1rem] leading-relaxed", lead ? "text-brand-950/80" : "text-white/70")}>{s.text}</p>
+                <h3 className={cx("display mt-10 text-title", i < 2 && "lg:text-h3")}>{s.title}</h3>
+                <p className={cx("mt-3 max-w-[46ch] text-copy leading-relaxed", lead ? "text-brand-950/80" : "text-white/70")}>{s.text}</p>
               </li>
             );
           })}
         </ul>
-        <p className="mt-6 text-[0.82rem] text-white/60">* {company.disclaimer}</p>
+        <p className="mt-6 text-note text-white/60">* {company.disclaimer}</p>
       </div>
     </section>
   );
@@ -375,9 +375,9 @@ export function Process() {
         <ol className="mt-12 grid gap-px overflow-clip rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
           {process.map((step, i) => (
             <li key={step.title} className="reveal bg-[#170d26] p-7 lg:p-8">
-              <span className="display text-[3.4rem] text-gold-400">{i + 1}</span>
-              <h3 className="mt-5 text-[1.2rem] font-bold text-white">{step.title}</h3>
-              <p className="mt-2.5 text-[0.98rem] leading-relaxed text-white/65">{step.text}</p>
+              <span className="display text-stat text-gold-400">{i + 1}</span>
+              <h3 className="mt-5 text-title-s font-bold text-white">{step.title}</h3>
+              <p className="mt-2.5 text-copy leading-relaxed text-white/65">{step.text}</p>
             </li>
           ))}
         </ol>
@@ -417,7 +417,7 @@ export function Filmstrip() {
               <p className="label text-gold-400">
                 <span className="tabular-nums">{String(i + 1).padStart(2, "0")}</span> · {g.network}
               </p>
-              <p className="display mt-2 text-[1.5rem] text-white">{g.format}</p>
+              <p className="display mt-2 text-title text-white">{g.format}</p>
             </figcaption>
           </figure>
         ))}
@@ -431,19 +431,19 @@ export function Filmstrip() {
 export function About() {
   return (
     <section id="about" className="border-t border-white/10">
-      <div className="wrap grid gap-x-16 gap-y-14 py-20 lg:grid-cols-12 lg:py-28">
+      <div className="wrap grid gap-x-16 gap-y-14 py-20 *:min-w-0 lg:grid-cols-12 lg:py-28">
         <div className="lg:col-span-6">
           <Kicker>The company</Kicker>
-          <h2 className="display reveal mt-5 text-[clamp(2.1rem,4.4vw,3.9rem)] text-white">
+          <h2 className="display reveal mt-5 text-h2 text-white">
             Built on experience. <span className="text-gold-400">Ready for scale.</span>
           </h2>
-          <p className="mt-7 text-[1.14rem] leading-relaxed text-white">{about.lead}</p>
-          <p className="mt-4 text-[1.02rem] leading-relaxed text-white/65">{about.body}</p>
+          <p className="mt-7 text-lead leading-relaxed text-white">{about.lead}</p>
+          <p className="mt-4 text-copy leading-relaxed text-white/65">{about.body}</p>
           <dl className="mt-10 grid grid-cols-2 gap-px overflow-clip rounded-3xl border border-white/10 bg-white/10">
             {about.facts.map(([value, label]) => (
               <div key={label} className="flex flex-col-reverse justify-end bg-night p-5 sm:px-6">
-                <dt className="mt-2 text-[0.82rem] leading-snug text-white/55">{label}</dt>
-                <dd className="display text-[1.25rem] text-white sm:text-[1.7rem]">{value}</dd>
+                <dt className="mt-2 text-note leading-snug text-white/55">{label}</dt>
+                <dd className="display text-copy text-white sm:text-title-s xl:text-title">{value}</dd>
               </div>
             ))}
           </dl>
@@ -464,11 +464,11 @@ export function About() {
               <li key={d.title} className="reveal grid grid-cols-[2.5rem_1fr] gap-x-3 border-t border-white/12 py-6">
                 <span className={cx("label pt-1.5 tabular-nums", d.current ? "text-gold-400" : "text-white/55")}>0{i + 1}</span>
                 <div>
-                  <h3 className={cx("display flex flex-wrap items-center gap-x-3 gap-y-2 text-[1.4rem]", d.current ? "text-gold-400" : "text-white")}>
+                  <h3 className={cx("display flex flex-wrap items-center gap-x-3 gap-y-2 text-title", d.current ? "text-gold-400" : "text-white")}>
                     {d.title}
-                    {d.current && <span className="label rounded-full bg-gold-400 px-2.5 py-1 text-[0.6rem] text-brand-950">This website</span>}
+                    {d.current && <span className="label rounded-full bg-gold-400 px-2.5 py-1 text-brand-950">This website</span>}
                   </h3>
-                  <p className="mt-2 text-[0.96rem] leading-relaxed text-white/60">{d.items.join(" · ")}</p>
+                  <p className="mt-2 text-copy leading-relaxed text-white/60">{d.items.join(" · ")}</p>
                 </div>
               </li>
             ))}
@@ -476,7 +476,7 @@ export function About() {
           <p className="label mt-9 text-white/60">Who we work with</p>
           <ul className="mt-4 flex flex-wrap gap-2">
             {sectors.map((s) => (
-              <li key={s} className="rounded-full border border-white/15 px-4 py-2 text-[0.9rem] text-white/80">
+              <li key={s} className="rounded-full border border-white/15 px-4 py-2 text-note text-white/80">
                 {s}
               </li>
             ))}
@@ -498,13 +498,13 @@ export function Faq() {
       <div className="wrap grid gap-x-16 gap-y-10 py-20 lg:grid-cols-12 lg:py-28">
         <div className="lg:col-span-4">
           <Kicker>Before you book</Kicker>
-          <h2 className="display reveal mt-5 text-[clamp(2.1rem,4vw,3.4rem)] text-white">
+          <h2 className="display reveal mt-5 text-h2 text-white">
             Asked <span className="text-gold-400">often</span>
           </h2>
-          <p className="mt-6 text-[1.02rem] leading-relaxed text-white/65">
+          <p className="mt-6 text-copy leading-relaxed text-white/65">
             Need something that isn&rsquo;t covered here? Our sales team is one call or message away.
           </p>
-          <div className="mt-6 space-y-3 text-[1.02rem] font-semibold text-white">
+          <div className="mt-6 space-y-3 text-copy font-semibold text-white">
             <a href={company.phoneHref} className="flex items-center gap-3 hover:text-gold-400">
               <Icon name="phone" size={17} className="text-gold-400" /> {company.phoneDisplay}
             </a>
@@ -516,13 +516,13 @@ export function Faq() {
         <div className="lg:col-span-8">
           {faqs.map((f, i) => (
             <details key={f.q} className="group border-t border-white/12 last:border-b" open={i === 0}>
-              <summary className="flex items-center justify-between gap-6 py-6 text-[1.18rem] font-semibold text-white transition-colors hover:text-gold-400">
+              <summary className="flex items-center justify-between gap-6 py-6 text-lead font-semibold text-white transition-colors hover:text-gold-400">
                 {f.q}
                 <span className="grid size-9 shrink-0 place-items-center rounded-full border border-white/25 text-white transition-[transform,background-color,color,border-color] duration-300 group-open:rotate-45 group-open:border-gold-400 group-open:bg-gold-400 group-open:text-brand-950">
                   <Icon name="plus" size={16} stroke={2} />
                 </span>
               </summary>
-              <p className="max-w-[68ch] pb-7 pr-12 text-[1.02rem] leading-relaxed text-white/70">{f.a}</p>
+              <p className="max-w-[68ch] pb-7 pr-12 text-copy leading-relaxed text-white/70">{f.a}</p>
             </details>
           ))}
         </div>
@@ -538,19 +538,19 @@ export function Cta() {
     <GoldPanel id="contact" className="grid gap-x-12 gap-y-12 py-16 sm:py-20 lg:grid-cols-12 lg:py-28">
       <div className="lg:col-span-8">
         <Kicker dark>Start a campaign</Kicker>
-        <h2 className="display reveal mt-6 text-[clamp(2.5rem,7.4vw,6.6rem)]">Let&rsquo;s put your brand in motion.</h2>
-        <p className="mt-7 max-w-[34rem] text-[1.14rem] leading-relaxed text-brand-950/80">
+        <h2 className="display reveal mt-6 text-h1">Let&rsquo;s put your brand in motion.</h2>
+        <p className="mt-7 max-w-[34rem] text-lead leading-relaxed text-brand-950/80">
           Tell us where you want to be seen. We&rsquo;ll recommend the right media and send a quotation built for your campaign.
         </p>
         <div className="mt-9 flex flex-wrap gap-4">
-          <QuoteButton className="label rounded-full inline-flex items-center gap-3 bg-brand-950 px-7 py-[1.15rem] text-[0.82rem] text-white transition-colors hover:bg-brand-800">
+          <QuoteButton className="label rounded-full inline-flex items-center gap-3 bg-brand-950 px-7 py-[1.15rem] text-white transition-colors hover:bg-brand-800">
             Request a quotation <Icon name="arrow-right" size={17} stroke={2.2} />
           </QuoteButton>
           <a
             href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className="label inline-flex items-center gap-2.5 rounded-full border-2 border-brand-950 px-7 py-[1.05rem] text-[0.82rem] text-brand-950 transition-colors hover:bg-brand-950 hover:text-white"
+            className="label inline-flex items-center gap-2.5 rounded-full border-2 border-brand-950 px-7 py-[1.05rem] text-brand-950 transition-colors hover:bg-brand-950 hover:text-white"
           >
             <Icon name="whatsapp" size={18} /> WhatsApp us
           </a>
@@ -563,7 +563,7 @@ export function Cta() {
         ].map(([label, value, href]) => (
           <div key={label} className="border-t-2 border-brand-950/25 py-5">
             <dt className="label text-brand-950/60">{label}</dt>
-            <dd className="mt-1.5 break-all text-[1.3rem] font-bold leading-tight">
+            <dd className="mt-1.5 break-all text-title-s font-bold leading-tight">
               <a href={href} className="hover:underline">
                 {value}
               </a>
@@ -572,7 +572,7 @@ export function Cta() {
         ))}
         <div className="border-t-2 border-brand-950/25 pt-5">
           <dt className="label text-brand-950/60">Visit</dt>
-          <dd className="mt-1.5 text-[1rem] font-medium leading-relaxed">Chh. Sambhajinagar · Nariman Point, Mumbai — by appointment</dd>
+          <dd className="mt-1.5 text-copy font-medium leading-relaxed">Chh. Sambhajinagar · Nariman Point, Mumbai — by appointment</dd>
         </div>
       </dl>
     </GoldPanel>
@@ -589,8 +589,8 @@ export function Footer() {
           <span className="rounded-xl inline-block bg-white px-4 py-2.5">
             <Logo className="h-12 w-auto" />
           </span>
-          <p className="display mt-7 text-[1.25rem] text-gold-400">{company.tagline}</p>
-          <p className="mt-3 max-w-[34ch] text-[0.95rem] leading-relaxed text-white/55">
+          <p className="display mt-7 text-title-s text-gold-400">{company.tagline}</p>
+          <p className="mt-3 max-w-[34ch] text-copy leading-relaxed text-white/55">
             Outdoor and transit advertising across Maharashtra, from {company.legalName}
           </p>
           <ul className="mt-6 flex gap-2.5">
@@ -610,7 +610,7 @@ export function Footer() {
 
         <nav aria-label="Media network" className="lg:col-span-2">
           <p className="label text-white/60">Media network</p>
-          <ul className="mt-4 space-y-2.5 text-[0.98rem] text-white/80">
+          <ul className="mt-4 space-y-2.5 text-copy text-white/80">
             {networks.map((n) => (
               <li key={n.id}>
                 <a href={pageHref(2, "", "network")} className="hover:text-gold-400">
@@ -623,7 +623,7 @@ export function Footer() {
 
         <nav aria-label="Company" className="lg:col-span-2">
           <p className="label text-white/60">Company</p>
-          <ul className="mt-4 space-y-2.5 text-[0.98rem] text-white/80">
+          <ul className="mt-4 space-y-2.5 text-copy text-white/80">
             {[
               ["About KIPL", pageHref(2, "about")],
               ["Our team", pageHref(2, "team")],
@@ -648,7 +648,7 @@ export function Footer() {
           {company.offices.map((o) => (
             <address key={o.label} className="not-italic">
               <p className="label text-white/60">{o.label}</p>
-              <p className="mt-4 text-[0.95rem] leading-relaxed text-white/80">
+              <p className="mt-4 text-copy leading-relaxed text-white/80">
                 {o.lines.map((line) => (
                   <span key={line} className="block">
                     {line}
@@ -661,7 +661,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="wrap flex flex-col gap-3 py-6 text-[0.82rem] text-white/60 lg:flex-row lg:items-center lg:justify-between">
+        <div className="wrap flex flex-col gap-3 py-6 text-note text-white/60 lg:flex-row lg:items-center lg:justify-between">
           <p>
             © {new Date().getFullYear()} {company.legalName} All rights reserved.
           </p>

@@ -178,7 +178,7 @@ export function MaharashtraMap({ tone = "light", active = null, cityFilter, rail
         style={{ left: pct(SURAT.x, MAP_W), top: pct(SURAT.y, MAP_H), opacity: railOn("western-railway") ? 1 : 0.3 }}
       >
         <span className="block size-2 rounded-full border-2 border-(--map-line) bg-transparent" />
-        <span className="absolute left-full ml-2 whitespace-nowrap text-[0.68rem] font-medium leading-none text-(--map-label-dim) sm:text-[0.72rem]">
+        <span className="absolute left-full ml-2 whitespace-nowrap text-[length:var(--map-text-sm,0.68rem)] font-medium leading-none text-(--map-label-dim) sm:text-[length:var(--map-text,0.72rem)]">
           Surat
         </span>
       </div>
@@ -219,7 +219,7 @@ export function MaharashtraMap({ tone = "light", active = null, cityFilter, rail
               <span
                 key={pos}
                 className={cx(
-                  "pointer-events-none absolute whitespace-nowrap text-[0.68rem] leading-none transition-colors sm:text-[0.74rem]",
+                  "pointer-events-none absolute whitespace-nowrap text-[length:var(--map-text-sm,0.68rem)] leading-none transition-colors sm:text-[length:var(--map-text,0.74rem)]",
                   LABEL_POS[pos],
                   show,
                   c.major ? "font-semibold" : "hidden font-medium lg:block",
@@ -232,9 +232,9 @@ export function MaharashtraMap({ tone = "light", active = null, cityFilter, rail
             {/* tooltip */}
             <span
               role="tooltip"
-              className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 hidden w-max max-w-52 -translate-x-1/2 rounded-md bg-(--tip-bg) px-3 py-2 text-left text-[0.72rem] leading-snug text-(--tip-fg) shadow-xl group-focus-within:block group-hover:block"
+              className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 hidden w-max max-w-52 -translate-x-1/2 rounded-md bg-(--tip-bg) px-3 py-2 text-left text-[length:var(--map-tip,0.72rem)] leading-snug text-(--tip-fg) shadow-xl group-focus-within:block group-hover:block"
             >
-              <strong className="block text-[0.78rem] font-semibold">{c.name}</strong>
+              <strong className="block text-[length:var(--map-tip,0.78rem)] font-semibold">{c.name}</strong>
               {present.join(" · ")}
             </span>
           </div>

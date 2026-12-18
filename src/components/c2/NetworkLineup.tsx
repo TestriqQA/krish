@@ -27,13 +27,13 @@ function Details({ network: n }: { network: Network }) {
         <Icon name={n.mode === "Bus" ? "bus" : n.mode === "Train" ? "train" : "metro"} size={18} stroke={1.8} />
         {n.mode} · {n.region}
       </p>
-      <h3 className="display mt-4 text-[clamp(1.5rem,2.6vw,2.3rem)] text-white">{n.headline}</h3>
-      <p className="mt-4 max-w-[56ch] text-[1.02rem] leading-relaxed text-white/75">{n.blurb}</p>
+      <h3 className="display mt-4 text-h3 text-white">{n.headline}</h3>
+      <p className="mt-4 max-w-[56ch] text-copy leading-relaxed text-white/75">{n.blurb}</p>
       <dl className="mt-6 grid gap-x-6 gap-y-4 border-t border-white/15 pt-5 sm:grid-cols-3">
         {n.facts.map(([label, value]) => (
           <div key={label}>
-            <dt className="label text-[0.64rem] text-white/60">{label}</dt>
-            <dd className="mt-1.5 text-[0.95rem] font-semibold leading-snug text-white">{value}</dd>
+            <dt className="label text-white/60">{label}</dt>
+            <dd className="mt-1.5 text-copy font-semibold leading-snug text-white">{value}</dd>
           </div>
         ))}
       </dl>
@@ -122,11 +122,9 @@ export function NetworkLineup() {
                   />
                   <span className="absolute inset-0 bg-gradient-to-t from-night from-8% via-night/70 via-32% to-transparent to-62%" />
                   <span className="absolute bottom-8 left-8 right-[5.5rem]">
-                    <span className={cx("display block text-[clamp(2.1rem,3.5vw,3.6rem)] transition-colors", on ? "text-gold-400" : "text-white")}>
-                      {n.scale[0]}
-                    </span>
-                    <span className="mt-1.5 block text-[0.9rem] leading-snug text-white/80">{n.scale[1]}</span>
-                    <span className="display mt-4 flex min-h-[2em] items-start text-[clamp(0.95rem,1.25vw,1.3rem)] leading-none text-white">{n.name}</span>
+                    <span className={cx("display block text-stat transition-colors", on ? "text-gold-400" : "text-white")}>{n.scale[0]}</span>
+                    <span className="mt-1.5 block text-note leading-snug text-white/80">{n.scale[1]}</span>
+                    <span className="display mt-4 flex min-h-[2em] items-start text-title-s leading-none text-white">{n.name}</span>
                   </span>
                 </span>
               </button>
@@ -205,9 +203,9 @@ export function NetworkLineup() {
                   <span className="absolute inset-0 bg-gradient-to-r from-night via-night/75 via-45% to-night/10" />
                   <span className="relative flex h-full px-5 sm:px-8 items-center justify-between gap-4">
                     <span>
-                      <span className="display block text-[1.2rem] text-white sm:text-[1.6rem]">{n.name}</span>
-                      <span className="mt-2.5 flex items-baseline gap-2 text-[0.92rem] text-white/85">
-                        <span className="display text-[1.35rem] text-gold-400">{n.scale[0]}</span> {n.scale[1]}
+                      <span className="display block text-title-s text-white sm:text-title">{n.name}</span>
+                      <span className="mt-2.5 flex items-baseline gap-2 text-note text-white/85">
+                        <span className="display text-title text-gold-400">{n.scale[0]}</span> {n.scale[1]}
                       </span>
                     </span>
                     <span

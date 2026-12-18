@@ -54,8 +54,8 @@ export function CampaignOrbit() {
                   <span aria-hidden="true" className="orbit-glow absolute inset-0 rounded-full bg-gold-400" />
                   <Icon name={ICONS[i]} size={20} stroke={1.8} className="orbit-icon relative" />
                 </span>
-                <span className="relative mt-2 block text-[0.74rem] font-bold tabular-nums leading-none text-gold-400 sm:text-[0.82rem]">0{i + 1}</span>
-                <span className="relative mt-1.5 block text-[0.8rem] font-bold leading-none text-white sm:text-[1rem]">{step}</span>
+                <span className="relative mt-2 block text-note font-bold tabular-nums leading-none text-gold-400">0{i + 1}</span>
+                <span className="relative mt-1.5 block text-[0.8125rem] font-bold leading-none text-white sm:text-copy">{step}</span>
               </div>
             </li>
           ))}
@@ -65,9 +65,7 @@ export function CampaignOrbit() {
       <div className="mt-5 flex items-start gap-4">
         <div>
           <p className="label text-white">How every campaign runs</p>
-          <p className="mt-2.5 text-[0.95rem] leading-relaxed text-white/70">
-            One team handles all four stages, so one partner is accountable for your campaign.
-          </p>
+          <p className="mt-2.5 text-copy leading-relaxed text-white/70">One team handles all four stages, so one partner is accountable for your campaign.</p>
         </div>
         <button
           type="button"
