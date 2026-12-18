@@ -3,6 +3,8 @@
 Three working design concepts for Krish Outdoor Media, the outdoor and transit advertising division of Krish Intratrade Pvt. Ltd.
 They are coded proofs of concept for the client to review, not the final site.
 
+For the project's history, decisions and what is left to do, see [PROJECT-NOTES.md](PROJECT-NOTES.md).
+
 | Page          | What it is                                                                             |
 | ------------- | -------------------------------------------------------------------------------------- |
 | `/`           | Entry page: the logo and three buttons (Concept 1, 2, 3), nothing else                 |
