@@ -153,6 +153,13 @@ const CROPS = [
   ["cr-below-window-wrap", R, 3, 50, 410, 410, 153],
   ["cr-ac-exterior-wrap", R, 3, 50, 828, 410, 138],
   ["cr-ac-interior", R, 3, 50, 1012, 410, 136],
+  ["real-ddis-counters", R, 4, 130, 1340, 330, 290],
+  ["real-in-train-lcd", R, 4, 50, 836, 298, 180],
+  ["real-nmmt-wrap", R, 5, 50, 412, 410, 188],
+  ["real-nmmt-seat-back", R, 5, 424, 810, 344, 174],
+  ["real-nmmt-window-top", R, 5, 798, 810, 343, 174],
+  ["real-nagpur-platform", R, 6, 50, 412, 264, 242],
+  ["real-nagpur-concourse", R, 6, 618, 412, 262, 242],
   ["key-visual", R, 7, 0, 385, 1191, 680],
   ["vehicles-strip", R, 7, 0, 770, 1191, 295],
 ];

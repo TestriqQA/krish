@@ -167,9 +167,9 @@ export const networks: readonly Network[] = [
     image: "ddis-ticket-counters",
     imageAlt: "Digital advertising screens above Western Railway ticket counters",
     gallery: [
-      ["ddis-ticket-counters", "Digital displays above Western Railway ticket counters"],
-      ["in-train-screen", "A digital screen inside a local train"],
       ["wr-ac-local", "A Western Railway local train at a platform"],
+      ["real-in-train-lcd", "A 27-inch advertising screen inside a local train"],
+      ["real-ddis-counters", "Advertising screens above Western Railway ticket counters"],
     ],
   },
   {
@@ -189,9 +189,9 @@ export const networks: readonly Network[] = [
     image: "nmmt-bus-exterior",
     imageAlt: "An N.M.M.T. bus with a full exterior wrap",
     gallery: [
-      ["nmmt-bus-exterior", "An N.M.M.T. bus with a full exterior wrap"],
-      ["nmmt-seat-back", "Seat-back advertising inside a bus"],
-      ["nmmt-window-top", "Window-top advertising panels inside a bus"],
+      ["real-nmmt-window-top", "Window-top advertising panels inside a bus"],
+      ["real-nmmt-wrap", "An N.M.M.T. bus with a full exterior wrap, parked at a depot"],
+      ["real-nmmt-seat-back", "Seat-back advertising inside an N.M.M.T. bus"],
     ],
   },
   {
@@ -212,8 +212,8 @@ export const networks: readonly Network[] = [
     imageAlt: "An illuminated advertising board on a Nagpur Metro platform",
     gallery: [
       ["nagpur-metro-platform", "An illuminated board on a Nagpur Metro platform"],
-      ["nagpur-staircase", "An illuminated board in a metro concourse"],
-      ["nagpur-platform-boards", "Illuminated boards along a metro platform"],
+      ["real-nagpur-platform", "Passengers in front of an illuminated board on a metro platform"],
+      ["real-nagpur-concourse", "An illuminated board in a metro concourse"],
     ],
   },
 ] as const;
@@ -668,6 +668,13 @@ export const divisions = [
   { title: "Government technology", items: ["e-Challan systems", "Cyber forensic lab", "Aadhaar services"], current: false },
   { title: "Digital infrastructure", items: ["Variable messaging systems", "IT and ICT infrastructure", "Digital systems"], current: false },
   { title: "Statewide operations", items: ["Citizen facilitation centres", "Third-party audits", "Training and field support"], current: false },
+] as const;
+
+/** Krish Intratrade's public-sector work, as stated in the client's presentation (slide 3). */
+export const publicWork = [
+  { value: "6,500+", label: "POS devices deployed for e-Challan" },
+  { value: "14", label: "Lok Adalats supported, assisting the recovery of more than ₹615 crore" },
+  { value: "35+", label: "people in the statewide support team" },
 ] as const;
 
 /* ------------------------------------------------------------------ FAQ (no prices, by design) */

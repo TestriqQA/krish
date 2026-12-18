@@ -45,6 +45,8 @@ The client's management approved **Concept 2 (Momentum)** as the base design and
 
 **Shape of Concept 2 (our own change, 18 December 2026):** cut and square corners were replaced by round ones on every page: round buttons and tags, rounded cards, photographs and form fields, and gold sections as rounded panels (`GoldPanel` in `sections.tsx`). The client approved the earlier look with cut corners, so mention this when showing the next version.
 
+**From the client's PDFs (18 December 2026):** the presentation and rate card were read again page by page. Seven photographs from the rate card replaced artificial-looking ones in the network details, and the public-project figures from slide 3 were added to the About page. The client should confirm those figures before launch. Neither PDF contains team details, testimonials or campaigns for named brands that can be used.
+
 The client refers to a signed scope of work (SOW). It is not in this repository; check which of these items it covers.
 
 ## 3. What the client sells

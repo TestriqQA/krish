@@ -41,6 +41,13 @@ export const IMAGES = {
   'cr-below-window-wrap': { w: 820, h: 306 },
   'cr-ac-exterior-wrap': { w: 820, h: 276 },
   'cr-ac-interior': { w: 820, h: 272 },
+  'real-ddis-counters': { w: 660, h: 580 },
+  'real-in-train-lcd': { w: 596, h: 360 },
+  'real-nmmt-wrap': { w: 820, h: 376 },
+  'real-nmmt-seat-back': { w: 688, h: 348 },
+  'real-nmmt-window-top': { w: 686, h: 348 },
+  'real-nagpur-platform': { w: 528, h: 484 },
+  'real-nagpur-concourse': { w: 524, h: 484 },
   'key-visual': { w: 1191, h: 680 },
   'vehicles-strip': { w: 1191, h: 295 },
 } as const;

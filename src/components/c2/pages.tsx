@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { about, aboutPage, company, contactFaqs, contactPage, directionsLink, divisions, peopleNote, teamPage, whatsappLink } from "@/content/site";
+import { about, aboutPage, company, contactFaqs, contactPage, directionsLink, divisions, peopleNote, publicWork, teamPage, whatsappLink } from "@/content/site";
 import { cx, pageHref } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
 import { Img } from "@/components/shared/Img";
@@ -220,7 +220,20 @@ export function AboutPage() {
               </li>
             ))}
           </ul>
-          <div className="reveal mt-5">
+          <div className="mt-16 grid gap-x-12 gap-y-8 lg:mt-20 lg:grid-cols-12">
+            <h3 className="display text-[clamp(1.6rem,2.8vw,2.4rem)] text-white lg:col-span-4">
+              Proven in <span className="text-gold-400">public projects</span>
+            </h3>
+            <dl className="grid gap-x-8 gap-y-8 sm:grid-cols-3 lg:col-span-8">
+              {publicWork.map((w) => (
+                <div key={w.label} className="reveal flex flex-col-reverse justify-end border-t-2 border-gold-400/60 pt-5">
+                  <dt className="mt-3 max-w-[26ch] text-[1rem] leading-snug text-white/75">{w.label}</dt>
+                  <dd className="display text-[clamp(2.2rem,4vw,3.4rem)] text-gold-400">{w.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="reveal mt-14 lg:mt-16">
             <CorporateSite />
           </div>
         </div>
