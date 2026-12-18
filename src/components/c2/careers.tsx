@@ -1,0 +1,445 @@
+"use client";
+
+import { createContext, useContext, useId, useState, type FormEvent, type ReactNode } from "react";
+import { careersMail, careersPage, company, jobPlaces, jobs, teamPage, type TeamName } from "@/content/site";
+import { cx } from "@/lib/site";
+import { Icon } from "@/components/shared/Icon";
+import { Img } from "@/components/shared/Img";
+import { followPointer } from "./people";
+import { PlaceholderTag } from "./PlaceholderTag";
+import { Kicker, SectionHead } from "./sections";
+
+/* ------------------------------------------------------------------ What the visitor has picked
+   Team cards filter the openings, and "Apply" on an opening fills in the form further down the page. */
+
+const ANY_ROLE = "Any suitable role";
+
+const Picks = createContext<{
+  team: TeamName | null;
+  setTeam: (team: TeamName | null) => void;
+  role: string;
+  setRole: (role: string) => void;
+} | null>(null);
+
+function usePicks() {
+  const picks = useContext(Picks);
+  if (!picks) throw new Error("Careers sections must be inside <CareersProvider>");
+  return picks;
+}
+
+export function CareersProvider({ children }: { children: ReactNode }) {
+  const [team, setTeam] = useState<TeamName | null>(null);
+  const [role, setRole] = useState("");
+  return <Picks value={{ team, setTeam, role, setRole }}>{children}</Picks>;
+}
+
+/* ------------------------------------------------------------------ Hero wall */
+
+export function CareersWall() {
+  const [paused, setPaused] = useState(false);
+  return (
+    <div className={cx("relative", paused && "wall-paused")}>
+      <div aria-hidden="true" className="wall grid h-[22rem] grid-cols-2 gap-3 overflow-hidden sm:h-[31rem] sm:gap-4">
+        {careersPage.wall.map((column, i) => (
+          <div key={i} className="wall-column self-start">
+            {[...column, ...column].map((tile, j) => (
+              <div key={j} className="pb-3 sm:pb-4">
+                {"image" in tile ? (
+                  <Img name={tile.image} alt="" priority={j < 4} className="aspect-[4/5] w-full rounded-3xl bg-brand-900 object-cover" />
+                ) : (
+                  <div className={cx("rounded-3xl p-5 sm:p-7", i === 0 ? "bg-gold-400 text-brand-950" : "bg-brand-700 text-white")}>
+                    <p className="display text-[2.4rem] sm:text-[3.4rem]">{tile.value}</p>
+                    <p className="mt-2 text-[0.95rem] font-semibold leading-snug">{tile.label}</p>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <button
+        type="button"
+        onClick={() => setPaused(!paused)}
+        aria-label={paused ? "Play the moving pictures" : "Pause the moving pictures"}
+        className="absolute bottom-3 right-3 grid size-11 place-items-center rounded-full border border-white/25 bg-night/85 text-white transition-colors hover:border-gold-400 hover:text-gold-400 motion-reduce:hidden"
+      >
+        <Icon name={paused ? "play" : "pause"} size={16} stroke={2} />
+      </button>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ Teams */
+
+export function Teams() {
+  const { setTeam, setRole } = usePicks();
+  return (
+    <section id="teams" className="border-t border-white/10">
+      <div className="wrap py-20 lg:py-28">
+        <SectionHead
+          kicker="Where you could fit"
+          title={
+            <>
+              Find <span className="text-gold-400">your team</span>
+            </>
+          }
+        >
+          Five teams carry every campaign from the first call to the last day on display. Pick one to see its openings.
+        </SectionHead>
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-5">
+          {teamPage.functions.map((f) => (
+            <li key={f.title} className="reveal">
+              <a
+                href="#openings"
+                onClick={() => setTeam(f.title)}
+                onPointerMove={followPointer}
+                className="person-card person-lift group flex h-full flex-col rounded-3xl p-6 sm:p-7"
+              >
+                <span className="grid size-13 place-items-center rounded-2xl bg-white/[0.08] text-gold-400 transition-colors duration-300 group-hover:bg-gold-400 group-hover:text-brand-950">
+                  <Icon name={f.icon} size={24} stroke={1.7} />
+                </span>
+                <h3 className="mt-6 text-[1.3rem] font-bold leading-tight text-white">{f.title}</h3>
+                <p className="mb-6 mt-2.5 text-[0.98rem] leading-relaxed text-white/70">{f.text}</p>
+                <span className="mt-auto inline-flex items-center gap-2 font-semibold text-gold-400">
+                  See openings
+                  <Icon name="arrow-right" size={16} stroke={2.2} className="transition-transform duration-300 group-hover:translate-x-1" />
+                </span>
+              </a>
+            </li>
+          ))}
+          <li className="reveal">
+            <a
+              href="#apply"
+              onClick={() => setRole(ANY_ROLE)}
+              className="group flex h-full flex-col rounded-3xl bg-gold-400 p-6 text-brand-950 transition-transform duration-500 ease-out-expo hover:-translate-y-2 motion-reduce:translate-none sm:p-7"
+            >
+              <h3 className="display text-[1.7rem]">Not sure where you fit?</h3>
+              <p className="mb-6 mt-3 text-[1rem] leading-relaxed text-brand-950/80">Send us your CV and tell us what you are good at.</p>
+              <span className="mt-auto inline-flex items-center gap-2 font-bold">
+                Apply for any role
+                <Icon name="arrow-right" size={16} stroke={2.2} className="transition-transform duration-300 group-hover:translate-x-1" />
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ Openings */
+
+export function Openings() {
+  const { team, setTeam, setRole } = usePicks();
+  const [place, setPlace] = useState("");
+  const list = jobs.filter((j) => (!team || j.team === team) && (!place || j.place === place));
+  const teams = [null, ...teamPage.functions.map((f) => f.title)];
+
+  return (
+    <section id="openings" className="border-t border-white/10 bg-[#170d26]">
+      <div className="wrap py-20 lg:py-28">
+        <SectionHead
+          kicker="Employment opportunities"
+          title={
+            <>
+              Current <span className="text-gold-400">openings</span>
+            </>
+          }
+        >
+          Open a role to see what it involves, then apply on this page.
+        </SectionHead>
+
+        <div className="mt-12 flex flex-col gap-5 lg:mt-14 lg:flex-row lg:items-start lg:justify-between">
+          <div role="group" aria-label="Filter openings by team" className="flex flex-wrap gap-2">
+            {teams.map((t) => (
+              <button
+                key={t ?? "all"}
+                type="button"
+                aria-pressed={team === t}
+                onClick={() => setTeam(t)}
+                className={cx(
+                  "rounded-full border px-4 py-2.5 text-[0.92rem] font-semibold transition-colors",
+                  team === t ? "border-gold-400 bg-gold-400 text-brand-950" : "border-white/20 text-white/80 hover:border-white/50 hover:text-white",
+                )}
+              >
+                {t ?? "All teams"}
+              </button>
+            ))}
+          </div>
+          <select aria-label="Filter openings by place" value={place} onChange={(e) => setPlace(e.target.value)} className="field shrink-0 lg:w-64!">
+            <option value="">All locations</option>
+            {jobPlaces.map((p) => (
+              <option key={p}>{p}</option>
+            ))}
+          </select>
+        </div>
+
+        {jobs.some((j) => j.sample) && (
+          <p className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.95rem] text-white/75">
+            <PlaceholderTag>Sample listings</PlaceholderTag> These show the layout only. They are not real vacancies.
+          </p>
+        )}
+
+        <p aria-live="polite" className="sr-only">
+          {list.length} {list.length === 1 ? "opening" : "openings"} shown
+        </p>
+        <ul className="mt-5 grid gap-3">
+          {list.map((job) => {
+            const work = teamPage.functions.find((f) => f.title === job.team);
+            return (
+              <li key={job.id}>
+                <details className="group rounded-3xl border border-white/12 bg-night transition-colors open:border-gold-400/60 hover:border-gold-400/60">
+                  <summary className="grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 rounded-3xl p-5 sm:px-8 sm:py-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1.2fr)_minmax(0,1fr)_auto]">
+                    <span className="text-[1.2rem] font-bold text-white">{job.title}</span>
+                    <span className="col-start-1 text-[0.96rem] text-white/70 lg:col-start-auto">{job.team}</span>
+                    <span className="col-start-1 flex items-center gap-2 text-[0.96rem] text-white/70 lg:col-start-auto">
+                      <Icon name="pin" size={16} className="shrink-0 text-gold-400" /> {job.place}
+                    </span>
+                    <span className="col-start-2 row-start-1 grid size-10 place-items-center rounded-full border border-white/25 text-white transition-[transform,background-color,color,border-color] duration-300 group-open:rotate-45 group-open:border-gold-400 group-open:bg-gold-400 group-open:text-brand-950 lg:col-start-auto lg:row-start-auto">
+                      <Icon name="plus" size={17} stroke={2} />
+                    </span>
+                  </summary>
+                  <div className="grid gap-x-12 gap-y-7 border-t border-white/10 p-5 sm:p-8 lg:grid-cols-[1fr_1fr_auto]">
+                    <div>
+                      <h3 className="font-bold text-white">What the team does</h3>
+                      <p className="mt-2 text-[0.98rem] leading-relaxed text-white/70">{work?.text}</p>
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-white">What we look for</h3>
+                      {job.lookingFor ? (
+                        <ul className="mt-2 list-disc space-y-1 pl-5 text-[0.98rem] leading-relaxed text-white/70">
+                          {job.lookingFor.map((l) => (
+                            <li key={l}>{l}</li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="mt-2 text-[0.98rem] leading-relaxed text-white/70">Skills and qualifications to be confirmed.</p>
+                      )}
+                      <p className="mt-2 text-[0.98rem] text-white/70">
+                        {job.experience ?? "Experience to be confirmed"} · {job.type ?? "Job type to be confirmed"}
+                      </p>
+                    </div>
+                    <a
+                      href="#apply"
+                      onClick={() => setRole(job.title)}
+                      className="label inline-flex items-center gap-2.5 self-center justify-self-start rounded-full bg-gold-400 px-6 py-4 text-brand-950 transition-colors hover:bg-gold-300"
+                    >
+                      Apply <Icon name="arrow-right" size={16} stroke={2.2} />
+                    </a>
+                  </div>
+                </details>
+              </li>
+            );
+          })}
+        </ul>
+
+        {list.length === 0 && (
+          <div className="mt-5 rounded-3xl border border-dashed border-white/25 p-8 text-center">
+            <p className="text-[1.15rem] font-bold text-white">No openings here right now</p>
+            <p className="mt-2 text-white/70">
+              Try another team or location, or{" "}
+              <a href="#apply" onClick={() => setRole(ANY_ROLE)} className="font-semibold text-gold-400 underline underline-offset-4">
+                send us your CV
+              </a>{" "}
+              anyway.
+            </p>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ Application form */
+
+type FieldName = "name" | "email" | "phone" | "role" | "cv" | "consent";
+const MAX_MB = 5;
+
+export function ApplySection() {
+  return (
+    <section id="apply" className="border-t border-white/10 bg-[#170d26]">
+      <div className="wrap grid gap-x-16 gap-y-12 py-20 lg:grid-cols-12 lg:py-28">
+        <div className="lg:col-span-5">
+          <Kicker>Apply</Kicker>
+          <h2 className="display reveal mt-5 text-[clamp(2.1rem,4vw,3.5rem)] text-white">
+            Come and <span className="text-gold-400">work with us</span>
+          </h2>
+          <p className="mt-7 max-w-[42ch] text-[1.08rem] leading-relaxed text-white/75">Tell us who you are and attach your CV.</p>
+          <p className="mt-8 text-white/70">Prefer email?</p>
+          <a href={careersMail} className="mt-1 inline-flex items-center gap-2.5 break-all text-[1.1rem] font-bold text-white hover:text-gold-400">
+            <Icon name="mail" size={18} className="shrink-0 text-gold-400" /> {company.email}
+          </a>
+        </div>
+        <div className="rounded-3xl border border-white/12 bg-night p-6 sm:p-10 lg:col-span-7">
+          <ApplyForm />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ApplyForm() {
+  const uid = useId();
+  const { role, setRole } = usePicks();
+  const [file, setFile] = useState<string | null>(null);
+  const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
+  const [sent, setSent] = useState<string | null>(null);
+
+  function clearError(e: FormEvent<HTMLFormElement>) {
+    const name = (e.target as HTMLInputElement).name as FieldName;
+    if (errors[name]) setErrors((now) => ({ ...now, [name]: undefined }));
+  }
+
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const get = (k: FieldName) => String(data.get(k) ?? "").trim();
+    const cv = data.get("cv") as File | null;
+    // in the order of the form, so the first mistake gets the focus
+    const next: Partial<Record<FieldName, string>> = {};
+    if (get("name").length < 2) next.name = "Please enter your name.";
+    if (get("phone").replace(/\D/g, "").length < 10) next.phone = "Please enter a 10-digit phone number.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(get("email"))) next.email = "Please enter a valid email address.";
+    if (!get("role")) next.role = "Please choose a role.";
+    if (!cv?.name) next.cv = "Please attach your CV.";
+    else if (!/\.(pdf|docx?)$/i.test(cv.name)) next.cv = "Please attach a PDF or Word file.";
+    else if (cv.size > MAX_MB * 1024 * 1024) next.cv = `This file is larger than ${MAX_MB} MB. Please attach a smaller one.`;
+    if (!data.get("consent")) next.consent = "Please tick this so we can reply to you.";
+    setErrors(next);
+    const first = Object.keys(next)[0];
+    if (first) {
+      e.currentTarget.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      return;
+    }
+    // Prototype: nothing is sent or uploaded yet. In production this posts to the careers inbox.
+    setSent(get("name").split(" ")[0]);
+  }
+
+  if (sent) {
+    return (
+      <div role="status">
+        <span className="grid size-14 place-items-center rounded-full bg-gold-400 text-brand-950">
+          <Icon name="check" size={26} stroke={2.2} />
+        </span>
+        <h3 className="mt-6 text-[1.7rem] font-bold text-white">Thank you, {sent}.</h3>
+        <p className="mt-4 max-w-[52ch] leading-relaxed text-white/75">
+          Prototype note: this form is not connected yet, so nothing was sent and your CV was not uploaded. To apply now, write to{" "}
+          <a href={careersMail} className="font-semibold text-gold-400 underline underline-offset-4">
+            {company.email}
+          </a>
+          .
+        </p>
+      </div>
+    );
+  }
+
+  const label = "mb-1.5 block text-[0.9rem] font-medium text-white";
+  const error = (key: FieldName) =>
+    errors[key] && (
+      <p id={`${uid}-${key}-err`} className="mt-1.5 text-[0.88rem] font-medium text-[#ff9b8f]">
+        {errors[key]}
+      </p>
+    );
+  const field = (key: FieldName) => ({
+    id: `${uid}-${key}`,
+    name: key,
+    "aria-invalid": !!errors[key],
+    "aria-describedby": errors[key] ? `${uid}-${key}-err` : undefined,
+  });
+
+  return (
+    <form onSubmit={submit} onInput={clearError} onChange={clearError} noValidate>
+      <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor={`${uid}-name`} className={label}>
+            Your name
+          </label>
+          <input {...field("name")} autoComplete="name" className="field" />
+          {error("name")}
+        </div>
+        <div>
+          <label htmlFor={`${uid}-phone`} className={label}>
+            Phone or WhatsApp
+          </label>
+          <input {...field("phone")} type="tel" autoComplete="tel" inputMode="tel" placeholder="+91" className="field" />
+          {error("phone")}
+        </div>
+        <div>
+          <label htmlFor={`${uid}-email`} className={label}>
+            Email
+          </label>
+          <input {...field("email")} type="email" autoComplete="email" inputMode="email" className="field" />
+          {error("email")}
+        </div>
+        <div>
+          <label htmlFor={`${uid}-role`} className={label}>
+            Role
+          </label>
+          <select {...field("role")} value={role} onChange={(e) => setRole(e.target.value)} className="field">
+            <option value="" disabled>
+              Choose one
+            </option>
+            {jobs.map((j) => (
+              <option key={j.id} value={j.title}>
+                {j.sample ? `${j.title} (sample)` : j.title}
+              </option>
+            ))}
+            <option>{ANY_ROLE}</option>
+          </select>
+          {error("role")}
+        </div>
+      </div>
+
+      <div className="mt-5">
+        <label htmlFor={`${uid}-cv`} className={label}>
+          Your CV
+        </label>
+        {/* the real file input covers the whole box, so clicking and dropping both work without extra code */}
+        <div
+          className={cx(
+            "relative flex items-center gap-4 rounded-2xl border border-dashed p-5 transition-colors focus-within:border-gold-400 hover:border-gold-400 hover:bg-white/[0.04]",
+            errors.cv ? "border-[#ff9b8f]" : "border-white/30",
+          )}
+        >
+          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-gold-400 text-brand-950">
+            <Icon name={file ? "check" : "file"} size={19} stroke={2} />
+          </span>
+          <span className="min-w-0">
+            <span className="block truncate font-semibold text-white">{file ?? "Choose a file or drop it here"}</span>
+            <span className="block text-[0.88rem] text-white/65">{file ? "Click to choose another file" : `PDF or Word, up to ${MAX_MB} MB`}</span>
+          </span>
+          <input
+            {...field("cv")}
+            type="file"
+            accept=".pdf,.doc,.docx"
+            onChange={(e) => setFile(e.target.files?.[0]?.name ?? null)}
+            className="absolute inset-0 size-full cursor-pointer opacity-0"
+          />
+        </div>
+        {error("cv")}
+      </div>
+
+      <div className="mt-5">
+        <label htmlFor={`${uid}-msg`} className={label}>
+          A little about yourself <span className="font-normal text-white/65">(optional)</span>
+        </label>
+        <textarea id={`${uid}-msg`} name="message" rows={3} className="field resize-y" />
+      </div>
+
+      <div className="mt-5">
+        <label className="flex items-start gap-3 text-[0.92rem] leading-snug text-white/70">
+          <input {...field("consent")} type="checkbox" className="mt-0.5 size-[1.05rem] shrink-0 accent-gold-400" />
+          <span>I agree that {company.brand} may keep my details and CV to consider me for a job and to contact me about it.</span>
+        </label>
+        {error("consent")}
+      </div>
+
+      <button
+        type="submit"
+        className="label mt-7 inline-flex items-center gap-3 rounded-full bg-gold-400 px-7 py-[1.15rem] text-brand-950 transition-colors hover:bg-gold-300"
+      >
+        Send application <Icon name="arrow-right" size={17} stroke={2.2} />
+      </button>
+    </form>
+  );
+}

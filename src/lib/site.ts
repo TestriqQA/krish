@@ -8,8 +8,9 @@ export const asset = (path: string) => `${BASE_PATH}${path}`;
 export const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(" ");
 
 export type ConceptId = 1 | 2 | 3;
-export type SubPage = "about" | "team" | "contact";
-export const subPages: readonly SubPage[] = ["about", "team", "contact"];
+/** Every concept has about, team and contact. Careers and case studies exist in Concept 2 only, the client's chosen design. */
+export type SubPage = "about" | "team" | "contact" | "careers" | "case-studies";
+export const subPages: readonly SubPage[] = ["about", "team", "contact", "careers", "case-studies"];
 
 export const concepts = [
   { id: 1, slug: "concept-1", name: "Prestige" },

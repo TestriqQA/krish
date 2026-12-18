@@ -292,7 +292,8 @@ select.field {
   --accent: var(--color-gold-400);
   --accent-fg: var(--color-brand-950);
   --accent-text: var(--color-gold-400);
-  --radius: 3px;
+  --radius: 14px;
+  --button-radius: 999px;
   --field-bg: rgb(255 255 255 / 0.05);
   --field-line: rgb(255 255 255 / 0.2);
   --field-line-hover: rgb(255 255 255 / 0.4);
@@ -335,19 +336,202 @@ select.field {
   font-size: 0.74rem;
   line-height: 1.2;
 }
-/* Chamfered corners, echoing the diagonal cuts of the brand's presentation material. */
-.cut {
-  clip-path: polygon(0 0, calc(100% - var(--cut, 14px)) 0, 100% var(--cut, 14px), 100% 100%, var(--cut, 14px) 100%, 0 calc(100% - var(--cut, 14px)));
+/* A slim scrollbar without a track, so it does not square off the round corners of the quote dialog. */
+.theme-c2 .quote-dialog {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.3) transparent;
 }
-.cut-tr {
-  clip-path: polygon(0 0, calc(100% - var(--cut, 18px)) 0, 100% var(--cut, 18px), 100% 100%, 0 100%);
+/* On phones the contact bar floats as a rounded panel, like every other surface in this concept. */
+.theme-c2 .action-bar {
+  inset-inline: 0.75rem;
+  bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  padding-bottom: 0;
 }
-/* clip-path hides normal outlines, so clipped controls show an inner focus ring instead */
-.cut:focus-visible,
-.cut-tr:focus-visible {
-  outline: none;
-  box-shadow: inset 0 0 0 3px var(--focus-inner, #ffffff);
+
+/* ------------------------------------------------------------------ Campaign orbit (Concept 2, Team page)
+   One turn takes --turn. The light slows down at each of the four stages, and each stage's glow runs on
+   the same clock a quarter of a turn later, so the two always meet.                                      */
+.orbit {
+  --turn: 12s;
 }
-.slant {
-  clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%);
+.orbit-ticks {
+  background: repeating-conic-gradient(rgb(255 255 255 / 0.28) 0 0.5deg, transparent 0.5deg 6deg);
+  mask: radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+}
+.orbit-tail {
+  background: conic-gradient(transparent 55%, rgb(134 88 174 / 0.7) 78%, var(--color-gold-400));
+  mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+}
+/* Without motion every stage is lit, so the picture is complete when it stands still. */
+.orbit-icon {
+  color: var(--color-brand-950);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-light {
+    animation: orbit-turn var(--turn) infinite;
+    will-change: transform;
+  }
+  .orbit-ticks {
+    animation: orbit-ticks 90s linear infinite;
+  }
+  .orbit-pulse {
+    animation: orbit-pulse calc(var(--turn) / 4) ease-out infinite;
+  }
+  .orbit-stage,
+  .orbit-glow,
+  .orbit-icon {
+    animation: orbit-lift var(--turn) ease-in-out calc(var(--i) * var(--turn) / 4 - var(--turn)) infinite;
+  }
+  .orbit-glow {
+    animation-name: orbit-glow;
+  }
+  .orbit-icon {
+    animation-name: orbit-icon;
+  }
+  .orbit-paused * {
+    animation-play-state: paused;
+  }
+}
+@keyframes orbit-turn {
+  0%,
+  25%,
+  50%,
+  75% {
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(90deg);
+  }
+  50% {
+    transform: rotate(180deg);
+  }
+  75% {
+    transform: rotate(270deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes orbit-ticks {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes orbit-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+@keyframes orbit-lift {
+  0%,
+  15%,
+  100% {
+    transform: scale(1.09);
+  }
+  23%,
+  94% {
+    transform: none;
+  }
+}
+@keyframes orbit-glow {
+  0%,
+  15%,
+  100% {
+    opacity: 1;
+  }
+  23%,
+  94% {
+    opacity: 0;
+  }
+}
+@keyframes orbit-icon {
+  0%,
+  15%,
+  100% {
+    color: var(--color-brand-950);
+  }
+  23%,
+  94% {
+    color: #ffffff;
+  }
+}
+
+/* ------------------------------------------------------------------ People cards (Concept 2, Team page)
+   On hover the border turns gold, a soft light follows the pointer and the portrait ring turns. */
+.person-card {
+  position: relative;
+  border: 1px solid rgb(255 255 255 / 0.13);
+  background: radial-gradient(22rem circle at var(--x, 50%) var(--y, 0%), rgb(134 88 174 / var(--light, 0)), transparent 70%), #1c1030;
+  transition:
+    --light 0.4s,
+    border-color 0.3s,
+    box-shadow 0.4s,
+    transform 0.5s var(--ease-out-expo);
+}
+@property --light {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+.person-ring {
+  background: conic-gradient(var(--color-gold-400), var(--color-brand-400), var(--color-brand-600), var(--color-gold-400));
+  transition: transform 1.1s var(--ease-out-expo);
+}
+@media (hover: hover) {
+  .person-card:hover {
+    --light: 0.42;
+    border-color: rgb(255 201 5 / 0.65);
+    box-shadow: 0 24px 60px -20px rgb(134 88 174 / 0.75);
+  }
+  .person-card:hover .person-ring {
+    transform: rotate(200deg);
+  }
+  .person-lift:hover {
+    transform: translateY(-8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .person-card,
+  .person-ring {
+    transition: none;
+  }
+  .person-lift:hover,
+  .person-card:hover .person-ring {
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------ Careers wall (Concept 2)
+   Two columns of photographs and numbers drift in opposite directions. Each list is drawn twice, so
+   moving it by half its height brings it back to where it started.                                  */
+.wall {
+  mask: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wall-column {
+    animation: wall-drift 38s linear infinite;
+  }
+  .wall-column:nth-child(even) {
+    animation-direction: reverse;
+  }
+  .wall-paused .wall-column {
+    animation-play-state: paused;
+  }
+}
+@keyframes wall-drift {
+  to {
+    transform: translateY(-50%);
+  }
 }

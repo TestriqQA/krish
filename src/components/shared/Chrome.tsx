@@ -26,7 +26,7 @@ export function MobileActionBar() {
   const item = "flex flex-1 flex-col items-center justify-center gap-1 py-2.5 text-[0.7rem] font-semibold tracking-wide";
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-40 flex border-t border-(--line) bg-(--bar-bg) pb-[env(safe-area-inset-bottom)] text-(--fg) backdrop-blur-md md:hidden"
+      className="action-bar fixed inset-x-0 bottom-0 z-40 flex border-t border-(--line) bg-(--bar-bg) pb-[env(safe-area-inset-bottom)] text-(--fg) backdrop-blur-md md:hidden"
       role="navigation"
       aria-label="Quick contact"
     >

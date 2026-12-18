@@ -25,6 +25,8 @@ export const company = {
   phoneHref: "tel:+919850099958",
   whatsapp: "919850099958",
   email: "contactus@kiploutdoormedia.com",
+  /** Address of Krish Intratrade's corporate website, with https://. Leave empty until the client confirms it. */
+  corporateSite: "" as string,
   offices: [
     {
       label: "Head office",
@@ -48,7 +50,7 @@ export const whatsappLink = (text = "Hello Krish Outdoor Media, I would like to 
 
 export type NavItem = { label: string; page?: SubPage; hash?: string };
 
-/** Each concept's homepage sections, followed by the three inner pages. */
+/** Each concept's homepage sections. The inner pages follow in navFor. */
 const homeSections: Record<ConceptId, NavItem[]> = {
   1: [
     { label: "Media network", hash: "network" },
@@ -58,7 +60,7 @@ const homeSections: Record<ConceptId, NavItem[]> = {
   2: [
     { label: "Media network", hash: "network" },
     { label: "Formats", hash: "formats" },
-    { label: "Coverage", hash: "coverage" },
+    { label: "Case studies", page: "case-studies" },
   ],
   3: [
     { label: "Plan a campaign", hash: "top" },
@@ -71,6 +73,7 @@ export const navFor = (id: ConceptId): NavItem[] => [
   ...homeSections[id],
   { label: "About", page: "about" },
   { label: "Team", page: "team" },
+  ...(id === 2 ? [{ label: "Careers", page: "careers" } as const] : []),
   { label: "Contact", page: "contact" },
 ];
 
@@ -93,6 +96,8 @@ export type Network = {
   region: string;
   headline: string;
   blurb: string;
+  /** The one number that sums the network up, with its unit. */
+  scale: readonly [value: string, unit: string];
   facts: readonly (readonly [label: string, value: string])[];
   image: ImageName;
   imageAlt: string;
@@ -109,6 +114,7 @@ export const networks: readonly Network[] = [
     region: `Statewide · ${msrtcReach.districts} districts`,
     headline: `Advertising boards at ${msrtcReach.stands} bus stands`,
     blurb: `Our boards are already up at ${msrtcReach.stands} MSRTC bus stands in ${msrtcReach.districts} districts — at entrances, platforms and waiting areas — and on board MSRTC buses on routes across the state.`,
+    scale: [msrtcReach.stands, "bus stands"],
     facts: [
       ["Bus stands", `${msrtcReach.stands} in ${msrtcReach.districts} districts`],
       ["On board", "Grab handles on all routes"],
@@ -130,6 +136,7 @@ export const networks: readonly Network[] = [
     region: "Mumbai suburban",
     headline: "AC and non-AC local train branding",
     blurb: "Put your brand on Mumbai's local trains along the CSMT–Kalyan, Kasara and Karjat corridors — about 121 km of daily commuter traffic.",
+    scale: ["6", "local trains"],
     facts: [
       ["Trains", "5 non-AC locals · 1 AC local"],
       ["Corridor", "CSMT–Kalyan, Kasara and Karjat (≈ 121 km)"],
@@ -151,6 +158,7 @@ export const networks: readonly Network[] = [
     region: "Mumbai – Surat",
     headline: "Train wraps, in-train screens and station displays",
     blurb: "Exterior train wraps, 960 screens inside local trains, and digital displays at ticket counters in 77 stations from Mumbai to Surat.",
+    scale: ["960", "in-train screens"],
     facts: [
       ["Train wraps", "15 non-AC locals"],
       ["In-train screens", "960 (20 trains × 48 screens)"],
@@ -172,6 +180,7 @@ export const networks: readonly Network[] = [
     region: "Navi Mumbai · Mumbai · Thane",
     headline: "Bus exterior and interior branding",
     blurb: "150 buses covering Navi Mumbai and key routes into Mumbai, Thane and Borivali — outside the bus and inside the journey.",
+    scale: ["150", "buses"],
     facts: [
       ["Fleet", "150 buses"],
       ["Routes", "Navi Mumbai, Mumbai, Thane and Borivali"],
@@ -193,6 +202,7 @@ export const networks: readonly Network[] = [
     region: "Nagpur",
     headline: "Illuminated sign boards",
     blurb: "829 backlit boards on platforms and concourses in 36 metro stations — about 37,350 sq ft of advertising area.",
+    scale: ["829", "illuminated boards"],
     facts: [
       ["Boards", "829 illuminated sign boards"],
       ["Stations", "36 metro stations"],
@@ -887,6 +897,249 @@ export const teamPage = {
   careers: "We are growing with Maharashtra's transit networks. If you would like to work with us, write to us with a little about yourself.",
   note: "Leadership profiles are placeholders. Names, photographs and designations will come from Krish Intratrade.",
 } as const;
+
+/* ------------------------------------------------------------------ People (Concept 2)
+   The client has not sent names, photographs or profiles yet. Roles and descriptions below are drafts.
+   Fill in `name`, `photo`, `experience` and `linkedin` as they arrive: each one replaces its own placeholder. */
+
+export type Person = {
+  role: string;
+  bio: string;
+  name?: string;
+  /** An image listed in src/content/media.ts. */
+  photo?: ImageName;
+  /** For example "20+ years of experience". */
+  experience?: string;
+  linkedin?: string;
+  /** Leadership cards: what this person is responsible for. */
+  owns?: readonly string[];
+  /** Team cards: two or three short areas of work. */
+  skills?: readonly string[];
+};
+
+export const leadership: readonly Person[] = [
+  {
+    role: "Managing Director",
+    bio: "Leads Krish Intratrade's strategy across technology, infrastructure and media.",
+    owns: ["Company strategy and growth", "Technology, infrastructure and media divisions", "Long-term partnerships"],
+  },
+  {
+    role: "Chief Executive Officer",
+    bio: "Runs the company from day to day and keeps every division working to the same standard.",
+    owns: ["Day-to-day running of the company", "Teams and offices across Maharashtra", "Quality of delivery"],
+  },
+  {
+    role: "Director, Outdoor Media",
+    bio: "Heads Krish Outdoor Media and its work with the transport networks.",
+    owns: ["Media across all five transport networks", "Coordination with transport authorities", "Campaign standards, from planning to maintenance"],
+  },
+];
+
+export const teamMembers: readonly Person[] = [
+  {
+    role: "Head of Sales",
+    bio: "Works with brands and agencies on media plans and quotations.",
+    skills: ["Client servicing", "Quotations", "Agencies"],
+  },
+  {
+    role: "Head of Operations",
+    bio: "Oversees production, installation, monitoring and maintenance statewide.",
+    skills: ["Operations", "Statewide delivery"],
+  },
+  {
+    role: "Media Planning Lead",
+    bio: "Matches networks, formats and locations to each brand's audience and dates.",
+    skills: ["Media planning", "Networks", "Formats"],
+  },
+  {
+    role: "Production and Installation Lead",
+    bio: "Takes approved artwork through printing, mounting and installation.",
+    skills: ["Artwork checks", "Printing", "Installation"],
+  },
+  {
+    role: "Monitoring and Maintenance Lead",
+    bio: "Makes sure displays stay in place and in good condition while a campaign runs.",
+    skills: ["Site checks", "Repairs"],
+  },
+  {
+    role: "Field Support Lead",
+    bio: "Coordinates the support team on the ground across the districts.",
+    skills: ["Field teams", "District support"],
+  },
+];
+
+export const peopleNote = "Placeholder profiles. Names, photographs, final designations and experience will come from Krish Intratrade.";
+
+/* ------------------------------------------------------------------ Team activities
+   The client wants to show events, celebrations and team building. Photos and captions have not
+   been supplied yet, so each entry only names the kind of picture that belongs there.        */
+
+export const teamLife = {
+  lead: "The people behind the boards: how we celebrate, learn and work together.",
+  items: [
+    { title: "Corporate events", text: "Company meets, launches and milestones.", icon: "megaphone" },
+    { title: "Celebrations", text: "Festivals and special days at our offices.", icon: "calendar" },
+    { title: "Employee engagement", text: "Activities that bring our teams together.", icon: "users" },
+    { title: "Team building", text: "Outings and days away from the desk.", icon: "route" },
+  ] satisfies { title: string; text: string; icon: IconName }[],
+  note: "Placeholders. Photographs, dates and captions will come from Krish Intratrade.",
+} as const;
+
+/* ------------------------------------------------------------------ Testimonials
+   Never write these ourselves. Add an entry only when the client has sent the real words
+   and the person quoted has agreed to be named; the placeholders then disappear.         */
+
+export type Testimonial = { quote: string; name: string; role: string; company: string };
+export const testimonials: readonly Testimonial[] = [];
+export const testimonialSlots = 3;
+
+/* ------------------------------------------------------------------ Case studies
+   `cases` holds work we can show. `caseSlots` are empty places for campaigns the client still has to send. */
+
+export type CaseStudy = {
+  slug: string;
+  title: string;
+  network: NetworkId;
+  kind: string;
+  summary: string;
+  image: ImageName;
+  imageAlt: string;
+  facts: readonly (readonly [value: string, label: string])[];
+  story: readonly { title: string; text: string }[];
+  /** Anything the client still has to confirm, shown on the page while it is a draft. */
+  draftNote?: string;
+};
+
+export const cases: readonly CaseStudy[] = [
+  {
+    slug: "msrtc-bus-stands",
+    title: `Boards at ${msrtcReach.stands} bus stands`,
+    network: "msrtc",
+    kind: "Network installation",
+    summary: `Krish advertising boards installed at MSRTC bus stands in ${msrtcReach.districts} districts of Maharashtra.`,
+    image: "msrtc-kolhapur-cbs",
+    imageAlt: "Krish advertising boards across the bus shelter at Kolhapur central bus stand",
+    facts: [
+      [msrtcReach.stands, "MSRTC bus stands"],
+      [msrtcReach.districts, "Districts covered"],
+      ["4", "Kinds of placement"],
+    ],
+    story: [
+      { title: "The task", text: "Put advertising boards in place at MSRTC bus stands across Maharashtra, from big-city depots to district towns." },
+      { title: "The work", text: "Framed boards went up at entrances, over platforms, on pillars and in waiting areas, and were photographed on site." },
+      {
+        title: "The result",
+        text: `Boards now stand at ${msrtcReach.stands} bus stands in ${msrtcReach.districts} districts, ready to carry advertisers' campaigns.`,
+      },
+    ],
+    draftNote: "Draft. The bus-stand and district counts, and the project dates, are to be confirmed by Krish Intratrade.",
+  },
+];
+
+export const caseSlots: readonly { title: string; icon: IconName }[] = [
+  { title: "Train campaign", icon: "train" },
+  { title: "Digital screen campaign", icon: "screen" },
+];
+
+/** What each campaign needs before it can be published. */
+export const caseNeeds = "Brand name with permission, campaign dates, locations, photographs and results";
+
+/* ------------------------------------------------------------------ Careers page (Concept 2)
+   The client has not sent vacancies, staff photographs, quotes, benefits, job levels or hiring steps yet.
+   Everything marked "sample" or "placeholder" below is also marked on the page. Replace it, never just unmark it. */
+
+/** The five teams are the ones on the Team page; a vacancy belongs to one of them. */
+export type TeamName = (typeof teamPage.functions)[number]["title"];
+
+export const jobPlaces = ["Chh. Sambhajinagar", "Mumbai", "On the ground, statewide"] as const;
+
+export type Job = {
+  id: string;
+  title: string;
+  team: TeamName;
+  place: (typeof jobPlaces)[number];
+  /** For example "2 to 4 years". */
+  experience?: string;
+  /** For example "Full time". */
+  type?: string;
+  lookingFor?: readonly string[];
+  /** Shows the layout only. Not a real vacancy. */
+  sample?: boolean;
+};
+
+export const jobs: readonly Job[] = [
+  { id: "sales", title: "Client servicing role", team: "Sales and client servicing", place: "Mumbai", sample: true },
+  { id: "planning", title: "Media planning role", team: "Media planning", place: "Mumbai", sample: true },
+  { id: "production", title: "Production role", team: "Production and installation", place: "Chh. Sambhajinagar", sample: true },
+  { id: "monitoring", title: "Monitoring role", team: "Monitoring and maintenance", place: "On the ground, statewide", sample: true },
+  { id: "field", title: "Field support role", team: "Statewide field support", place: "On the ground, statewide", sample: true },
+];
+
+/** Employees' own words. Add one only when the person has written it and agreed to be shown. */
+export type EmployeeStory = { quote: string; name: string; role: string; photo?: ImageName };
+export const employeeStories: readonly EmployeeStory[] = [];
+export const storySlots = ["Someone from sales or planning", "Someone from production", "Someone from the field team"] as const;
+
+type WallTile = { image: ImageName } | { value: string; label: string };
+
+export const careersPage = {
+  lead: "Help brands reach people at Maharashtra's bus stands, on its trains and in its metro stations.",
+  /** The moving wall in the hero: real installation photographs and confirmed numbers. */
+  wall: [
+    [{ image: "msrtc-parel-depot" }, { value: "90+", label: "colleagues" }, { image: "msrtc-kolhapur-waiting" }, { value: "2", label: "offices" }],
+    [
+      { value: "5", label: "transit networks" },
+      { image: "msrtc-swargate" },
+      { value: "35+", label: "in the statewide support team" },
+      { image: "msrtc-nanded-bus" },
+    ],
+  ] as WallTile[][],
+  day: [
+    {
+      when: "Morning",
+      title: "Plan",
+      text: "Sales and planning go through new briefs and match them to networks, formats and dates.",
+      image: "msrtc-mumbai-central",
+    },
+    { when: "Midday", title: "Prepare", text: "Production checks the artwork and gets it ready for printing.", image: "msrtc-wardha" },
+    { when: "Afternoon", title: "Put it up", text: "The installation crew mounts the boards at the bus stand, depot or station.", image: "msrtc-thane-khopat" },
+    {
+      when: "Evening",
+      title: "Check it",
+      text: "Field support makes sure every display is in place and in good condition.",
+      image: "msrtc-chandrapur-platform",
+    },
+  ] satisfies { when: string; title: string; text: string; image: ImageName }[],
+  dayNote: "An example, based on how our five teams share a campaign. Every role and every day is different.",
+  fieldWork: "Our support team works at bus stands, depots and stations across Maharashtra.",
+  levels: ["Trainee", "Executive", "Senior executive", "Team lead", "Manager"],
+  levelsNote: "Example levels. Krish Intratrade will confirm the real ones.",
+  benefits: [
+    { title: "Learning and training", icon: "layers" },
+    { title: "Pay and leave", icon: "calendar" },
+    { title: "Health and safety", icon: "shield" },
+    { title: "Recognition", icon: "users" },
+  ] satisfies { title: string; icon: IconName }[],
+  hiring: [
+    { title: "Apply", text: "Send the form on this page with your CV.", icon: "send" },
+    { title: "First call", text: "A short talk about you and the role.", icon: "phone" },
+    { title: "Interview", text: "Meet the team you would work with.", icon: "users" },
+    { title: "Offer", text: "We agree the details and a start date.", icon: "check" },
+  ] satisfies { title: string; text: string; icon: IconName }[],
+  /** A question without an answer is shown as waiting for the client. */
+  faqs: [
+    {
+      q: "Where would I work?",
+      a: "We have offices in Chhatrapati Sambhajinagar and at Nariman Point, Mumbai. Our support team works on the ground across Maharashtra.",
+    },
+    { q: "No opening matches what I do. Can I still apply?", a: 'Yes. Choose "Any suitable role" in the form and tell us what you would like to do.' },
+    { q: "Do you take freshers?" },
+    { q: "Do you offer internships?" },
+  ] as { q: string; a?: string }[],
+} as const;
+
+/** Opens an email about a job. The client still has to confirm which inbox should receive applications. */
+export const careersMail = `mailto:${company.email}?subject=${encodeURIComponent("Careers at Krish Outdoor Media")}`;
 
 /* ------------------------------------------------------------------ Contact page */
 

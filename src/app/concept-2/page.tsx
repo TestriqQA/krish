@@ -15,6 +15,7 @@ import {
   StatsBand,
   Why,
 } from "@/components/c2/sections";
+import { CaseStudies, Testimonials } from "@/components/c2/stories";
 
 export default function Page() {
   return (
@@ -30,8 +31,10 @@ export default function Page() {
         <Coverage />
         <Why />
         <Filmstrip />
+        <CaseStudies />
         <Process />
         <About />
+        <Testimonials />
         <Faq />
         <Cta />
       </main>

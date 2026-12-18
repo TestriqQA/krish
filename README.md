@@ -15,6 +15,8 @@ For the project's history, decisions and what is left to do, see [PROJECT-NOTES.
 Each concept also has its own **About**, **Team** and **Contact** page, in that concept's style:
 `/concept-N/about/`, `/concept-N/team/` and `/concept-N/contact/`.
 
+The client chose **Concept 2** on 18 December 2026. It also has `/concept-2/careers/` and `/concept-2/case-studies/`.
+
 Stack: Next.js 16 (App Router, static export), React 19, Tailwind CSS 4, TypeScript.
 
 ## Run it locally

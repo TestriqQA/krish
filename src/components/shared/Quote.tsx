@@ -280,7 +280,7 @@ export function QuoteForm({ preset = {}, onDone, className }: { preset?: Preset;
       <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
         <button
           type="submit"
-          className="inline-flex items-center gap-2.5 rounded-(--radius) bg-(--accent) px-6 py-3.5 text-[0.95rem] font-semibold text-(--accent-fg) transition-[filter,transform] hover:brightness-110 active:translate-y-px"
+          className="inline-flex items-center gap-2.5 rounded-[var(--button-radius,var(--radius))] bg-(--accent) px-6 py-3.5 text-[0.95rem] font-semibold text-(--accent-fg) transition-[filter,transform] hover:brightness-110 active:translate-y-px"
         >
           Send enquiry <Icon name="arrow-right" size={18} stroke={2} />
         </button>

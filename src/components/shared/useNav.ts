@@ -4,11 +4,10 @@ import { usePathname } from "next/navigation";
 import { navFor } from "@/content/site";
 import { pageHref, subPages, type ConceptId, type SubPage } from "@/lib/site";
 
-/** Which page of a concept is on screen: "" for the homepage, or "about" / "team" / "contact". */
+/** Which page of a concept is on screen: "" for the homepage, otherwise the inner page (a single case study counts as "case-studies"). */
 export function useCurrentPage(): SubPage | "" {
   const segments = (usePathname() ?? "").split("/").filter(Boolean);
-  const last = segments[segments.length - 1];
-  return subPages.find((p) => p === last) ?? "";
+  return subPages.find((p) => segments.includes(p)) ?? "";
 }
 
 /** A concept's navigation with resolved links and the active item marked. */

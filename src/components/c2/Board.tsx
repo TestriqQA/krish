@@ -30,7 +30,7 @@ export function Board() {
               aria-pressed={on}
               onClick={() => setFilter(n.id)}
               className={cx(
-                "label shrink-0 border px-4 py-3 transition-colors",
+                "label shrink-0 rounded-full border px-5 py-3 transition-colors",
                 on ? "border-gold-400 bg-gold-400 text-brand-950" : "border-white/15 text-white/70 hover:border-white/40 hover:text-white",
               )}
             >
@@ -40,7 +40,7 @@ export function Board() {
         })}
       </div>
 
-      <div className="mt-6 border border-white/12 bg-[#170d26]">
+      <div className="mt-6 overflow-clip rounded-3xl border border-white/12 bg-[#170d26]">
         {/* board header */}
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-white/12 px-5 py-4 sm:px-7">
           <p className="label flex items-center gap-3 text-white/60">
@@ -101,7 +101,7 @@ export function Board() {
                     type="button"
                     onClick={() => open({ networks: [f.network], formatIds: live ? [f.id] : undefined })}
                     aria-label={`Enquire about ${f.name} on ${n.name}`}
-                    className="col-start-2 row-start-2 grid size-10 place-items-center justify-self-end border border-white/15 text-white/70 transition-colors hover:border-gold-400 hover:bg-gold-400 hover:text-brand-950 lg:col-start-auto lg:row-start-auto"
+                    className="col-start-2 row-start-2 grid size-10 place-items-center justify-self-end rounded-full border border-white/15 text-white/70 transition-colors hover:border-gold-400 hover:bg-gold-400 hover:text-brand-950 lg:col-start-auto lg:row-start-auto"
                   >
                     <Icon name="arrow-up-right" size={17} stroke={1.9} />
                   </button>

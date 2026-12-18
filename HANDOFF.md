@@ -12,8 +12,9 @@ For a new Claude Code session, or a developer, picking this project up on anothe
 ## Where the project stands
 
 - We are building a website for **Krish Outdoor Media**, the outdoor and transit advertising division of Krish Intratrade Pvt. Ltd. The user is the developer; Krish is their client.
-- **Done:** three design concepts as working pages, each with a homepage and About, Team and Contact pages. 13 pages in total.
-- **Waiting for:** the client to choose one concept.
+- **Done:** three design concepts as working pages, each with a homepage and About, Team and Contact pages. Concept 2 has three more kinds of page: Careers, Case studies and one page per case study.
+- **Chosen:** the client approved **Concept 2 (Momentum)** on 18 December 2026. Build on Concept 2 only. Their feedback and its status are in section 2 of [PROJECT-NOTES.md](PROJECT-NOTES.md).
+- **Being refined:** Concept 2 now also has Careers and Case studies pages, testimonials and team activities. Anything marked "Placeholder" waits for client content.
 - **Not built yet:** Sanity CMS, sending the enquiry form, network and format pages, campaign gallery, news, analytics, privacy policy.
 - **Live demo:** <https://krish.cinuteinfomedia.com/>, hosted on Vercel and deployed from `main`.
 
@@ -24,7 +25,7 @@ For a new Claude Code session, or a developer, picking this project up on anothe
 | `/concept-2/` | Momentum: dark, bold, high-impact     |
 | `/concept-3/` | Navigator: interactive media planner  |
 
-Each concept also has `about/`, `team/` and `contact/`.
+Each concept also has `about/`, `team/` and `contact/`. Concept 2 also has `careers/`, `case-studies/` and `case-studies/<slug>/`.
 
 ## Setting up a new computer
 
@@ -62,29 +63,34 @@ Claude's memory from the old computer does not move across. Everything it held t
 
 - The user often writes in Hinglish. Reply in simple Hinglish when they do, and keep it short and clear. Code and project files stay in English.
 - Commit and push only when the user asks.
-- `docs/` holds confidential client material, and the repository was still public when it was added on 18 December 2026. The user plans to make the repository private. Check with `gh repo view --json visibility`, and remind them if it is still public.
+- `docs/` holds confidential client material. The user made the repository private on 18 December 2026; it must stay private.
 - Never copy rates or private contact details from `docs/` into the website.
 - Read the relevant guide in `node_modules/next/dist/docs/` before writing Next.js code. This version differs from older ones.
 
 ## Where to change things
 
-| To change                                               | Edit                                                                                                      |
-| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Any text, number, format, FAQ or office address         | `src/content/site.ts`                                                                                     |
-| The MSRTC bus-stand and district counts                 | `msrtcReach` in `src/content/site.ts`                                                                     |
-| Menu items                                              | `navFor` in `src/content/site.ts`                                                                         |
-| Team page roles (placeholders)                          | `teamPage` in `src/content/site.ts`                                                                       |
-| The three-button home page                              | `src/app/page.tsx`                                                                                        |
-| A concept's homepage sections                           | `src/components/c1`, `c2` or `c3`, file `sections.tsx`                                                    |
-| A concept's About, Team and Contact pages               | the same folder, file `pages.tsx`                                                                         |
-| A concept's header                                      | the same folder, file `Header.tsx`                                                                        |
-| Concept 3's planner, catalogue, drawings and media plan | `HeroPlanner.tsx`, `Catalogue.tsx`, `Placement.tsx`, `PlanFlow.tsx`, `Planner.tsx` in `src/components/c3` |
-| The quote form, including where it will send            | `src/components/shared/Quote.tsx`                                                                         |
-| The coverage map                                        | `src/components/shared/MaharashtraMap.tsx`; towns are in `site.ts`                                        |
-| Colours and each concept's theme                        | `src/app/globals.css` (`.theme-c1`, `.theme-c2`, `.theme-c3`)                                             |
-| Fonts                                                   | each concept's `src/app/concept-N/layout.tsx`                                                             |
-| Real MSRTC photos                                       | `scripts/build-photos.mjs`, then `npm run photos`                                                         |
-| Logo and other images                                   | `scripts/build-assets.mjs`, then `npm run assets` (needs `docs/`)                                         |
+| To change                                               | Edit                                                                                                                                                               |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Any text, number, format, FAQ or office address         | `src/content/site.ts`                                                                                                                                              |
+| The MSRTC bus-stand and district counts                 | `msrtcReach` in `src/content/site.ts`                                                                                                                              |
+| Menu items                                              | `navFor` in `src/content/site.ts`                                                                                                                                  |
+| Team page roles, Concepts 1 and 3                       | `teamPage` in `src/content/site.ts`                                                                                                                                |
+| Concept 2 leaders and team members (placeholders)       | `leadership` and `teamMembers` in `src/content/site.ts`; cards in `src/components/c2/people.tsx`                                                                   |
+| Animated campaign ring on Concept 2 Team page           | `src/components/c2/CampaignOrbit.tsx`; its movement and the card hover effects are at the end of `src/app/globals.css`                                             |
+| Case studies, testimonials, team activities             | `cases`, `testimonials` and `teamLife` in `src/content/site.ts`; sections in `src/components/c2/stories.tsx`, pages in `morePages.tsx`                             |
+| Careers page                                            | `jobs`, `employeeStories` and `careersPage` in `src/content/site.ts`; page in `src/components/c2/CareersPage.tsx`; moving wall, openings and form in `careers.tsx` |
+| Concept 2's "Five networks" line-up                     | `src/components/c2/NetworkLineup.tsx`                                                                                                                              |
+| The three-button home page                              | `src/app/page.tsx`                                                                                                                                                 |
+| A concept's homepage sections                           | `src/components/c1`, `c2` or `c3`, file `sections.tsx`                                                                                                             |
+| A concept's About, Team and Contact pages               | the same folder, file `pages.tsx`                                                                                                                                  |
+| A concept's header                                      | the same folder, file `Header.tsx`                                                                                                                                 |
+| Concept 3's planner, catalogue, drawings and media plan | `HeroPlanner.tsx`, `Catalogue.tsx`, `Placement.tsx`, `PlanFlow.tsx`, `Planner.tsx` in `src/components/c3`                                                          |
+| The quote form, including where it will send            | `src/components/shared/Quote.tsx`                                                                                                                                  |
+| The coverage map                                        | `src/components/shared/MaharashtraMap.tsx`; towns are in `site.ts`                                                                                                 |
+| Colours and each concept's theme                        | `src/app/globals.css` (`.theme-c1`, `.theme-c2`, `.theme-c3`)                                                                                                      |
+| Fonts                                                   | each concept's `src/app/concept-N/layout.tsx`                                                                                                                      |
+| Real MSRTC photos                                       | `scripts/build-photos.mjs`, then `npm run photos`                                                                                                                  |
+| Logo and other images                                   | `scripts/build-assets.mjs`, then `npm run assets` (needs `docs/`)                                                                                                  |
 
 ## Things that will trip you up
 
@@ -106,6 +112,6 @@ The browser test scripts used earlier were temporary and are not in the reposito
 
 ## What comes next
 
-The full list is in section 8 of [PROJECT-NOTES.md](PROJECT-NOTES.md). In short: get the client's choice and their missing material, remove the other two concepts, build the remaining pages, connect Sanity and the enquiry form, then test and launch.
+The full list is in section 8 of [PROJECT-NOTES.md](PROJECT-NOTES.md). In short: settle the open points with the client and get their missing material, remove the other two concepts, build the remaining pages, connect Sanity and the enquiry form, then test and launch.
 
 When something important changes, update this file and `PROJECT-NOTES.md`, so the next handoff starts from the truth.

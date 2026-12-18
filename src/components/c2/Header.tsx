@@ -39,17 +39,21 @@ export function Header() {
     >
       <div className="wrap flex h-[4.75rem] items-center justify-between gap-6 lg:h-[5.5rem]">
         {/* The logo keeps its original colours, so on dark it always sits on a white plate. */}
-        <a href={home} aria-label={`${company.brand} — home`} className="cut-tr shrink-0 bg-white px-3.5 py-2 [--cut:12px]">
+        <a href={home} aria-label={`${company.brand} — home`} className="rounded-xl shrink-0 bg-white px-3.5 py-2">
           <Logo className="h-9 w-auto lg:h-11" />
         </a>
 
-        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-4 lg:flex xl:gap-7">
           {items.map((item) => (
             <a
               key={item.href}
               href={item.href}
               aria-current={item.active ? "page" : undefined}
-              className={cx("label text-[0.78rem] transition-colors hover:text-gold-400", item.active ? "text-gold-400" : "text-white/80")}
+              className={cx(
+                // seven items: tighter between 1024 and 1280 px so the bar stays on one line
+                "label whitespace-nowrap transition-colors hover:text-gold-400 max-xl:text-[0.68rem]! max-xl:tracking-[0.07em]!",
+                item.active ? "text-gold-400" : "text-white/80",
+              )}
             >
               {item.label}
             </a>
@@ -57,11 +61,14 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-5">
-          <a href={company.phoneHref} className="hidden items-center gap-2 text-[0.98rem] font-semibold tabular-nums text-white hover:text-gold-400 xl:flex">
+          <a
+            href={company.phoneHref}
+            className="hidden items-center gap-2 text-[0.98rem] font-semibold tabular-nums text-white hover:text-gold-400 min-[1400px]:flex"
+          >
             <Icon name="phone" size={16} className="text-gold-400" />
             {company.phoneDisplay}
           </a>
-          <QuoteButton className="cut label hidden bg-gold-400 px-5 py-3.5 text-brand-950 transition-colors [--cut:10px] [--focus-inner:var(--color-brand-950)] hover:bg-gold-300 sm:inline-flex">
+          <QuoteButton className="label rounded-full hidden bg-gold-400 px-5 py-3.5 text-brand-950 transition-colors hover:bg-gold-300 sm:inline-flex">
             Get a quote
           </QuoteButton>
           <button
@@ -92,14 +99,12 @@ export function Header() {
             </a>
           ))}
           <div className="mt-8 grid gap-3">
-            <QuoteButton className="cut label bg-gold-400 px-5 py-4 text-[0.85rem] text-brand-950 [--focus-inner:var(--color-brand-950)]">
-              Get a quote
-            </QuoteButton>
+            <QuoteButton className="label rounded-full bg-gold-400 px-5 py-4 text-[0.85rem] text-brand-950">Get a quote</QuoteButton>
             <a
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="label flex items-center justify-center gap-2 border border-white/25 px-5 py-4 text-[0.85rem] text-white"
+              className="label flex items-center justify-center gap-2 rounded-full border border-white/25 px-5 py-4 text-[0.85rem] text-white"
             >
               <Icon name="whatsapp" size={18} /> WhatsApp us
             </a>

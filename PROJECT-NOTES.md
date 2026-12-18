@@ -7,11 +7,11 @@ A record of what was researched, discussed, decided and built for the new Krish 
 |                    |                                                                                                     |
 | ------------------ | --------------------------------------------------------------------------------------------------- |
 | Client             | Krish Intratrade Pvt. Ltd. (KIPL), advertising division: Krish Outdoor Media                        |
-| Deliverable so far | Three design concepts as working, coded pages (13 pages in total)                                   |
+| Deliverable so far | Three design concepts as working, coded pages; Concept 2 is being refined into the final design     |
 | Live demo          | <https://krish.cinuteinfomedia.com/>                                                                |
 | Code               | <https://github.com/TestriqQA/krish>, branch `main`                                                 |
 | Stack              | Next.js 16.5.1 (static export), React 19.3.1, Tailwind CSS 4, TypeScript; Sanity planned as the CMS |
-| Status             | Waiting for the client to choose one concept                                                        |
+| Status             | Client chose Concept 2 (Momentum) on 18 December 2026; first round of refinements in progress       |
 
 ## 2. Timeline
 
@@ -25,6 +25,27 @@ A record of what was researched, discussed, decided and built for the new Krish 
 | 8 Dec  | Push and check the demo                                                                                                  | Vercel blocked the deployment (see section 7)                                                                   |
 | 9 Dec  | Use real photographs                                                                                                     | `9bfe7b5`: 16 real photos of boards installed at MSRTC bus stands, in all three concepts. Deployed successfully |
 | 18 Dec | Put everything in one file                                                                                               | This document                                                                                                   |
+| 18 Dec | Client's written feedback: Concept 2 approved by management, with refinements                                            | See "Client feedback" below                                                                                     |
+
+### Client feedback, 18 December 2026
+
+The client's management approved **Concept 2 (Momentum)** as the base design and asked for these refinements. Details are to be settled on a Google Meet.
+
+| Request                                                                    | Status                                                                                                                                                                                                                                                   |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Authentic, business-specific photos                                        | Waiting for photos of railway, N.M.M.T. and Nagpur Metro media                                                                                                                                                                                           |
+| A stronger visual for "Five Networks. One Partner."                        | Built: `NetworkLineup.tsx` shows all five side by side, joined to the Krish logo                                                                                                                                                                         |
+| Horizontal instead of vertical navigation bar                              | To clarify. The main menu is already horizontal from 1024 px. They may mean the phone menu, or the old network panels with vertical names, which the new visual replaces                                                                                 |
+| Link to the Krish Intratrade corporate website under "Built on experience" | Placeholder button on the homepage and the About page. It becomes a link once `company.corporateSite` in `src/content/site.ts` is filled in. `krishintratrade.com` did not resolve on 18 December                                                        |
+| Employee engagement and team activities                                    | Section built on the Team page, with placeholders                                                                                                                                                                                                        |
+| Team photos, designations and profiles                                     | Leadership carousel and team cards built on the Team page, with placeholders; waiting for content                                                                                                                                                        |
+| Client testimonials                                                        | Section built on the homepage, with placeholders                                                                                                                                                                                                         |
+| Case studies                                                               | Homepage section, list page and story page built. One draft story (MSRTC bus stands); two empty places                                                                                                                                                   |
+| Careers page                                                               | Built in full: teams, openings with filters, culture, a working day, growth, benefits, hiring steps, application form and questions. Openings are samples; photos, staff stories, levels, benefits and steps are placeholders. The form is not connected |
+
+**Shape of Concept 2 (our own change, 18 December 2026):** cut and square corners were replaced by round ones on every page: round buttons and tags, rounded cards, photographs and form fields, and gold sections as rounded panels (`GoldPanel` in `sections.tsx`). The client approved the earlier look with cut corners, so mention this when showing the next version.
+
+The client refers to a signed scope of work (SOW). It is not in this repository; check which of these items it covers.
 
 ## 3. What the client sells
 
@@ -104,13 +125,14 @@ The site lists 12 formats as available. Six more are marked "Coming soon", all M
 
 **Needed from the client**
 
-- The chosen concept.
+- The corporate website address, and which inbox should receive job applications.
+- Testimonials, case study details, event photos and job openings, with permission to publish names.
 - Real photos for railway, N.M.M.T. and Nagpur Metro media.
-- Names, designations and photos for the Team page. The four roles shown now are placeholders.
+- Names, designations and photos for the Team page. All roles shown now are placeholders, including the Chief Executive Officer card in Concept 2.
 - Audience figures with sources, station and depot lists for the map, and any client names or testimonials that may be published.
 - Social media links and the inbox that should receive enquiries.
 
-**Build steps once a concept is chosen**
+**Build steps**
 
 1. Remove the other two concepts and put the chosen homepage at `/`.
 2. Build the network and format pages, the campaign gallery and news.

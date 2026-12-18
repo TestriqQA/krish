@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import {
   about,
   company,
@@ -24,7 +24,8 @@ import { Img, Logo } from "@/components/shared/Img";
 import { MaharashtraMap } from "@/components/shared/MaharashtraMap";
 import { QuoteButton } from "@/components/shared/Quote";
 import { Board } from "./Board";
-import { Panels } from "./Panels";
+import { CorporateSite } from "./CorporateSite";
+import { NetworkLineup } from "./NetworkLineup";
 
 /* ------------------------------------------------------------------ Small shared pieces */
 
@@ -49,9 +50,20 @@ export function SectionHead({ kicker, title, children }: { kicker: string; title
   );
 }
 
+/** The gold sections: a rounded panel set in from the screen edge, its content in line with the rest of the page. */
+export function GoldPanel({ className, children, ...rest }: ComponentProps<"section">) {
+  return (
+    <section {...rest} className="p-3 text-brand-950 sm:p-5" style={{ "--focus": "var(--color-brand-950)" } as CSSProperties}>
+      <div className="rounded-[2rem] bg-gold-400 lg:rounded-[2.5rem]">
+        <div className={cx("mx-auto w-full max-w-[80rem] px-6 sm:px-7", className)}>{children}</div>
+      </div>
+    </section>
+  );
+}
+
 const MODE_ICON = { Bus: "bus", Train: "train", Metro: "metro" } as const;
 export const primaryBtn =
-  "cut label inline-flex items-center gap-3 bg-gold-400 px-7 py-[1.15rem] text-[0.82rem] text-brand-950 transition-colors [--cut:12px] [--focus-inner:var(--color-brand-950)] hover:bg-gold-300";
+  "label rounded-full inline-flex items-center gap-3 bg-gold-400 px-7 py-[1.15rem] text-[0.82rem] text-brand-950 transition-colors hover:bg-gold-300";
 
 /* ------------------------------------------------------------------ Hero */
 
@@ -104,22 +116,24 @@ export function Hero() {
             <p className="label mt-10 text-white/60">{company.tagline}</p>
           </div>
 
-          {/* three slanted panels: road, rail, metro */}
-          <div className="rise rise-3 relative h-[17rem] sm:h-[24rem] lg:col-span-8 lg:h-[27rem]">
+          {/* three leaning panels: road, rail, metro. The frame is skewed and its content skewed back. */}
+          <div className="rise rise-3 flex h-[17rem] gap-2 pr-10 sm:h-[24rem] sm:gap-3 sm:pr-14 lg:col-span-8 lg:h-[27rem] lg:pr-16">
             {HERO_PANELS.map((p, i) => (
-              <div key={p.title} className="slant group absolute inset-y-0 w-[38%] bg-brand-900" style={{ left: `${i * 30.84}%` }}>
-                <Img
-                  name={p.image}
-                  alt={p.alt}
-                  priority
-                  className="size-full object-cover transition-transform duration-[1200ms] ease-out-expo group-hover:scale-105"
-                  style={{ objectPosition: p.pos }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-night/95 via-night/10 to-transparent" />
-                <div className="absolute bottom-5 left-[14%] sm:bottom-7">
-                  <p className="label text-[0.62rem] text-gold-400 sm:text-[0.7rem]">0{i + 1}</p>
-                  <p className="display mt-1 text-[1.25rem] text-white sm:text-[2rem]">{p.title}</p>
-                  <p className="mt-1 hidden text-[0.82rem] text-white/70 sm:block">{p.sub}</p>
+              <div key={p.title} className="group relative flex-1 origin-bottom -skew-x-8 overflow-hidden rounded-2xl bg-brand-900 sm:rounded-[1.75rem]">
+                <div className="absolute inset-y-0 -right-16 left-0 origin-bottom skew-x-8">
+                  <Img
+                    name={p.image}
+                    alt={p.alt}
+                    priority
+                    className="size-full object-cover transition-transform duration-[1200ms] ease-out-expo group-hover:scale-105"
+                    style={{ objectPosition: p.pos }}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-night/95 via-night/10 to-transparent" />
+                  <div className="absolute bottom-5 left-3.5 sm:bottom-7 sm:left-7">
+                    <p className="label text-[0.62rem] text-gold-400 sm:text-[0.7rem]">0{i + 1}</p>
+                    <p className="display mt-1 text-[1.05rem] text-white sm:text-[2rem]">{p.title}</p>
+                    <p className="mt-1 hidden text-[0.82rem] text-white/70 sm:block">{p.sub}</p>
+                  </div>
                 </div>
               </div>
             ))}
@@ -182,25 +196,19 @@ export function BoardSection() {
 
 export function StatsBand() {
   return (
-    <section
-      aria-label="Our network in numbers"
-      className="relative bg-gold-400 text-brand-950"
-      style={{ clipPath: "polygon(0 0, 100% 2.4vw, 100% 100%, 0 calc(100% - 2.4vw))" }}
-    >
-      <div className="wrap py-[calc(3.5rem+2.4vw)] lg:py-[calc(4.5rem+2.4vw)]">
-        <dl className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3 xl:grid-cols-6 xl:gap-x-10">
-          {stats.map((s) => (
-            <div key={s.label} className="reveal flex flex-col-reverse justify-end">
-              <dt className="mt-3">
-                <span className="label block text-[0.72rem] text-brand-950">{s.label}</span>
-                <span className="mt-1 block text-[0.85rem] text-brand-900/70">{s.detail}</span>
-              </dt>
-              <dd className="display text-[clamp(2.8rem,4.6vw,4.1rem)]">{s.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
+    <GoldPanel aria-label="Our network in numbers" className="py-14 lg:py-20">
+      <dl className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3 xl:grid-cols-6 xl:gap-x-10">
+        {stats.map((s) => (
+          <div key={s.label} className="reveal flex flex-col-reverse justify-end">
+            <dt className="mt-3">
+              <span className="label block text-[0.72rem] text-brand-950">{s.label}</span>
+              <span className="mt-1 block text-[0.85rem] text-brand-900/70">{s.detail}</span>
+            </dt>
+            <dd className="display text-[clamp(2.8rem,4.6vw,4.1rem)]">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </GoldPanel>
   );
 }
 
@@ -208,8 +216,8 @@ export function StatsBand() {
 
 export function NetworksSection() {
   return (
-    <section id="network">
-      <div className="wrap py-20 lg:py-28">
+    <section id="network" className="overflow-hidden pb-20 pt-20 lg:pb-28 lg:pt-28">
+      <div className="wrap">
         <SectionHead
           kicker="Our media network"
           title={
@@ -218,11 +226,11 @@ export function NetworksSection() {
             </>
           }
         >
-          From the state&rsquo;s bus stations to Mumbai&rsquo;s local trains and Nagpur&rsquo;s metro — move across the panels to explore each network.
+          State buses, Mumbai&rsquo;s local trains, city buses and Nagpur&rsquo;s metro, all booked through one team. Choose a network to see what it offers.
         </SectionHead>
-        <div className="mt-12 lg:mt-14">
-          <Panels />
-        </div>
+      </div>
+      <div className="mt-12 lg:mt-14">
+        <NetworkLineup />
       </div>
     </section>
   );
@@ -329,7 +337,7 @@ export function Why() {
               <li
                 key={s.title}
                 className={cx(
-                  "cut-tr reveal flex flex-col p-8 [--cut:26px] lg:p-10",
+                  "rounded-3xl reveal flex flex-col p-8 lg:p-10",
                   i < 2 ? "md:col-span-3" : "md:col-span-2",
                   lead ? "bg-gold-400 text-brand-950" : i === 1 ? "bg-brand-700 text-white" : "bg-[#1c1030] text-white",
                 )}
@@ -364,7 +372,7 @@ export function Process() {
             </>
           }
         />
-        <ol className="mt-12 grid gap-px bg-white/10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+        <ol className="mt-12 grid gap-px overflow-clip rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
           {process.map((step, i) => (
             <li key={step.title} className="reveal bg-[#170d26] p-7 lg:p-8">
               <span className="display text-[3.4rem] text-gold-400">{i + 1}</span>
@@ -398,7 +406,7 @@ export function Filmstrip() {
       </div>
       <div className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-20 sm:scroll-px-8 sm:px-8 lg:mt-14 lg:scroll-px-[max(3rem,calc((100vw-82.5rem)/2+3rem))] lg:px-[max(3rem,calc((100vw-82.5rem)/2+3rem))] lg:pb-28">
         {[...gallery, ...installations.map((p) => ({ image: p.image, alt: p.alt, format: p.city, network: `MSRTC · ${p.stand}` }))].map((g, i) => (
-          <figure key={g.image} className="cut-tr group relative w-[76vw] shrink-0 snap-start overflow-hidden bg-brand-900 [--cut:26px] sm:w-[23rem]">
+          <figure key={g.image} className="rounded-3xl group relative w-[76vw] shrink-0 snap-start overflow-hidden bg-brand-900 sm:w-[23rem]">
             <Img
               name={g.image}
               alt={g.alt}
@@ -431,9 +439,9 @@ export function About() {
           </h2>
           <p className="mt-7 text-[1.14rem] leading-relaxed text-white">{about.lead}</p>
           <p className="mt-4 text-[1.02rem] leading-relaxed text-white/65">{about.body}</p>
-          <dl className="mt-10 grid grid-cols-2 gap-px bg-white/10">
+          <dl className="mt-10 grid grid-cols-2 gap-px overflow-clip rounded-3xl border border-white/10 bg-white/10">
             {about.facts.map(([value, label]) => (
-              <div key={label} className="flex flex-col-reverse justify-end bg-night py-5 pr-4 even:pl-5">
+              <div key={label} className="flex flex-col-reverse justify-end bg-night p-5 sm:px-6">
                 <dt className="mt-2 text-[0.82rem] leading-snug text-white/55">{label}</dt>
                 <dd className="display text-[1.25rem] text-white sm:text-[1.7rem]">{value}</dd>
               </div>
@@ -458,7 +466,7 @@ export function About() {
                 <div>
                   <h3 className={cx("display flex flex-wrap items-center gap-x-3 gap-y-2 text-[1.4rem]", d.current ? "text-gold-400" : "text-white")}>
                     {d.title}
-                    {d.current && <span className="label bg-gold-400 px-2 py-1 text-[0.6rem] text-brand-950">This website</span>}
+                    {d.current && <span className="label rounded-full bg-gold-400 px-2.5 py-1 text-[0.6rem] text-brand-950">This website</span>}
                   </h3>
                   <p className="mt-2 text-[0.96rem] leading-relaxed text-white/60">{d.items.join(" · ")}</p>
                 </div>
@@ -468,11 +476,14 @@ export function About() {
           <p className="label mt-9 text-white/60">Who we work with</p>
           <ul className="mt-4 flex flex-wrap gap-2">
             {sectors.map((s) => (
-              <li key={s} className="border border-white/15 px-3.5 py-2 text-[0.9rem] text-white/80">
+              <li key={s} className="rounded-full border border-white/15 px-4 py-2 text-[0.9rem] text-white/80">
                 {s}
               </li>
             ))}
           </ul>
+        </div>
+        <div className="reveal lg:col-span-12">
+          <CorporateSite />
         </div>
       </div>
     </section>
@@ -507,7 +518,7 @@ export function Faq() {
             <details key={f.q} className="group border-t border-white/12 last:border-b" open={i === 0}>
               <summary className="flex items-center justify-between gap-6 py-6 text-[1.18rem] font-semibold text-white transition-colors hover:text-gold-400">
                 {f.q}
-                <span className="grid size-9 shrink-0 place-items-center border border-white/25 text-white transition-[transform,background-color,color,border-color] duration-300 group-open:rotate-45 group-open:border-gold-400 group-open:bg-gold-400 group-open:text-brand-950">
+                <span className="grid size-9 shrink-0 place-items-center rounded-full border border-white/25 text-white transition-[transform,background-color,color,border-color] duration-300 group-open:rotate-45 group-open:border-gold-400 group-open:bg-gold-400 group-open:text-brand-950">
                   <Icon name="plus" size={16} stroke={2} />
                 </span>
               </summary>
@@ -524,54 +535,47 @@ export function Faq() {
 
 export function Cta() {
   return (
-    <section
-      id="contact"
-      className="relative overflow-hidden bg-gold-400 text-brand-950"
-      style={{ clipPath: "polygon(0 2.4vw, 100% 0, 100% 100%, 0 100%)" } as CSSProperties}
-    >
-      <div className="wrap relative grid gap-x-12 gap-y-12 pb-20 pt-[calc(5rem+2.4vw)] lg:grid-cols-12 lg:pb-28 lg:pt-[calc(7rem+2.4vw)]">
-        <div className="lg:col-span-8">
-          <Kicker dark>Start a campaign</Kicker>
-          <h2 className="display reveal mt-6 text-[clamp(2.5rem,7.4vw,6.6rem)]">Let&rsquo;s put your brand in motion.</h2>
-          <p className="mt-7 max-w-[34rem] text-[1.14rem] leading-relaxed text-brand-950/80">
-            Tell us where you want to be seen. We&rsquo;ll recommend the right media and send a quotation built for your campaign.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-4">
-            <QuoteButton className="cut label inline-flex items-center gap-3 bg-brand-950 px-7 py-[1.15rem] text-[0.82rem] text-white transition-colors [--cut:12px] hover:bg-brand-800">
-              Request a quotation <Icon name="arrow-right" size={17} stroke={2.2} />
-            </QuoteButton>
-            <a
-              href={whatsappLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="label inline-flex items-center gap-2.5 border-2 border-brand-950 px-7 py-[1.05rem] text-[0.82rem] text-brand-950 transition-colors hover:bg-brand-950 hover:text-white"
-              style={{ "--focus": "var(--color-brand-950)" } as CSSProperties}
-            >
-              <Icon name="whatsapp" size={18} /> WhatsApp us
-            </a>
-          </div>
+    <GoldPanel id="contact" className="grid gap-x-12 gap-y-12 py-16 sm:py-20 lg:grid-cols-12 lg:py-28">
+      <div className="lg:col-span-8">
+        <Kicker dark>Start a campaign</Kicker>
+        <h2 className="display reveal mt-6 text-[clamp(2.5rem,7.4vw,6.6rem)]">Let&rsquo;s put your brand in motion.</h2>
+        <p className="mt-7 max-w-[34rem] text-[1.14rem] leading-relaxed text-brand-950/80">
+          Tell us where you want to be seen. We&rsquo;ll recommend the right media and send a quotation built for your campaign.
+        </p>
+        <div className="mt-9 flex flex-wrap gap-4">
+          <QuoteButton className="label rounded-full inline-flex items-center gap-3 bg-brand-950 px-7 py-[1.15rem] text-[0.82rem] text-white transition-colors hover:bg-brand-800">
+            Request a quotation <Icon name="arrow-right" size={17} stroke={2.2} />
+          </QuoteButton>
+          <a
+            href={whatsappLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="label inline-flex items-center gap-2.5 rounded-full border-2 border-brand-950 px-7 py-[1.05rem] text-[0.82rem] text-brand-950 transition-colors hover:bg-brand-950 hover:text-white"
+          >
+            <Icon name="whatsapp" size={18} /> WhatsApp us
+          </a>
         </div>
-        <dl className="self-end lg:col-span-4">
-          {[
-            ["Call", company.phoneDisplay, company.phoneHref],
-            ["Email", company.email, `mailto:${company.email}`],
-          ].map(([label, value, href]) => (
-            <div key={label} className="border-t-2 border-brand-950/25 py-5">
-              <dt className="label text-brand-950/60">{label}</dt>
-              <dd className="mt-1.5 break-all text-[1.3rem] font-bold leading-tight">
-                <a href={href} className="hover:underline" style={{ "--focus": "var(--color-brand-950)" } as CSSProperties}>
-                  {value}
-                </a>
-              </dd>
-            </div>
-          ))}
-          <div className="border-t-2 border-brand-950/25 pt-5">
-            <dt className="label text-brand-950/60">Visit</dt>
-            <dd className="mt-1.5 text-[1rem] font-medium leading-relaxed">Chh. Sambhajinagar · Nariman Point, Mumbai — by appointment</dd>
-          </div>
-        </dl>
       </div>
-    </section>
+      <dl className="self-end lg:col-span-4">
+        {[
+          ["Call", company.phoneDisplay, company.phoneHref],
+          ["Email", company.email, `mailto:${company.email}`],
+        ].map(([label, value, href]) => (
+          <div key={label} className="border-t-2 border-brand-950/25 py-5">
+            <dt className="label text-brand-950/60">{label}</dt>
+            <dd className="mt-1.5 break-all text-[1.3rem] font-bold leading-tight">
+              <a href={href} className="hover:underline">
+                {value}
+              </a>
+            </dd>
+          </div>
+        ))}
+        <div className="border-t-2 border-brand-950/25 pt-5">
+          <dt className="label text-brand-950/60">Visit</dt>
+          <dd className="mt-1.5 text-[1rem] font-medium leading-relaxed">Chh. Sambhajinagar · Nariman Point, Mumbai — by appointment</dd>
+        </div>
+      </dl>
+    </GoldPanel>
   );
 }
 
@@ -582,7 +586,7 @@ export function Footer() {
     <footer className="bg-[#0d0716] pb-24 md:pb-0">
       <div className="wrap grid gap-x-12 gap-y-12 py-16 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <span className="cut-tr inline-block bg-white px-4 py-2.5 [--cut:14px]">
+          <span className="rounded-xl inline-block bg-white px-4 py-2.5">
             <Logo className="h-12 w-auto" />
           </span>
           <p className="display mt-7 text-[1.25rem] text-gold-400">{company.tagline}</p>
@@ -595,7 +599,7 @@ export function Footer() {
                 <a
                   href="#top"
                   aria-label={s}
-                  className="grid size-10 place-items-center border border-white/15 text-white/70 transition-colors hover:border-gold-400 hover:bg-gold-400 hover:text-brand-950"
+                  className="grid size-10 place-items-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-gold-400 hover:bg-gold-400 hover:text-brand-950"
                 >
                   <Icon name={s} size={17} />
                 </a>
@@ -623,8 +627,11 @@ export function Footer() {
             {[
               ["About KIPL", pageHref(2, "about")],
               ["Our team", pageHref(2, "team")],
+              ["Careers", pageHref(2, "careers")],
               ["Business divisions", pageHref(2, "about", "divisions")],
               ["What's available", pageHref(2, "", "formats")],
+              ["Coverage", pageHref(2, "", "coverage")],
+              ["Case studies", pageHref(2, "case-studies")],
               ["FAQ", pageHref(2, "", "faq")],
               ["Contact us", pageHref(2, "contact")],
             ].map(([label, href]) => (
