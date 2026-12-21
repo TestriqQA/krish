@@ -3,13 +3,14 @@
 import { useRef, useState, type PointerEvent } from "react";
 import { leadership, teamMembers, type Person } from "@/content/site";
 import { cx } from "@/lib/site";
+import { Avatar } from "./Avatar";
 import { Icon } from "@/components/shared/Icon";
 import { Img } from "@/components/shared/Img";
 
 /* ------------------------------------------------------------------ Shared pieces */
 
 /** A round portrait in a gold-to-purple ring that turns on hover. Until the photograph arrives it shows a plain figure. */
-export function Portrait({ person, className }: { person: Person; className: string }) {
+export function Portrait({ person, className }: { person: Pick<Person, "name" | "role" | "photo" | "avatar">; className: string }) {
   return (
     <span className={cx("relative block shrink-0 overflow-hidden rounded-full", className)}>
       <span className="person-ring absolute inset-0 rounded-full" />
@@ -19,6 +20,12 @@ export function Portrait({ person, className }: { person: Person; className: str
             name={person.photo}
             alt={person.name ?? person.role}
             className="size-full object-cover object-top transition-transform duration-700 ease-out-expo group-hover:scale-[1.07]"
+          />
+        ) : person.avatar ? (
+          <Avatar
+            look={person.avatar}
+            label={`Drawn portrait: ${person.name ?? person.role}`}
+            className="size-full transition-transform duration-700 ease-out-expo group-hover:scale-[1.07]"
           />
         ) : (
           <svg viewBox="0 0 100 100" aria-hidden="true" className="size-full transition-transform duration-700 ease-out-expo group-hover:scale-[1.07]">

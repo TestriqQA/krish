@@ -1,12 +1,13 @@
-import { teamLife, type LifeCategory, type LifeEvent } from "@/content/site";
+import { showSamples, teamLife, type LifeCategory, type LifeEvent } from "@/content/site";
 import { cx, pageHref } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
 import { Img } from "@/components/shared/Img";
 import { MediaGallery } from "./life";
+import { LIFE_CROPS, LifeArt } from "./LifeArt";
 import { PageHero } from "./pages";
 import { PlaceholderTag } from "./PlaceholderTag";
 import { Cta } from "./sections";
-import { lifeHref, PhotoSlot } from "./stories";
+import { lifeHref } from "./stories";
 
 /** One kind of activity, such as celebrations, with all its events. */
 export function LifePage({ category: c }: { category: LifeCategory }) {
@@ -20,7 +21,7 @@ export function LifePage({ category: c }: { category: LifeCategory }) {
           {c.events.map((e) => (
             <Event key={e.title} event={e} />
           ))}
-          {c.events.length === 0 && [1, 2].map((n) => <EmptyEvent key={n} category={c} />)}
+          {c.events.length === 0 && <EmptyEvent category={c} />}
         </div>
       </section>
 
@@ -84,27 +85,44 @@ function EmptyEvent({ category: c }: { category: LifeCategory }) {
           Two or three lines about the event will appear here: what it was, who took part and what made the day special.
         </p>
       </div>
-      <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {(["photo", "photo", "video", "photo", "photo"] as const).map((kind, i) => (
-          <li key={i} className={cx("relative overflow-clip rounded-3xl", i === 0 && "col-span-2 row-span-2")}>
-            {kind === "photo" ? (
-              <PhotoSlot icon={c.icon} className="aspect-[4/3] size-full" />
-            ) : (
-              <div className="grid aspect-[4/3] size-full place-items-center bg-gradient-to-br from-brand-700 to-[#170d26]">
-                <span className="grid size-14 place-items-center rounded-full border-2 border-gold-400 pl-1 text-gold-400">
-                  <Icon name="play" size={24} stroke={2} />
-                </span>
-                <span className="absolute left-5 top-5">
-                  <PlaceholderTag>Video to come</PlaceholderTag>
-                </span>
-              </div>
-            )}
+      {showSamples && c.sample ? (
+        <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-3">
+          <li className="col-span-2 row-span-2 aspect-[4/3] overflow-clip rounded-3xl bg-brand-900">
+            <Img name={c.sample.cover} alt={`Sample image: ${c.title.toLowerCase()}`} className="size-full object-cover" />
           </li>
-        ))}
-      </ul>
+          {/* the small frames show a part of a picture: one stands for a photograph, one for a video */}
+          <li className="aspect-[4/3] overflow-clip rounded-3xl bg-brand-900">
+            <Img name={c.sample.more} alt="" className={cx("size-full object-cover", c.sample.more === c.sample.cover && "origin-[70%_45%] scale-[1.9]")} />
+          </li>
+          <li className="relative aspect-[4/3] overflow-clip rounded-3xl bg-brand-900">
+            <Img name={c.sample.cover} alt="" className="size-full origin-[28%_45%] scale-[1.7] object-cover" />
+            <PlayMark />
+          </li>
+        </ul>
+      ) : (
+        <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {[undefined, ...LIFE_CROPS[c.slug]].map((crop, i) => (
+            <li key={i} className={cx("relative aspect-[4/3] overflow-clip rounded-3xl", i === 0 && "col-span-2 row-span-2")}>
+              <LifeArt slug={c.slug} crop={crop} label={i === 0 ? `Illustration: ${c.title.toLowerCase()}` : undefined} />
+              {i === 2 && <PlayMark />}
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="mt-5 text-note text-white/70">
+        {showSamples && c.sample ? "Sample images, for design review." : "Illustrations."} Photographs and videos of our own events will replace these.
+      </p>
     </article>
   );
 }
+
+const PlayMark = () => (
+  <span className="absolute inset-0 grid place-items-center bg-night/35">
+    <span className="grid size-14 place-items-center rounded-full bg-gold-400 pl-1 text-brand-950">
+      <Icon name="play" size={24} stroke={2} />
+    </span>
+  </span>
+);
 
 /** The cover of a category: the first photograph (or video picture) of its first event, once there is one. */
 export function LifeCover({ category: c, className }: { category: LifeCategory; className?: string }) {
@@ -112,7 +130,20 @@ export function LifeCover({ category: c, className }: { category: LifeCategory; 
     .flatMap((e) => e.media)
     .map((m) => (m.type === "photo" ? m.image : m.poster))
     .find(Boolean);
-  if (!cover) return <PhotoSlot icon={c.icon} className={className} />;
+  if (!cover && showSamples && c.sample) {
+    return (
+      <div className={cx("overflow-hidden bg-brand-900", className)}>
+        <Img name={c.sample.cover} alt="" className="size-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105" />
+      </div>
+    );
+  }
+  if (!cover) {
+    return (
+      <div className={cx("relative overflow-hidden", className)}>
+        <LifeArt slug={c.slug} className="transition-transform duration-700 ease-out-expo group-hover:scale-105" />
+      </div>
+    );
+  }
   return (
     <div className={cx("overflow-hidden bg-brand-900", className)}>
       <Img name={cover} alt="" className="size-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105" />

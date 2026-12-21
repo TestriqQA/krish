@@ -6,7 +6,7 @@ export function PlaceholderTag({ children = "Placeholder", onGold = false }: { c
     <span
       className={cx(
         "label inline-block rounded-full border border-dashed px-3 py-1.5",
-        onGold ? "border-brand-950/60 text-brand-950" : "border-gold-400/60 bg-night/60 text-gold-400",
+        onGold ? "border-brand-950/60 text-brand-950" : "border-gold-400/60 bg-night/85 text-gold-400",
       )}
     >
       {children}

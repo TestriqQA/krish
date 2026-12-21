@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { aboutPage, careersPage, company, directionsLink, employeeStories, storySlots, teamLife } from "@/content/site";
+import { aboutPage, careersPage, company, directionsLink, employeeStories, storiesAreSamples, storySlots, teamLife } from "@/content/site";
 import { cx } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
 import { Img } from "@/components/shared/Img";
@@ -75,6 +75,7 @@ function Culture() {
               <li key={item.slug} className={cx("reveal", i % 2 === 1 && "lg:-mb-10 lg:mt-10")}>
                 <a href={lifeHref(item)} className="group relative block h-56 overflow-clip rounded-3xl sm:h-72">
                   <LifeCover category={item} className="size-full" />
+                  <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night from-15% to-transparent" />
                   <span className="absolute inset-x-5 bottom-5 text-copy font-bold leading-tight text-white transition-colors group-hover:text-gold-400 sm:text-title-s">
                     {item.title}
                   </span>
@@ -93,7 +94,7 @@ function Culture() {
               <figure className="person-card person-lift group flex h-full flex-col rounded-3xl p-7">
                 <blockquote className="text-lead leading-relaxed text-white">&ldquo;{s.quote}&rdquo;</blockquote>
                 <figcaption className="mt-auto flex items-center gap-4 pt-7">
-                  <Portrait person={{ ...s, bio: "" }} className="size-16" />
+                  <Portrait person={s} className="size-16" />
                   <span>
                     <span className="block font-bold text-white">{s.name}</span>
                     <span className="mt-0.5 block text-note text-gold-400">{s.role}</span>
@@ -109,13 +110,14 @@ function Culture() {
                   <PlaceholderTag>Story to come</PlaceholderTag>
                   <p className="mt-6 text-copy leading-relaxed text-white/75">Their own words: what they do, and why they stay.</p>
                   <div className="mt-auto flex items-center gap-4 pt-7">
-                    <Portrait person={{ role, bio: "" }} className="size-16" />
+                    <Portrait person={{ role }} className="size-16" />
                     <p className="font-semibold leading-snug text-white">{role}</p>
                   </div>
                 </div>
               </li>
             ))}
         </ul>
+        {storiesAreSamples && <p className="mt-6 text-center text-note text-white/60">Sample stories, for design review. Real ones will come from the team.</p>}
       </div>
     </section>
   );
