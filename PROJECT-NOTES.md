@@ -160,3 +160,17 @@ The site lists 12 formats as available. Six more are marked "Coming soon", all M
 4. Connect the enquiry form with spam protection, and add analytics and enquiry tracking.
 5. Add the privacy policy and terms, and review the form's consent text against India's data protection law (DPDP Act).
 6. Test in other browsers and on real phones, check accessibility and speed, then allow search engines and launch.
+
+## CMS (Sanity)
+
+- The CMS lives in `studio/`, a project of its own with its own `package.json`. Vercel does not build it; the website's TypeScript and ESLint skip it.
+- Sanity project `j55ydkls`, dataset `production`. The dataset is public: anyone can read what is published, so no rates, CVs or private contact details, and no fields for them.
+- Run it with `npm install` and `npm run dev` inside `studio/`, then open http://localhost:3333. Check the forms with `npm run check`.
+- The team uses it at https://krish-outdoor-media.sanity.studio. After changing a form, publish it with `npm run deploy` inside `studio/` (needs `npx sanity login`).
+- Forms: `schemas/pages.ts` (one form per page) and `schemas/collections.ts` (lists). The menu is in `structure.ts`.
+- How the website reads it: `scripts/pull-content.mjs` runs before every `npm run dev` and `npm run build` and writes everything published to `src/content/cms.json`. `src/content/cms.ts` brings it into the shapes the pages use, and `site.ts` uses it instead of its own text. A list or page that is empty in the CMS keeps the text from `site.ts`.
+- If Sanity cannot be reached, the build on Vercel stops and the website that is online stays as it is. On a developer's computer the last `cms.json` is used.
+- Pictures from the CMS come from Sanity's image server, in several sizes, with the crop and focus point set in the form.
+- Sample people, testimonials, stories and jobs disappear by themselves as soon as the CMS has a real one of their kind; the sample case studies leave when there is a second real one.
+- `studio/scripts/seed.ts` copied the starting texts into the CMS. It creates only what is missing and never overwrites.
+- Not in the CMS: section headings, the placement guide, the commuter journey and the moving wall on the careers page. They are part of the design and stay in the code for now.

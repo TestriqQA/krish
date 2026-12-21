@@ -489,17 +489,22 @@ export function Footer() {
             Outdoor and transit advertising across Maharashtra, from {company.legalName}
           </p>
           <ul className="mt-6 flex gap-2.5">
-            {(["linkedin", "instagram", "facebook"] as const).map((s) => (
-              <li key={s}>
-                <a
-                  href="#top"
-                  aria-label={s}
-                  className="grid size-10 place-items-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-gold-400 hover:bg-gold-400 hover:text-brand-950"
-                >
-                  <Icon name={s} size={17} />
-                </a>
-              </li>
-            ))}
+            {(["linkedin", "instagram", "facebook"] as const).map((s) => {
+              const link = company.socialLinks?.find((l) => l.name.toLowerCase() === s)?.url;
+              // once the CMS has links, only the ones that exist are shown
+              if (company.socialLinks?.length && !link) return null;
+              return (
+                <li key={s}>
+                  <a
+                    href={link ?? "#top"}
+                    aria-label={s}
+                    className="grid size-10 place-items-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-gold-400 hover:bg-gold-400 hover:text-brand-950"
+                  >
+                    <Icon name={s} size={17} />
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </div>
 

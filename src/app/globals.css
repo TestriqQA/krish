@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../../studio";
 
 /* ------------------------------------------------------------------ Brand tokens
    Purple and gold are sampled from the client's own artwork and logo file:

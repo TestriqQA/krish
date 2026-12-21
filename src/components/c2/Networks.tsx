@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { formats, liveFormats, networkById, networks, type MediaFormat, type NetworkId } from "@/content/site";
-import type { ImageName } from "@/content/media";
 import { cx } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
 import { Img } from "@/components/shared/Img";
@@ -11,15 +10,6 @@ import { followPointer } from "./people";
 import { SectionHead } from "./sections";
 
 const MODE_ICON = { Bus: "bus", Train: "train", Metro: "metro" } as const;
-
-/** The picture behind each panel. */
-const FACES: Record<NetworkId, ImageName> = {
-  msrtc: "msrtc-parel-depot",
-  "central-railway": "csmt-train",
-  "western-railway": "wr-ac-local",
-  nmmt: "nmmt-bus-exterior",
-  "nagpur-metro": "nagpur-metro-platform",
-};
 
 type Choice = NetworkId | "all";
 
@@ -72,7 +62,7 @@ function Panels({ onFormats }: { onFormats: (id: NetworkId) => void }) {
               )}
             >
               <Img
-                name={FACES[n.id]}
+                name={n.face ?? n.image}
                 alt=""
                 className={cx(
                   "absolute inset-0 size-full object-cover transition-[opacity,transform] duration-700",
@@ -151,7 +141,7 @@ function Panels({ onFormats }: { onFormats: (id: NetworkId) => void }) {
         {networks.map((n) => (
           <li key={n.id} className="flex flex-col overflow-clip rounded-3xl border border-white/12 bg-[#1c1030]">
             <div className="relative">
-              <Img name={FACES[n.id]} alt="" className="aspect-[16/10] w-full object-cover" />
+              <Img name={n.face ?? n.image} alt="" className="aspect-[16/10] w-full object-cover" />
               <span className="absolute bottom-0 left-6 grid size-14 translate-y-1/2 place-items-center rounded-full bg-gold-400 text-brand-950">
                 <Icon name={MODE_ICON[n.mode]} size={25} stroke={1.7} />
               </span>

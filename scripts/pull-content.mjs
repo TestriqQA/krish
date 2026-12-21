@@ -1,0 +1,110 @@
+/**
+ * Copies everything that is published in the CMS (Sanity) into src/content/cms.json.
+ * Runs by itself before `npm run dev` and `npm run build`; the website is then built from that file.
+ *
+ * On Vercel a failure stops the build, so the website that is already online stays as it is.
+ * On a developer's computer the file from the last run is used instead.
+ */
+import { readFile, writeFile } from "node:fs/promises";
+
+const PROJECT = "j55ydkls";
+const DATASET = "production";
+const API = `https://${PROJECT}.api.sanity.io/v2025-02-19/data/query/${DATASET}`;
+const CDN = `https://cdn.sanity.io/images/${PROJECT}/${DATASET}`;
+const FILE = new URL("../src/content/cms.json", import.meta.url);
+
+const page = (type) => `*[_id == "${type}"][0]`;
+const list = (type, extra = "", order = "orderRank asc") => `*[_type == "${type}"] | order(${order}) { ...${extra} }`;
+const network = `, "network": network->slug.current`;
+
+const QUERY = `{
+  "companyDetails": ${page("companyDetails")},
+  "homePage": ${page("homePage")},
+  "aboutPage": ${page("aboutPage")},
+  "teamPage": ${page("teamPage")},
+  "careersPage": ${page("careersPage")},
+  "contactPage": ${page("contactPage")},
+  "heroSlide": ${list("heroSlide")},
+  "testimonial": ${list("testimonial")},
+  "network": ${list("network")},
+  "mediaFormat": ${list("mediaFormat", network)},
+  "groundPhoto": ${list("groundPhoto", network)},
+  "town": ${list("town", `, "networks": networks[]->slug.current`, "name asc")},
+  "caseStudy": ${list("caseStudy", network)},
+  "person": ${list("person")},
+  "lifeCategory": ${list("lifeCategory")},
+  "lifeEvent": ${list("lifeEvent", `, "category": category->slug.current`, "date desc, _createdAt desc")},
+  "jobOpening": ${list("jobOpening")},
+  "employeeStory": ${list("employeeStory")},
+  "question": ${list("question")}
+}`;
+
+const images = {};
+const WIDTHS = [480, 800, 1200, 1600, 2000, 2560];
+const percent = (n) => `${Math.round(Math.min(1, Math.max(0, n)) * 1000) / 10}%`;
+
+/** Turns a picture from the CMS into a name that <Img> understands, and keeps its address and size in `images`. */
+function picture({ asset, alt, crop, hotspot }) {
+  const [, hash, w, h, ext] = /^image-([a-f0-9]+)-(\d+)x(\d+)-(\w+)$/.exec(asset._ref) ?? [];
+  if (!hash) throw new Error(`Unknown picture reference: ${asset._ref}`);
+  const c = { left: 0, top: 0, right: 0, bottom: 0, ...crop };
+  const x = Math.round(c.left * w);
+  const y = Math.round(c.top * h);
+  const width = Math.round(w * (1 - c.left - c.right));
+  const height = Math.round(h * (1 - c.top - c.bottom));
+  const cropped = width < w || height < h;
+  // the point that must stay visible, measured inside the cropped picture
+  const focus = hotspot && `${percent((hotspot.x * w - x) / width)} ${percent((hotspot.y * h - y) / height)}`;
+  // the same file can be used twice with another crop or focus, so these are part of the name
+  const name = [
+    "cms",
+    hash.slice(0, 16),
+    ...(cropped ? [x, y, width, height] : []),
+    ...(focus ? [`at-${focus.replace(/[^\d ]/g, "").replace(" ", "-")}`] : []),
+  ].join("-");
+  const base = `${CDN}/${hash}-${w}x${h}.${ext}?${cropped ? `rect=${x},${y},${width},${height}&` : ""}auto=format&q=80`;
+  images[name] = {
+    w: width,
+    h: height,
+    ...(focus ? { focus } : {}),
+    src: `${base}&w=${Math.min(width, 1600)}`,
+    srcSet: [...WIDTHS.filter((s) => s < width), Math.min(width, 2560)].map((s) => `${base}&w=${s} ${s}w`).join(", "),
+  };
+  return { image: name, alt: alt ?? "", ...(focus ? { focus } : {}) };
+}
+
+/** Removes Sanity's own fields and empty values, and replaces pictures. */
+function clean(value) {
+  if (Array.isArray(value)) return value.map(clean).filter((v) => v !== undefined);
+  if (typeof value === "string") return value.trim() || undefined;
+  if (value === null || typeof value !== "object") return value ?? undefined;
+  if (value.asset?._ref) return { ...(value._type === "photo" ? { type: "photo" } : {}), ...picture(value) };
+  if (value._type === "image" || value._type === "photo") return undefined; // a description without a picture
+  if (value._type === "slug") return value.current;
+  const out = {};
+  if (value._type === "video") out.type = "video";
+  if (value._id) out.id = value._id;
+  for (const [key, v] of Object.entries(value)) {
+    if (key.startsWith("_") || key === "orderRank") continue;
+    const cleaned = clean(v);
+    if (cleaned !== undefined) out[key] = cleaned;
+  }
+  return out;
+}
+
+try {
+  const url = `${API}?${new URLSearchParams({ query: QUERY, perspective: "published" })}`;
+  const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+  if (!response.ok) throw new Error(`Sanity answered ${response.status}: ${(await response.text()).slice(0, 300)}`);
+  const { result } = await response.json();
+  const content = clean(result);
+  const text = `${JSON.stringify({ ...content, images }, null, 1)}\n`;
+  const before = await readFile(FILE, "utf8").catch(() => "");
+  if (before.replace(/\r\n/g, "\n") !== text) await writeFile(FILE, text);
+  const count = Object.values(content).reduce((n, v) => n + (Array.isArray(v) ? v.length : 1), 0);
+  console.log(`CMS: ${count} entries and ${Object.keys(images).length} pictures${before ? "" : " (new file)"}`);
+} catch (error) {
+  console.error(`CMS: could not read the content. ${error instanceof Error ? error.message : error}`);
+  if (process.env.VERCEL || process.env.CI) process.exit(1);
+  console.error("CMS: using the content from the last run.");
+}

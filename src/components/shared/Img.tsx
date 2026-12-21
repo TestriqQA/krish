@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { MEDIA, type ImageName } from "@/content/media";
+import { pictureOf, type ImageName } from "@/content/media";
 import { asset } from "@/lib/site";
 
 type Props = {
@@ -14,13 +14,17 @@ type Props = {
 /**
  * Static-export friendly image. Files are pre-optimised WebP (see scripts/build-assets.mjs);
  * intrinsic width/height come from the generated manifest so nothing shifts while loading.
+ * Pictures from the CMS come from Sanity's image server, which offers them in several sizes.
  */
 export function Img({ name, alt, className, style, priority = false }: Props) {
-  const { w, h } = MEDIA[name];
+  const { w, h, focus, src, srcSet } = pictureOf(name);
   return (
     // eslint-disable-next-line @next/next/no-img-element -- static export: images are optimised at build time
     <img
-      src={asset(`/images/${name}.webp`)}
+      // `sizes` before `src`: Safari would otherwise start loading the wrong file
+      sizes={srcSet && (priority ? "100vw" : "auto, 100vw")}
+      srcSet={srcSet}
+      src={src ?? asset(`/images/${name}.webp`)}
       width={w}
       height={h}
       alt={alt}
@@ -28,7 +32,7 @@ export function Img({ name, alt, className, style, priority = false }: Props) {
       fetchPriority={priority ? "high" : undefined}
       decoding="async"
       className={className}
-      style={style}
+      style={focus ? { objectPosition: focus, ...style } : style}
     />
   );
 }

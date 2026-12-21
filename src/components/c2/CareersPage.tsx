@@ -197,7 +197,7 @@ function Day() {
 /* ------------------------------------------------------------------ Growth and benefits */
 
 function Growth() {
-  const { levels, levelsNote, benefits } = careersPage;
+  const { levels, levelsNote, benefits, confirmed } = careersPage;
   return (
     <>
       <GoldPanel id="growth" aria-label="Professional growth" className="grid gap-x-14 gap-y-12 py-16 lg:grid-cols-12 lg:items-end lg:py-24">
@@ -205,9 +205,11 @@ function Growth() {
           <Kicker dark>Professional growth</Kicker>
           <h2 className="display reveal mt-5 text-h2">Room to move up</h2>
           <p className="mt-6 max-w-[36ch] text-copy leading-relaxed text-brand-950/80">Start where your experience fits and take on more as you go.</p>
-          <p className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 text-note text-brand-950/85">
-            <PlaceholderTag onGold /> {levelsNote}
-          </p>
+          {!confirmed && (
+            <p className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 text-note text-brand-950/85">
+              <PlaceholderTag onGold /> {levelsNote}
+            </p>
+          )}
         </div>
         {/* each step is one size larger than the last: wider on phones, taller on wide screens */}
         <ol className="grid gap-2 lg:col-span-8 lg:grid-cols-5 lg:items-end lg:gap-3">
@@ -230,14 +232,14 @@ function Growth() {
             <h2 className="display text-h2 text-white">
               What comes <span className="text-gold-400">with the job</span>
             </h2>
-            <PlaceholderTag>Details to come from Krish</PlaceholderTag>
+            {!confirmed && <PlaceholderTag>Details to come from Krish</PlaceholderTag>}
           </div>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {benefits.map((b) => (
-              <li key={b.title} className="reveal rounded-3xl border border-dashed border-white/20 bg-[#1c1030] p-7">
+              <li key={b.title} className={cx("reveal rounded-3xl border border-white/20 bg-[#1c1030] p-7", !b.text && "border-dashed")}>
                 <Icon name={b.icon} size={30} stroke={1.5} className="text-gold-400" />
                 <h3 className="mt-6 text-title-s font-bold text-white">{b.title}</h3>
-                <p className="mt-2 text-copy text-white/65">To be confirmed</p>
+                <p className="mt-2 text-copy text-white/65">{b.text ?? "To be confirmed"}</p>
               </li>
             ))}
           </ul>
@@ -257,7 +259,7 @@ function Hiring() {
           <h2 className="display reveal text-h2 text-white">
             How <span className="text-gold-400">we hire</span>
           </h2>
-          <PlaceholderTag>Steps to be confirmed</PlaceholderTag>
+          {!careersPage.confirmed && <PlaceholderTag>Steps to be confirmed</PlaceholderTag>}
         </div>
         <ol className="relative mt-14 grid gap-y-9 md:grid-cols-4 md:gap-x-6">
           <span

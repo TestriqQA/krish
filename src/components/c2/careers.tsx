@@ -259,7 +259,7 @@ export function ApplySection() {
           <p className="mt-7 max-w-[42ch] text-copy leading-relaxed text-white/75">Tell us who you are and attach your CV.</p>
           <p className="mt-8 text-white/70">Prefer email?</p>
           <a href={careersMail} className="mt-1 inline-flex items-center gap-2.5 break-all text-title-s font-bold text-white hover:text-gold-400">
-            <Icon name="mail" size={18} className="shrink-0 text-gold-400" /> {company.email}
+            <Icon name="mail" size={18} className="shrink-0 text-gold-400" /> {company.careersEmail ?? company.email}
           </a>
         </div>
         <div className="rounded-3xl border border-white/12 bg-night p-6 sm:p-10 lg:col-span-7">
@@ -317,7 +317,7 @@ function ApplyForm() {
         <p className="mt-4 max-w-[52ch] leading-relaxed text-white/75">
           Prototype note: this form is not connected yet, so nothing was sent and your CV was not uploaded. To apply now, write to{" "}
           <a href={careersMail} className="font-semibold text-gold-400 underline underline-offset-4">
-            {company.email}
+            {company.careersEmail ?? company.email}
           </a>
           .
         </p>

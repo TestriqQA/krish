@@ -1,0 +1,26 @@
+{
+  "name": "krish-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The CMS for the Krish Outdoor Media website",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "check": "tsc --noEmit && sanity schemas validate"
+  },
+  "dependencies": {
+    "@sanity/icons": "^5.4.1",
+    "@sanity/orderable-document-list": "^3.0.3",
+    "@sanity/vision": "^7.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.1.0",
+    "styled-components": "^6.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "typescript": "^5.9.3"
+  }
+}

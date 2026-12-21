@@ -1,0 +1,2370 @@
+{
+ "aboutPage": {
+  "id": "aboutPage",
+  "divisions": [
+   {
+    "current": true,
+    "items": [
+     "Transit and outdoor media",
+     "Digital out-of-home",
+     "MSRTC, railway, bus and metro advertising"
+    ],
+    "title": "Media and advertising"
+   },
+   {
+    "current": false,
+    "items": [
+     "e-Challan systems",
+     "Cyber forensic lab",
+     "Aadhaar services"
+    ],
+    "title": "Government technology"
+   },
+   {
+    "current": false,
+    "items": [
+     "Variable messaging systems",
+     "IT and ICT infrastructure",
+     "Digital systems"
+    ],
+    "title": "Digital infrastructure"
+   },
+   {
+    "current": false,
+    "items": [
+     "Citizen facilitation centres",
+     "Third-party audits",
+     "Training and field support"
+    ],
+    "title": "Statewide operations"
+   }
+  ],
+  "facts": [
+   {
+    "label": "Established",
+    "value": "2012"
+   },
+   {
+    "label": "Dedicated professionals",
+    "value": "90+"
+   },
+   {
+    "label": "Offices: Chh. Sambhajinagar and Mumbai",
+    "value": "2"
+   },
+   {
+    "label": "Execution capability",
+    "value": "Statewide"
+   }
+  ],
+  "lead": "Krish Intratrade Pvt. Ltd. is a Maharashtra-based technology, infrastructure and media company. Krish Outdoor Media is its outdoor and transit advertising division.",
+  "milestones": [
+   {
+    "text": "A Maharashtra-based company focused on technology, infrastructure and statewide operations.",
+    "title": "Krish Intratrade is incorporated",
+    "when": "2012"
+   },
+   {
+    "text": "Government technology, digital infrastructure and citizen services, delivered across Maharashtra.",
+    "title": "Statewide projects for the public sector",
+    "when": "A decade of delivery"
+   },
+   {
+    "text": "A dedicated outdoor and transit media division across five networks, from Mumbai's local trains to Nagpur Metro.",
+    "title": "Krish Outdoor Media",
+    "when": "Today"
+   }
+  ],
+  "publicWork": [
+   {
+    "label": "POS devices deployed for e-Challan",
+    "value": "6,500+"
+   },
+   {
+    "label": "Lok Adalats supported, assisting the recovery of more than ₹615 crore",
+    "value": "14"
+   },
+   {
+    "label": "people in the statewide support team",
+    "value": "35+"
+   }
+  ],
+  "story": [
+   "KIPL was incorporated in 2012. For more than a decade it has delivered large-scale projects for government and public-sector organisations across Maharashtra: work that needs careful planning, reliable execution and people on the ground in every district.",
+   "Krish Outdoor Media builds on that capability. It brings MSRTC bus stations and buses, Central and Western Railway local trains and stations, N.M.M.T. buses and Nagpur Metro stations together under one media partner, so a brand can reach Maharashtra's commuters through a single team."
+  ],
+  "values": [
+   {
+    "text": "New formats and digital media that keep brands visible as Maharashtra's transit networks grow.",
+    "title": "Innovation"
+   },
+   {
+    "text": "Close work with transport authorities, agencies and brand teams to deliver every campaign properly.",
+    "title": "Collaboration"
+   },
+   {
+    "text": "Media placed where people are every day, for visibility that turns into lasting recall.",
+    "title": "Impact"
+   }
+  ]
+ },
+ "careersPage": {
+  "id": "careersPage",
+  "benefits": [
+   {
+    "icon": "layers",
+    "title": "Learning and training"
+   },
+   {
+    "icon": "calendar",
+    "title": "Pay and leave"
+   },
+   {
+    "icon": "shield",
+    "title": "Health and safety"
+   },
+   {
+    "icon": "users",
+    "title": "Recognition"
+   }
+  ],
+  "confirmed": false,
+  "day": [
+   {
+    "image": {
+     "image": "cms-5447e4ca735de288",
+     "alt": "A Krish advertising board across the front of Mumbai Central bus stand"
+    },
+    "text": "Sales and planning go through new briefs and match them to networks, formats and dates.",
+    "title": "Plan",
+    "when": "Morning"
+   },
+   {
+    "image": {
+     "image": "cms-13f87df39ad8fab2",
+     "alt": "A Krish advertising board on a wall at Wardha bus stand"
+    },
+    "text": "Production checks the artwork and gets it ready for printing.",
+    "title": "Prepare",
+    "when": "Midday"
+   },
+   {
+    "image": {
+     "image": "cms-49943ff9d18c2e9b",
+     "alt": "A Krish board under the canopy at Khopat bus stand, Thane"
+    },
+    "text": "The installation crew mounts the boards at the bus stand, depot or station.",
+    "title": "Put it up",
+    "when": "Afternoon"
+   },
+   {
+    "image": {
+     "image": "cms-0b73605b9d642b8c",
+     "alt": "Krish boards over the platforms at Chandrapur bus stand"
+    },
+    "text": "Field support makes sure every display is in place and in good condition.",
+    "title": "Check it",
+    "when": "Evening"
+   }
+  ],
+  "fieldWork": "Our support team works at bus stands, depots and stations across Maharashtra.",
+  "hiring": [
+   {
+    "icon": "send",
+    "text": "Send the form on this page with your CV.",
+    "title": "Apply"
+   },
+   {
+    "icon": "phone",
+    "text": "A short talk about you and the role.",
+    "title": "First call"
+   },
+   {
+    "icon": "users",
+    "text": "Meet the team you would work with.",
+    "title": "Interview"
+   },
+   {
+    "icon": "check",
+    "text": "We agree the details and a start date.",
+    "title": "Offer"
+   }
+  ],
+  "lead": "Help brands reach people at Maharashtra's bus stands, on its trains and in its metro stations.",
+  "levels": [
+   "Trainee",
+   "Executive",
+   "Senior executive",
+   "Team lead",
+   "Manager"
+  ]
+ },
+ "caseStudy": [
+  {
+   "id": "case-msrtc-bus-stands",
+   "brief": [
+    {
+     "label": "Network",
+     "value": "Maharashtra State Road Transport Corporation (MSRTC)"
+    },
+    {
+     "label": "Where",
+     "value": "420+ bus stands in 35 districts"
+    },
+    {
+     "label": "Media",
+     "value": "Framed advertising boards"
+    },
+    {
+     "label": "Placements",
+     "value": "Entrances, platforms, pillars and waiting areas"
+    },
+    {
+     "label": "Our part",
+     "value": "Printing, mounting, monitoring and maintenance"
+    }
+   ],
+   "draftNote": "Draft. We wrote this text from the installation records. The wording, the bus-stand and district counts, and the project dates are to be confirmed by Krish Intratrade.",
+   "facts": [
+    {
+     "label": "MSRTC bus stands",
+     "value": "420+"
+    },
+    {
+     "label": "Districts covered",
+     "value": "35"
+    },
+    {
+     "label": "Kinds of placement",
+     "value": "4"
+    }
+   ],
+   "idea": [
+    "Follow the passenger. People enter through the gate, look for their platform, and then wait. A board at each of these points meets them more than once in a single visit."
+   ],
+   "image": {
+    "image": "cms-4b2effd5ae22883d",
+    "alt": "Krish advertising boards across the bus shelter at Kolhapur central bus stand"
+   },
+   "intro": "From Mumbai Central to Chandrapur, Krish boards stand where Maharashtra waits for its bus. This is the largest part of our network: 420+ bus stands, in cities, district headquarters and smaller towns.",
+   "kind": "Network installation",
+   "media": [
+    {
+     "detail": "Seen on the way in",
+     "image": {
+      "image": "cms-5447e4ca735de288",
+      "alt": "A Krish advertising board across the front of Mumbai Central bus stand"
+     },
+     "text": "Large boards over the gate or across the front of the building, in view of passengers and of the road outside.",
+     "title": "Entrances"
+    },
+    {
+     "detail": "Seen while boarding",
+     "image": {
+      "image": "cms-62e5c3652e99e125",
+      "alt": "A Krish advertising board over the platform at Nagpur's Ganeshpeth bus stand"
+     },
+     "text": "Boards above the platforms, close to the destination signs that every passenger looks for.",
+     "title": "Platforms"
+    },
+    {
+     "detail": "Seen at eye level",
+     "image": {
+      "image": "cms-359952def551d8c4",
+      "alt": "A Krish pillar board beside waiting passengers at Mumbai Central bus stand"
+     },
+     "text": "Upright boards on the pillars, right beside the people who are standing and waiting.",
+     "title": "Pillars"
+    },
+    {
+     "detail": "Seen for longest",
+     "image": {
+      "image": "cms-8007ac3fb4537179",
+      "alt": "A Krish advertising board above the passenger seating at Kolhapur central bus stand"
+     },
+     "text": "Boards above the seating, where passengers have the time to read a complete message.",
+     "title": "Waiting areas"
+    }
+   ],
+   "network": "msrtc",
+   "permission": true,
+   "result": [
+    "Boards now stand at 420+ bus stands in 35 districts, ready to carry advertisers' campaigns.",
+    "A brand can book one town, one region or the whole state, and deal with a single partner for all of it."
+   ],
+   "slug": "msrtc-bus-stands",
+   "steps": [
+    {
+     "text": "Tell us the towns and districts you want. We recommend bus stands and positions.",
+     "title": "Choose the places",
+     "when": "Step 1"
+    },
+    {
+     "text": "We check the artwork and arrange the transport authority's approval.",
+     "title": "Approve the artwork",
+     "when": "Step 2"
+    },
+    {
+     "text": "Our team prints the artwork and mounts it at every bus stand in the plan.",
+     "title": "Print and mount",
+     "when": "Step 3"
+    },
+    {
+     "text": "We monitor and maintain the display until the last day of the campaign.",
+     "title": "Look after it",
+     "when": "Step 4"
+    }
+   ],
+   "stepsTitle": "How your campaign goes up",
+   "summary": "Krish advertising boards installed at MSRTC bus stands in 35 districts of Maharashtra.",
+   "task": [
+    "Put advertising boards in place at MSRTC bus stands across Maharashtra, from big-city depots to district towns.",
+    "No two bus stands are alike. Some have long shelters with many platforms, others a single building with one waiting hall, so one standard position would not work everywhere."
+   ],
+   "tips": [
+    {
+     "text": "A group of neighbouring districts makes a brand feel present everywhere in that area.",
+     "title": "Start with one region"
+    },
+    {
+     "text": "A name, one promise and one way to get in touch can be read by someone who is walking past.",
+     "title": "Keep the message short"
+    },
+    {
+     "text": "Marathi artwork reaches the widest audience at bus stands outside the big cities.",
+     "title": "Use the local language"
+    }
+   ],
+   "title": "Boards at 420+ bus stands",
+   "work": [
+    "Framed boards went up at entrances, over platforms, on pillars and in waiting areas. Each position was chosen to suit the building.",
+    "The finished boards were photographed on site, bus stand by bus stand. The pictures on this page come from those records."
+   ]
+  }
+ ],
+ "companyDetails": {
+  "id": "companyDetails",
+  "brand": "Krish Outdoor Media",
+  "busStands": "420+",
+  "disclaimer": "Media rights and availability are subject to the applicable authorisation/agreement and inventory status.",
+  "districts": "35",
+  "email": "contactus@kiploutdoormedia.com",
+  "legalName": "Krish Intratrade Pvt. Ltd.",
+  "offices": [
+   {
+    "address": [
+     "Plot No. 25, 2nd Floor, #5 Saisakha",
+     "Shardashram Colony",
+     "Chh. Sambhajinagar 431001"
+    ],
+    "city": "Chhatrapati Sambhajinagar",
+    "label": "Head office"
+   },
+   {
+    "address": [
+     "177, Prem Kutir, Ground Floor",
+     "Babu Bhai Chinai Road, near Yogkshema (LIC) Building",
+     "Nariman Point, Mumbai 400021"
+    ],
+    "city": "Mumbai",
+    "label": "Mumbai office"
+   }
+  ],
+  "phone": "+91 98500 99958",
+  "tagline": "People. Places. Possibilities.",
+  "whatsapp": "919850099958"
+ },
+ "contactPage": {
+  "id": "contactPage",
+  "lead": "Tell us where you want to be seen. Our sales team will reply with media options and a quotation built for your campaign.",
+  "next": [
+   {
+    "text": "Our sales team reads every enquiry, and may call you to understand the campaign better.",
+    "title": "We review your brief"
+   },
+   {
+    "text": "We confirm which locations and dates are open across the networks you are interested in.",
+    "title": "We check availability"
+   },
+   {
+    "text": "A customised quotation covering media, production and timelines for your campaign.",
+    "title": "You receive a quotation"
+   }
+  ]
+ },
+ "employeeStory": [],
+ "groundPhoto": [
+  {
+   "id": "photo-msrtc-vasai-navghar",
+   "city": "Vasai",
+   "featured": true,
+   "format": "Bus-stand boards",
+   "image": {
+    "image": "cms-5eb8d1cabf1f9b9e",
+    "alt": "A long Krish advertising board along the bus shelter at Vasai Navghar bus stand"
+   },
+   "network": "msrtc"
+  },
+  {
+   "id": "photo-msrtc-sambhajinagar-cbs",
+   "city": "Chh. Sambhajinagar",
+   "featured": true,
+   "format": "Bus-stand boards",
+   "image": {
+    "image": "cms-3844d4eb25a42200",
+    "alt": "A Krish board beside the platform destination sign at Chhatrapati Sambhajinagar central bus stand, above waiting passengers"
+   },
+   "network": "msrtc"
+  },
+  {
+   "id": "photo-in-train-screen",
+   "featured": true,
+   "format": "In-train screens",
+   "image": {
+    "image": "cms-681b787cf2196d5f",
+    "alt": "A digital screen inside a local train"
+   },
+   "network": "western-railway"
+  },
+  {
+   "id": "photo-msrtc-mumbai-central",
+   "city": "Mumbai Central",
+   "featured": true,
+   "format": "Bus-stand boards",
+   "image": {
+    "image": "cms-5447e4ca735de288",
+    "alt": "A Krish advertising board across the front of Mumbai Central bus stand"
+   },
+   "network": "msrtc"
+  },
+  {
+   "id": "photo-nagpur-metro-platform",
+   "featured": true,
+   "format": "Platform boards",
+   "image": {
+    "image": "cms-59f5ac565b8d6a88",
+    "alt": "A backlit board on a metro platform"
+   },
+   "network": "nagpur-metro"
+  },
+  {
+   "id": "photo-msrtc-nashik-mahamarg",
+   "city": "Nashik",
+   "featured": true,
+   "format": "Bus-stand boards",
+   "image": {
+    "image": "cms-82b7f8b2091e22af",
+    "alt": "A Krish board above the platform entrance at Nashik Mahamarg bus stand, with passengers below"
+   },
+   "network": "msrtc"
+  },
+  {
+   "id": "photo-nmmt-bus-exterior",
+   "featured": true,
+   "format": "Bus full wrap",
+   "image": {
+    "image": "cms-3bca1c7aa9e886fb",
+    "alt": "A fully wrapped N.M.M.T. bus"
+   },
+   "network": "nmmt"
+  },
+  {
+   "id": "photo-msrtc-swargate",
+   "city": "Pune Swargate",
+   "featured": true,
+   "format": "Bus-stand boards",
+   "image": {
+    "image": "cms-7f7eb08f717ec2ae",
+    "alt": "A large Krish advertising board at Swargate bus stand in Pune"
+   },
+   "network": "msrtc"
+  },
+  {
+   "id": "photo-msrtc-nanded-gate",
+   "city": "Nanded",
+   "featured": false,
+   "format": "Bus-stand boards",
+   "image": {
+    "image": "cms-520f245efa066319",
+    "alt": "A Krish board over the entrance gate of Nanded central bus stand"
+   },
+   "network": "msrtc",
+   "place": "Central bus stand"
+  },
+  {
+   "id": "photo-msrtc-thane-khopat",
+   "city": "Thane",
+   "featured": false,
+   "format": "Bus-stand boards",
+   "image": {
+    "image": "cms-49943ff9d18c2e9b",
+    "alt": "A Krish board under the canopy at Khopat bus stand, Thane"
+   },
+   "network": "msrtc",
+   "place": "Khopat"
+  },
+  {
+   "id": "photo-msrtc-wardha",
+   "city": "Wardha",
+   "featured": false,
+   "format": "Bus-stand boards",
+   "image": {
+    "image": "cms-13f87df39ad8fab2",
+    "alt": "A Krish advertising board on a wall at Wardha bus stand"
+   },
+   "network": "msrtc",
+   "place": "Wardha bus stand"
+  },
+  {
+   "id": "photo-msrtc-jalgaon-standee",
+   "city": "Jalgaon",
+   "featured": false,
+   "format": "Bus-stand boards",
+   "image": {
+    "image": "cms-bbbaae9e5f6cd19a",
+    "alt": "A Krish pillar board among waiting passengers at Jalgaon bus stand"
+   },
+   "network": "msrtc",
+   "place": "New bus stand"
+  },
+  {
+   "id": "photo-msrtc-nanded-bus",
+   "city": "Nanded",
+   "featured": false,
+   "format": "Bus-stand boards",
+   "image": {
+    "image": "cms-43bae2e4b836e6b1",
+    "alt": "An MSRTC bus pulling in below a Krish board at Nanded bus stand"
+   },
+   "network": "msrtc",
+   "place": "Central bus stand"
+  },
+  {
+   "id": "photo-msrtc-chandrapur-platform",
+   "city": "Chandrapur",
+   "featured": false,
+   "format": "Bus-stand boards",
+   "image": {
+    "image": "cms-0b73605b9d642b8c",
+    "alt": "Krish boards over the platforms at Chandrapur bus stand"
+   },
+   "network": "msrtc",
+   "place": "Chandrapur bus stand"
+  }
+ ],
+ "heroSlide": [
+  {
+   "id": "slide-road",
+   "buttonLabel": "Explore our networks",
+   "buttonTarget": "network",
+   "image": {
+    "image": "cms-ce508cdcf086ddb0-at-42-60",
+    "alt": "MSRTC buses at the Parel depot in Mumbai, with Krish boards along the building",
+    "focus": "42% 60%"
+   },
+   "label": "Outdoor and transit media · Maharashtra",
+   "tab": "Road",
+   "text": "Wherever Maharashtra moves, your brand can be seen: at bus stations, on local trains, across city buses and inside metro stations.",
+   "titleGold": "Every journey.",
+   "titlePlain": "Your brand."
+  },
+  {
+   "id": "slide-rail",
+   "buttonLabel": "See railway formats",
+   "buttonTarget": "formats",
+   "image": {
+    "image": "cms-d967f5715e63b073-at-60-45",
+    "alt": "A local train at Mumbai CSMT",
+    "focus": "60% 45%"
+   },
+   "label": "Central Railway · Western Railway",
+   "tab": "Rail",
+   "text": "Train wraps, 960 screens inside local trains, and displays at ticket counters in 77 stations from Mumbai to Surat.",
+   "titleGold": "Mumbai.",
+   "titlePlain": "Ride along with"
+  },
+  {
+   "id": "slide-metro",
+   "buttonLabel": "See where ads appear",
+   "buttonTarget": "placements",
+   "image": {
+    "image": "cms-59f5ac565b8d6a88-at-55-50",
+    "alt": "An illuminated advertising board on a Nagpur Metro platform",
+    "focus": "55% 50%"
+   },
+   "label": "Nagpur Metro",
+   "tab": "Metro",
+   "text": "829 illuminated boards on platforms and concourses in 36 Nagpur Metro stations.",
+   "titleGold": "every platform.",
+   "titlePlain": "Light up"
+  }
+ ],
+ "homePage": {
+  "id": "homePage",
+  "aboutBody": "For more than a decade KIPL has delivered large-scale projects for government and public-sector organisations. Krish Outdoor Media is its dedicated outdoor and transit advertising division, built on the same statewide execution capability.",
+  "aboutLead": "Krish Intratrade Pvt. Ltd. is a Maharashtra-based technology, infrastructure and media company, incorporated in 2012.",
+  "process": [
+   {
+    "text": "Tell us the markets, audience and dates you have in mind. A short call or a WhatsApp message is enough to start.",
+    "title": "Share your brief"
+   },
+   {
+    "text": "We recommend networks, formats and locations, and send a customised quotation for your campaign.",
+    "title": "Get a media plan"
+   },
+   {
+    "text": "Artwork checks, printing, mounting and installation — plus the transport authority's approval of your creative.",
+    "title": "Production and approvals"
+   },
+   {
+    "text": "Your campaign goes up on schedule and our team monitors and maintains it until the last day.",
+    "title": "Go live, stay visible"
+   }
+  ],
+  "sectors": [
+   "FMCG",
+   "Banking and finance",
+   "Real estate",
+   "Education",
+   "Government and public sector",
+   "Regional and national brands",
+   "Media and advertising agencies"
+  ],
+  "stats": [
+   {
+    "detail": "Boards installed in 35 districts",
+    "label": "MSRTC bus stands",
+    "value": "420+"
+   },
+   {
+    "detail": "Central and Western lines",
+    "label": "local trains to brand",
+    "value": "21"
+   },
+   {
+    "detail": "Western Railway locals",
+    "label": "screens inside trains",
+    "value": "960"
+   },
+   {
+    "detail": "Mumbai to Surat",
+    "label": "stations with digital displays",
+    "value": "77"
+   },
+   {
+    "detail": "36 Nagpur Metro stations",
+    "label": "illuminated metro boards",
+    "value": "829"
+   },
+   {
+    "detail": "Navi Mumbai, Mumbai, Thane",
+    "label": "N.M.M.T. buses",
+    "value": "150"
+   }
+  ],
+  "strengths": [
+   {
+    "text": "Advertising media across major transit networks, handled by one team from the first call to the last day of the campaign.*",
+    "title": "Authorised media access"
+   },
+   {
+    "text": "Bus stations, buses, local trains and metro stations planned together, so your budget follows the commuter rather than the contract.",
+    "title": "Road + rail"
+   },
+   {
+    "text": "Static boards, full wraps and digital screens in one media ecosystem — mix formats without juggling suppliers.",
+    "title": "Traditional + digital"
+   },
+   {
+    "text": "Boards already installed at 420+ bus stands in 35 districts, backed by KIPL's 90+ professionals on the ground.",
+    "title": "Statewide execution"
+   },
+   {
+    "text": "Planning, execution, monitoring and maintenance all sit with us, so one partner is accountable for the result.",
+    "title": "End-to-end capability"
+   }
+  ]
+ },
+ "jobOpening": [],
+ "lifeCategory": [
+  {
+   "id": "life-corporate-events",
+   "icon": "megaphone",
+   "slug": "corporate-events",
+   "text": "Company meets, launches and milestones.",
+   "title": "Corporate events"
+  },
+  {
+   "id": "life-celebrations",
+   "icon": "calendar",
+   "slug": "celebrations",
+   "text": "Festivals and special days at our offices.",
+   "title": "Celebrations"
+  },
+  {
+   "id": "life-employee-engagement",
+   "icon": "users",
+   "slug": "employee-engagement",
+   "text": "Activities that bring our teams together.",
+   "title": "Employee engagement"
+  },
+  {
+   "id": "life-team-building",
+   "icon": "route",
+   "slug": "team-building",
+   "text": "Outings and days away from the desk.",
+   "title": "Team building"
+  }
+ ],
+ "lifeEvent": [],
+ "mediaFormat": [
+  {
+   "id": "format-msrtc-bus-stand-branding",
+   "image": {
+    "image": "cms-8007ac3fb4537179",
+    "alt": "A Krish advertising board above the passenger seating at Kolhapur central bus stand"
+   },
+   "kind": "Static",
+   "name": "Bus-stand advertising boards",
+   "network": "msrtc",
+   "placement": "Station",
+   "regions": [
+    "statewide"
+   ],
+   "scale": "420+ bus stands",
+   "short": "Bus-stand boards",
+   "slug": "msrtc-bus-stand-branding",
+   "specs": [
+    {
+     "label": "Locations",
+     "value": "420+ bus stands, 35 districts"
+    },
+    {
+     "label": "Placements",
+     "value": "Entrances, platforms, pillars, waiting areas"
+    },
+    {
+     "label": "Minimum booking",
+     "value": "500 sq ft at one station, 1 month"
+    }
+   ],
+   "status": "available",
+   "summary": "Framed boards at entrances, platforms, pillars and waiting areas, already installed at 420+ MSRTC bus stands."
+  },
+  {
+   "id": "format-msrtc-digital-led",
+   "image": {
+    "image": "cms-442167ad8334e0f2",
+    "alt": "A digital LED hoarding at an MSRTC bus stand"
+   },
+   "kind": "Digital",
+   "name": "Digital LED hoardings at bus stands",
+   "network": "msrtc",
+   "placement": "Station",
+   "regions": [
+    "statewide"
+   ],
+   "scale": "10-sec spots",
+   "short": "Digital LED hoardings",
+   "slug": "msrtc-digital-led",
+   "specs": [
+    {
+     "label": "Spot length",
+     "value": "10 seconds"
+    },
+    {
+     "label": "File format",
+     "value": "MP4"
+    },
+    {
+     "label": "Spots",
+     "value": "Multiple options to suit the campaign"
+    }
+   ],
+   "status": "available",
+   "summary": "High-impact digital displays at prominent MSRTC bus stations, with flexible spot options."
+  },
+  {
+   "id": "format-msrtc-grab-handles",
+   "image": {
+    "image": "cms-98f797ec9d45f87c",
+    "alt": "Branded grab handles inside an MSRTC bus"
+   },
+   "kind": "Static",
+   "name": "Bus grab handles",
+   "network": "msrtc",
+   "placement": "Interior",
+   "regions": [
+    "statewide"
+   ],
+   "scale": "12 per bus",
+   "short": "Grab handles",
+   "slug": "msrtc-grab-handles",
+   "specs": [
+    {
+     "label": "Per bus",
+     "value": "12 handles"
+    },
+    {
+     "label": "Minimum booking",
+     "value": "5 buses per depot"
+    },
+    {
+     "label": "Routes",
+     "value": "All routes across Maharashtra"
+    }
+   ],
+   "status": "available",
+   "summary": "Direct engagement with daily passengers on MSRTC buses, on routes all across Maharashtra."
+  },
+  {
+   "id": "format-cr-non-ac-wrap",
+   "image": {
+    "image": "cms-305a7d5b54b949b9",
+    "alt": "A Central Railway local train at a Mumbai platform"
+   },
+   "kind": "Wrap",
+   "name": "Non-AC local train wrap",
+   "network": "central-railway",
+   "placement": "Exterior",
+   "regions": [
+    "mumbai"
+   ],
+   "scale": "5 trains",
+   "short": "Non-AC train wrap",
+   "slug": "cr-non-ac-wrap",
+   "specs": [
+    {
+     "label": "Trains",
+     "value": "5 non-AC locals"
+    },
+    {
+     "label": "Area",
+     "value": "Below-window exterior wrap"
+    },
+    {
+     "label": "Booking",
+     "value": "Monthly"
+    }
+   ],
+   "status": "available",
+   "summary": "Below-window exterior branding that travels Mumbai's Central Railway suburban network all day."
+  },
+  {
+   "id": "format-cr-ac-local",
+   "image": {
+    "image": "cms-1b76be812cde2475",
+    "alt": "Full exterior advertising wrap on an AC local train"
+   },
+   "kind": "Wrap",
+   "name": "AC local: exterior and interior",
+   "network": "central-railway",
+   "placement": "Exterior",
+   "regions": [
+    "mumbai"
+   ],
+   "scale": "≈ 121 km",
+   "short": "AC local branding",
+   "slug": "cr-ac-local",
+   "specs": [
+    {
+     "label": "Train",
+     "value": "AC local, 12 / 15 coaches"
+    },
+    {
+     "label": "Route",
+     "value": "CSMT–Kalyan, Kasara, Karjat"
+    },
+    {
+     "label": "Options",
+     "value": "Exterior, interior or both"
+    }
+   ],
+   "status": "available",
+   "summary": "360° visibility on an AC local — full exterior wrap, interior side panels and route-map branding."
+  },
+  {
+   "id": "format-wr-non-ac-wrap",
+   "image": {
+    "image": "cms-0794b8204b01c332",
+    "alt": "A Western Railway local train at a platform"
+   },
+   "kind": "Wrap",
+   "name": "Non-AC local train wrap",
+   "network": "western-railway",
+   "placement": "Exterior",
+   "regions": [
+    "mumbai"
+   ],
+   "scale": "15 trains",
+   "short": "Non-AC train wrap",
+   "slug": "wr-non-ac-wrap",
+   "specs": [
+    {
+     "label": "Trains",
+     "value": "15 non-AC locals"
+    },
+    {
+     "label": "Area",
+     "value": "Below-window exterior wrap"
+    },
+    {
+     "label": "Booking",
+     "value": "Monthly"
+    }
+   ],
+   "status": "available",
+   "summary": "Below-window exterior branding across Mumbai's busy Western suburban routes."
+  },
+  {
+   "id": "format-wr-in-train-screens",
+   "image": {
+    "image": "cms-681b787cf2196d5f",
+    "alt": "A digital advertising screen inside a Mumbai local train"
+   },
+   "kind": "Digital",
+   "name": "Digital screens inside trains",
+   "network": "western-railway",
+   "placement": "Interior",
+   "regions": [
+    "mumbai"
+   ],
+   "scale": "960 screens",
+   "short": "In-train screens",
+   "slug": "wr-in-train-screens",
+   "specs": [
+    {
+     "label": "Screens",
+     "value": "960 (20 trains × 48)"
+    },
+    {
+     "label": "Screen",
+     "value": "27-inch LCD"
+    },
+    {
+     "label": "Spot / loop",
+     "value": "10 seconds in a 6-minute loop"
+    }
+   ],
+   "status": "available",
+   "summary": "27-inch screens inside non-AC locals, playing 10-second spots to a seated, attentive audience."
+  },
+  {
+   "id": "format-wr-station-displays",
+   "image": {
+    "image": "cms-6296cb216f03b17b",
+    "alt": "Digital displays above railway ticket counters"
+   },
+   "kind": "Digital",
+   "name": "Station digital displays (DDIS)",
+   "network": "western-railway",
+   "placement": "Station",
+   "regions": [
+    "mumbai",
+    "surat-corridor"
+   ],
+   "scale": "77 stations",
+   "short": "Station displays",
+   "slug": "wr-station-displays",
+   "specs": [
+    {
+     "label": "Stations",
+     "value": "77, Mumbai to Surat"
+    },
+    {
+     "label": "Screen",
+     "value": "32-inch LCD at UTS / PRS / UCP counters"
+    },
+    {
+     "label": "Spot length",
+     "value": "10 seconds"
+    }
+   ],
+   "status": "available",
+   "summary": "32-inch displays at ticket counters across 77 Western Railway stations, from Mumbai to Surat."
+  },
+  {
+   "id": "format-nmmt-exterior-wrap",
+   "image": {
+    "image": "cms-3bca1c7aa9e886fb",
+    "alt": "An N.M.M.T. bus with a full exterior advertising wrap"
+   },
+   "kind": "Wrap",
+   "name": "Bus exterior full wrap",
+   "network": "nmmt",
+   "placement": "Exterior",
+   "regions": [
+    "navi-mumbai",
+    "mumbai"
+   ],
+   "scale": "150 buses",
+   "short": "Bus full wrap",
+   "slug": "nmmt-exterior-wrap",
+   "specs": [
+    {
+     "label": "Fleet",
+     "value": "150 buses"
+    },
+    {
+     "label": "Minimum booking",
+     "value": "5 buses per depot"
+    },
+    {
+     "label": "Routes",
+     "value": "Navi Mumbai, Mumbai, Thane, Borivali"
+    }
+   ],
+   "status": "available",
+   "summary": "A complete exterior wrap on N.M.M.T. buses across Navi Mumbai and key routes into the city."
+  },
+  {
+   "id": "format-nmmt-interior",
+   "image": {
+    "image": "cms-3075adda5145840a",
+    "alt": "Seat-back advertising panels inside an N.M.M.T. bus"
+   },
+   "kind": "Static",
+   "name": "Bus interior branding",
+   "network": "nmmt",
+   "placement": "Interior",
+   "regions": [
+    "navi-mumbai",
+    "mumbai"
+   ],
+   "scale": "3 touchpoints",
+   "short": "Bus interior",
+   "slug": "nmmt-interior",
+   "specs": [
+    {
+     "label": "Touchpoints",
+     "value": "Grab handles, seat backs, window top"
+    },
+    {
+     "label": "Minimum booking",
+     "value": "5 buses per depot"
+    },
+    {
+     "label": "Fleet",
+     "value": "150 buses"
+    }
+   ],
+   "status": "available",
+   "summary": "Grab handles, seat backs and window-top panels that stay with passengers for the whole journey."
+  },
+  {
+   "id": "format-nagpur-platform-boards",
+   "image": {
+    "image": "cms-84f7a6d0ebb8ab51",
+    "alt": "Illuminated advertising boards on a Nagpur Metro platform"
+   },
+   "kind": "Static",
+   "name": "Illuminated platform boards",
+   "network": "nagpur-metro",
+   "placement": "Station",
+   "regions": [
+    "nagpur"
+   ],
+   "scale": "8 × 6 ft",
+   "short": "Platform boards",
+   "slug": "nagpur-platform-boards",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "8 × 6 ft (48 sq ft)"
+    },
+    {
+     "label": "Station grades",
+     "value": "SP, A, B and C"
+    },
+    {
+     "label": "Print",
+     "value": "Translit / eco-translit, backlit"
+    }
+   ],
+   "status": "available",
+   "summary": "Backlit 8 × 6 ft boards on Nagpur Metro platforms, where passengers wait for every train."
+  },
+  {
+   "id": "format-nagpur-concourse-boards",
+   "image": {
+    "image": "cms-b756ee23392487f5",
+    "alt": "An illuminated advertising board in a Nagpur Metro concourse"
+   },
+   "kind": "Static",
+   "name": "Illuminated concourse boards",
+   "network": "nagpur-metro",
+   "placement": "Station",
+   "regions": [
+    "nagpur"
+   ],
+   "scale": "8 × 5 ft",
+   "short": "Concourse boards",
+   "slug": "nagpur-concourse-boards",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "8 × 5 ft (40 sq ft)"
+    },
+    {
+     "label": "Network",
+     "value": "829 boards in 36 stations"
+    },
+    {
+     "label": "Print",
+     "value": "Translit / eco-translit, backlit"
+    }
+   ],
+   "status": "available",
+   "summary": "Backlit 8 × 5 ft boards in concourses, staircases and entry–exit areas of 36 metro stations."
+  },
+  {
+   "id": "format-msrtc-hoardings",
+   "image": {
+    "image": "cms-4b7c81f4c61f5494",
+    "alt": "A large hoarding at a bus station"
+   },
+   "kind": "Static",
+   "name": "Traditional hoardings",
+   "network": "msrtc",
+   "placement": "Station",
+   "regions": [
+    "statewide"
+   ],
+   "short": "Hoardings",
+   "slug": "msrtc-hoardings",
+   "specs": [],
+   "status": "coming-soon",
+   "summary": "Large-format hoardings at MSRTC bus stations."
+  },
+  {
+   "id": "format-msrtc-glow-signs",
+   "image": {
+    "image": "cms-dcd2e20186ffc649",
+    "alt": "A glow sign board inside a bus station"
+   },
+   "kind": "Static",
+   "name": "Glow sign boards",
+   "network": "msrtc",
+   "placement": "Station",
+   "regions": [
+    "statewide"
+   ],
+   "short": "Glow signs",
+   "slug": "msrtc-glow-signs",
+   "specs": [],
+   "status": "coming-soon",
+   "summary": "Backlit boards inside bus-station waiting areas."
+  },
+  {
+   "id": "format-msrtc-bus-wrap",
+   "image": {
+    "image": "cms-4f5487ed2898a87c",
+    "alt": "An MSRTC bus with a full exterior wrap"
+   },
+   "kind": "Wrap",
+   "name": "Bus full wrap",
+   "network": "msrtc",
+   "placement": "Exterior",
+   "regions": [
+    "statewide"
+   ],
+   "short": "Bus full wrap",
+   "slug": "msrtc-bus-wrap",
+   "specs": [],
+   "status": "coming-soon",
+   "summary": "Full exterior wraps on MSRTC buses."
+  },
+  {
+   "id": "format-msrtc-electronic-media",
+   "image": {
+    "image": "cms-06f24c730890d04d",
+    "alt": "A digital screen inside a bus station"
+   },
+   "kind": "Digital",
+   "name": "Electronic media",
+   "network": "msrtc",
+   "placement": "Station",
+   "regions": [
+    "statewide"
+   ],
+   "short": "Electronic media",
+   "slug": "msrtc-electronic-media",
+   "specs": [],
+   "status": "coming-soon",
+   "summary": "Digital screens inside bus stations."
+  },
+  {
+   "id": "format-msrtc-av-announcements",
+   "image": {
+    "image": "cms-50dd01244941bb96",
+    "alt": "A display totem at a bus terminus"
+   },
+   "kind": "Digital",
+   "name": "Audio / visual announcement systems",
+   "network": "msrtc",
+   "placement": "Station",
+   "regions": [
+    "statewide"
+   ],
+   "short": "AV announcements",
+   "slug": "msrtc-av-announcements",
+   "specs": [],
+   "status": "coming-soon",
+   "summary": "Sponsored announcement systems at bus terminals."
+  },
+  {
+   "id": "format-msrtc-in-bus-led",
+   "image": {
+    "image": "cms-29287e8357764a29",
+    "alt": "An LED display inside a bus"
+   },
+   "kind": "Digital",
+   "name": "In-bus LED displays",
+   "network": "msrtc",
+   "placement": "Interior",
+   "regions": [
+    "statewide"
+   ],
+   "short": "In-bus LED",
+   "slug": "msrtc-in-bus-led",
+   "specs": [],
+   "status": "coming-soon",
+   "summary": "LED screens on board MSRTC buses."
+  }
+ ],
+ "network": [
+  {
+   "id": "network-msrtc",
+   "blurb": "Our boards are already up at 420+ MSRTC bus stands in 35 districts — at entrances, platforms and waiting areas — and on board MSRTC buses on routes across the state.",
+   "coverage": "420+ bus stands in 35 districts, across all of Maharashtra",
+   "facts": [
+    {
+     "label": "Bus stands",
+     "value": "420+ in 35 districts"
+    },
+    {
+     "label": "On board",
+     "value": "Grab handles on all routes"
+    },
+    {
+     "label": "Formats",
+     "value": "3 available · 6 coming soon"
+    }
+   ],
+   "fullName": "Maharashtra State Road Transport Corporation",
+   "gallery": [
+    {
+     "type": "photo",
+     "image": "cms-ce508cdcf086ddb0",
+     "alt": "MSRTC buses at the Parel depot in Mumbai, with Krish boards along the building"
+    },
+    {
+     "type": "photo",
+     "image": "cms-62e5c3652e99e125",
+     "alt": "A Krish advertising board over the platform at Nagpur's Ganeshpeth bus stand"
+    },
+    {
+     "type": "photo",
+     "image": "cms-359952def551d8c4",
+     "alt": "A Krish pillar board beside waiting passengers at Mumbai Central bus stand"
+    }
+   ],
+   "headline": "Advertising boards at 420+ bus stands",
+   "image": {
+    "image": "cms-4b2effd5ae22883d",
+    "alt": "Krish advertising boards across the bus shelter at Kolhapur central bus stand"
+   },
+   "mode": "Bus",
+   "name": "MSRTC",
+   "panel": {
+    "image": "cms-ce508cdcf086ddb0",
+    "alt": "MSRTC buses at the Parel depot in Mumbai, with Krish boards along the building"
+   },
+   "region": "Statewide · 35 districts",
+   "scaleUnit": "bus stands",
+   "scaleValue": "420+",
+   "slug": "msrtc"
+  },
+  {
+   "id": "network-central-railway",
+   "blurb": "Put your brand on Mumbai's local trains along the CSMT–Kalyan, Kasara and Karjat corridors — about 121 km of daily commuter traffic.",
+   "coverage": "Mumbai CSMT to Kalyan, Kasara and Karjat",
+   "facts": [
+    {
+     "label": "Trains",
+     "value": "5 non-AC locals · 1 AC local"
+    },
+    {
+     "label": "Corridor",
+     "value": "CSMT–Kalyan, Kasara and Karjat (≈ 121 km)"
+    },
+    {
+     "label": "AC local",
+     "value": "14–15 runs every day"
+    }
+   ],
+   "fullName": "Central Railway — Mumbai suburban",
+   "gallery": [
+    {
+     "type": "photo",
+     "image": "cms-d967f5715e63b073",
+     "alt": "A local train at Mumbai CSMT"
+    },
+    {
+     "type": "photo",
+     "image": "cms-747d125bf1a890ff",
+     "alt": "Below-window advertising wrap on a local train"
+    },
+    {
+     "type": "photo",
+     "image": "cms-0d37196dc018f469",
+     "alt": "Interior side panels and route-map branding in an AC local"
+    }
+   ],
+   "headline": "AC and non-AC local train branding",
+   "image": {
+    "image": "cms-305a7d5b54b949b9",
+    "alt": "A Central Railway local train at a Mumbai platform"
+   },
+   "mode": "Train",
+   "name": "Central Railway",
+   "panel": {
+    "image": "cms-d967f5715e63b073",
+    "alt": "A local train at Mumbai CSMT"
+   },
+   "region": "Mumbai suburban",
+   "scaleUnit": "local trains",
+   "scaleValue": "6",
+   "slug": "central-railway"
+  },
+  {
+   "id": "network-western-railway",
+   "blurb": "Exterior train wraps, 960 screens inside local trains, and digital displays at ticket counters in 77 stations from Mumbai to Surat.",
+   "coverage": "Mumbai's western suburbs, and 77 stations up to Surat",
+   "facts": [
+    {
+     "label": "Train wraps",
+     "value": "15 non-AC locals"
+    },
+    {
+     "label": "In-train screens",
+     "value": "960 (20 trains × 48 screens)"
+    },
+    {
+     "label": "Station displays",
+     "value": "77 stations, Mumbai to Surat"
+    }
+   ],
+   "fullName": "Western Railway — Mumbai to Surat",
+   "gallery": [
+    {
+     "type": "photo",
+     "image": "cms-0794b8204b01c332",
+     "alt": "A Western Railway local train at a platform"
+    },
+    {
+     "type": "photo",
+     "image": "cms-d2eeba316412b3ed",
+     "alt": "A 27-inch advertising screen inside a local train"
+    },
+    {
+     "type": "photo",
+     "image": "cms-8e61ddea162ed781",
+     "alt": "Advertising screens above Western Railway ticket counters"
+    }
+   ],
+   "headline": "Train wraps, in-train screens and station displays",
+   "image": {
+    "image": "cms-6296cb216f03b17b",
+    "alt": "Digital advertising screens above Western Railway ticket counters"
+   },
+   "mode": "Train",
+   "name": "Western Railway",
+   "panel": {
+    "image": "cms-0794b8204b01c332",
+    "alt": "A Western Railway local train at a platform"
+   },
+   "region": "Mumbai – Surat",
+   "scaleUnit": "in-train screens",
+   "scaleValue": "960",
+   "slug": "western-railway"
+  },
+  {
+   "id": "network-nmmt",
+   "blurb": "150 buses covering Navi Mumbai and key routes into Mumbai, Thane and Borivali — outside the bus and inside the journey.",
+   "coverage": "Navi Mumbai, with routes into Mumbai, Thane and Borivali",
+   "facts": [
+    {
+     "label": "Fleet",
+     "value": "150 buses"
+    },
+    {
+     "label": "Routes",
+     "value": "Navi Mumbai, Mumbai, Thane and Borivali"
+    },
+    {
+     "label": "Inside the bus",
+     "value": "Grab handles, seat backs, window-top panels"
+    }
+   ],
+   "fullName": "Navi Mumbai Municipal Transport",
+   "gallery": [
+    {
+     "type": "photo",
+     "image": "cms-cbd35cbd708fbc69",
+     "alt": "Window-top advertising panels inside a bus"
+    },
+    {
+     "type": "photo",
+     "image": "cms-f18bbfd73e6778d3",
+     "alt": "An N.M.M.T. bus with a full exterior wrap, parked at a depot"
+    },
+    {
+     "type": "photo",
+     "image": "cms-8d6c819e3ee4c508",
+     "alt": "Seat-back advertising inside an N.M.M.T. bus"
+    }
+   ],
+   "headline": "Bus exterior and interior branding",
+   "image": {
+    "image": "cms-3bca1c7aa9e886fb",
+    "alt": "An N.M.M.T. bus with a full exterior wrap"
+   },
+   "mode": "Bus",
+   "name": "N.M.M.T.",
+   "region": "Navi Mumbai · Mumbai · Thane",
+   "scaleUnit": "buses",
+   "scaleValue": "150",
+   "slug": "nmmt"
+  },
+  {
+   "id": "network-nagpur-metro",
+   "blurb": "829 backlit boards on platforms and concourses in 36 metro stations — about 37,350 sq ft of advertising area.",
+   "coverage": "36 metro stations across Nagpur",
+   "facts": [
+    {
+     "label": "Boards",
+     "value": "829 illuminated sign boards"
+    },
+    {
+     "label": "Stations",
+     "value": "36 metro stations"
+    },
+    {
+     "label": "Sizes",
+     "value": "8 × 6 ft (platform) · 8 × 5 ft (concourse)"
+    }
+   ],
+   "fullName": "Nagpur Metro",
+   "gallery": [
+    {
+     "type": "photo",
+     "image": "cms-59f5ac565b8d6a88",
+     "alt": "An illuminated board on a Nagpur Metro platform"
+    },
+    {
+     "type": "photo",
+     "image": "cms-71cfc36031a09396",
+     "alt": "Passengers in front of an illuminated board on a metro platform"
+    },
+    {
+     "type": "photo",
+     "image": "cms-7889b73a3d2d3955",
+     "alt": "An illuminated board in a metro concourse"
+    }
+   ],
+   "headline": "Illuminated sign boards",
+   "image": {
+    "image": "cms-59f5ac565b8d6a88",
+    "alt": "An illuminated advertising board on a Nagpur Metro platform"
+   },
+   "mode": "Metro",
+   "name": "Nagpur Metro",
+   "region": "Nagpur",
+   "scaleUnit": "illuminated boards",
+   "scaleValue": "829",
+   "slug": "nagpur-metro"
+  }
+ ],
+ "person": [],
+ "question": [
+  {
+   "id": "question-advertising-1",
+   "answer": "Transit and outdoor media on five networks: MSRTC bus stations and buses across Maharashtra, Central Railway and Western Railway local trains and stations, N.M.M.T. buses in Navi Mumbai, and illuminated boards in Nagpur Metro stations. Formats include signboards, train and bus wraps, interior branding and digital screens.",
+   "onContact": false,
+   "question": "Which advertising media do you offer?",
+   "topic": "advertising"
+  },
+  {
+   "id": "question-advertising-2",
+   "answer": "MSRTC boards are installed at 420+ bus stands in 35 districts, from Mumbai and Pune to Nagpur and Kolhapur. Central Railway branding runs on the CSMT–Kalyan, Kasara and Karjat corridors. Western Railway media covers Mumbai's western suburbs, with station displays in 77 stations up to Surat. N.M.M.T. buses serve Navi Mumbai, Mumbai, Thane and Borivali, and our metro boards are in 36 Nagpur Metro stations.",
+   "onContact": false,
+   "question": "Where is your media located?",
+   "topic": "advertising"
+  },
+  {
+   "id": "question-advertising-3",
+   "answer": "Rates depend on the network, the format, the location category, how long you book and how many units you take. Share your brief and our sales team will send a quotation built for your campaign.",
+   "onContact": true,
+   "question": "How is pricing worked out?",
+   "topic": "advertising"
+  },
+  {
+   "id": "question-advertising-4",
+   "answer": "Most media is booked for a minimum of one month, subject to availability. Some formats also have a minimum quantity — for example 500 sq ft at a single bus station, or five buses per depot for bus branding.",
+   "onContact": true,
+   "question": "What is the minimum booking?",
+   "topic": "advertising"
+  },
+  {
+   "id": "question-advertising-5",
+   "answer": "Approved artwork in the size and format of the media you book. Digital screens run 10-second spots supplied as MP4 files. We share an exact specification sheet with every quotation.",
+   "onContact": true,
+   "question": "What do you need from us for the creative?",
+   "topic": "advertising"
+  },
+  {
+   "id": "question-advertising-6",
+   "answer": "Yes. Printing, mounting and installation are arranged by our team and quoted alongside the media, and we monitor and maintain the display for the length of the campaign.",
+   "onContact": false,
+   "question": "Do you handle printing and installation?",
+   "topic": "advertising"
+  },
+  {
+   "id": "question-advertising-7",
+   "answer": "Yes. All advertisements are subject to the guidelines and permissions of the respective transport authority. We guide you through that approval before the campaign goes live.",
+   "onContact": false,
+   "question": "Does my advertisement need approval?",
+   "topic": "advertising"
+  },
+  {
+   "id": "question-careers-1",
+   "answer": "We have offices in Chhatrapati Sambhajinagar and at Nariman Point, Mumbai. Our support team works on the ground across Maharashtra.",
+   "onContact": false,
+   "question": "Where would I work?",
+   "topic": "careers"
+  },
+  {
+   "id": "question-careers-2",
+   "answer": "Yes. Choose \"Any suitable role\" in the form and tell us what you would like to do.",
+   "onContact": false,
+   "question": "No opening matches what I do. Can I still apply?",
+   "topic": "careers"
+  }
+ ],
+ "teamPage": {
+  "id": "teamPage",
+  "facts": [
+   {
+    "label": "Dedicated professionals",
+    "value": "90+"
+   },
+   {
+    "label": "Statewide support team",
+    "value": "35+"
+   },
+   {
+    "label": "Offices: Chh. Sambhajinagar and Mumbai",
+    "value": "2"
+   },
+   {
+    "label": "Execution capability",
+    "value": "Statewide"
+   }
+  ],
+  "functions": [
+   {
+    "icon": "users",
+    "text": "Your first point of contact. Understands the brief, shares media options and prepares the quotation.",
+    "title": "Sales and client servicing"
+   },
+   {
+    "icon": "route",
+    "text": "Recommends networks, formats and locations to match your audience, markets and dates.",
+    "title": "Media planning"
+   },
+   {
+    "icon": "layers",
+    "text": "Artwork checks, printing, mounting and installation to each transport authority's specifications.",
+    "title": "Production and installation"
+   },
+   {
+    "icon": "eye",
+    "text": "Keeps every display in place and in good condition until the last day of the campaign.",
+    "title": "Monitoring and maintenance"
+   },
+   {
+    "icon": "pin",
+    "text": "A support team of 35+ people on the ground, so campaigns run the same way in every district.",
+    "title": "Statewide field support"
+   }
+  ],
+  "lead": "More than 90 professionals across Maharashtra plan, install, monitor and maintain the media your brand runs on.",
+  "lifeLead": "The people behind the boards: how we celebrate, learn and work together."
+ },
+ "testimonial": [],
+ "town": [
+  {
+   "id": "town-ahilyanagar",
+   "label": "right",
+   "location": {
+    "lat": 19.09,
+    "lng": 74.74
+   },
+   "major": false,
+   "name": "Ahilyanagar",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-akola",
+   "label": "bottom",
+   "location": {
+    "lat": 20.71,
+    "lng": 77
+   },
+   "major": false,
+   "name": "Akola",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-alibag",
+   "label": "bottom",
+   "location": {
+    "lat": 18.64,
+    "lng": 72.87
+   },
+   "major": false,
+   "name": "Alibag",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-amravati",
+   "label": "top",
+   "location": {
+    "lat": 20.93,
+    "lng": 77.75
+   },
+   "major": true,
+   "name": "Amravati",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-beed",
+   "label": "bottom",
+   "location": {
+    "lat": 18.99,
+    "lng": 75.76
+   },
+   "major": false,
+   "name": "Beed",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-bhandara",
+   "label": "right",
+   "location": {
+    "lat": 21.17,
+    "lng": 79.65
+   },
+   "major": false,
+   "name": "Bhandara",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-buldhana",
+   "label": "right",
+   "location": {
+    "lat": 20.53,
+    "lng": 76.18
+   },
+   "major": false,
+   "name": "Buldhana",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-chandrapur",
+   "label": "left",
+   "location": {
+    "lat": 19.95,
+    "lng": 79.3
+   },
+   "major": false,
+   "name": "Chandrapur",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-sambhajinagar",
+   "label": "top",
+   "location": {
+    "lat": 19.88,
+    "lng": 75.34
+   },
+   "major": true,
+   "name": "Chh. Sambhajinagar",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-dharashiv",
+   "label": "right",
+   "location": {
+    "lat": 18.19,
+    "lng": 76.04
+   },
+   "major": false,
+   "name": "Dharashiv",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-dhule",
+   "label": "top",
+   "location": {
+    "lat": 20.9,
+    "lng": 74.78
+   },
+   "major": false,
+   "name": "Dhule",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-gadchiroli",
+   "label": "right",
+   "location": {
+    "lat": 20.18,
+    "lng": 80
+   },
+   "major": false,
+   "name": "Gadchiroli",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-gondia",
+   "label": "left",
+   "location": {
+    "lat": 21.46,
+    "lng": 80.2
+   },
+   "major": false,
+   "name": "Gondia",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-hingoli",
+   "label": "right",
+   "location": {
+    "lat": 19.72,
+    "lng": 77.15
+   },
+   "major": false,
+   "name": "Hingoli",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-jalgaon",
+   "label": "top",
+   "location": {
+    "lat": 21,
+    "lng": 75.57
+   },
+   "major": false,
+   "name": "Jalgaon",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-jalna",
+   "label": "right",
+   "location": {
+    "lat": 19.84,
+    "lng": 75.88
+   },
+   "major": false,
+   "name": "Jalna",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-kolhapur",
+   "label": "right",
+   "location": {
+    "lat": 16.7,
+    "lng": 74.24
+   },
+   "major": true,
+   "name": "Kolhapur",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-sindhudurg",
+   "label": "right",
+   "location": {
+    "lat": 16.03,
+    "lng": 73.68
+   },
+   "major": false,
+   "name": "Kudal",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-latur",
+   "label": "right",
+   "location": {
+    "lat": 18.4,
+    "lng": 76.57
+   },
+   "major": false,
+   "name": "Latur",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-mumbai",
+   "label": "left",
+   "location": {
+    "lat": 19.07,
+    "lng": 72.88
+   },
+   "major": true,
+   "name": "Mumbai",
+   "networks": [
+    "msrtc",
+    "central-railway",
+    "western-railway",
+    "nmmt"
+   ]
+  },
+  {
+   "id": "town-nagpur",
+   "label": "bottom",
+   "location": {
+    "lat": 21.15,
+    "lng": 79.09
+   },
+   "major": true,
+   "name": "Nagpur",
+   "networks": [
+    "msrtc",
+    "nagpur-metro"
+   ]
+  },
+  {
+   "id": "town-nanded",
+   "label": "right",
+   "location": {
+    "lat": 19.15,
+    "lng": 77.32
+   },
+   "major": false,
+   "name": "Nanded",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-nandurbar",
+   "label": "top",
+   "location": {
+    "lat": 21.37,
+    "lng": 74.24
+   },
+   "major": false,
+   "name": "Nandurbar",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-nashik",
+   "label": "right",
+   "location": {
+    "lat": 20,
+    "lng": 73.79
+   },
+   "major": true,
+   "name": "Nashik",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-navi-mumbai",
+   "label": "bottom",
+   "location": {
+    "lat": 18.9,
+    "lng": 73.1
+   },
+   "major": false,
+   "name": "Navi Mumbai",
+   "networks": [
+    "msrtc",
+    "nmmt"
+   ]
+  },
+  {
+   "id": "town-palghar",
+   "label": "right",
+   "location": {
+    "lat": 19.7,
+    "lng": 72.77
+   },
+   "major": false,
+   "name": "Palghar",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-parbhani",
+   "label": "top",
+   "location": {
+    "lat": 19.27,
+    "lng": 76.77
+   },
+   "major": false,
+   "name": "Parbhani",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-pune",
+   "label": "right",
+   "location": {
+    "lat": 18.52,
+    "lng": 73.86
+   },
+   "major": true,
+   "name": "Pune",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-ratnagiri",
+   "label": "right",
+   "location": {
+    "lat": 16.99,
+    "lng": 73.3
+   },
+   "major": false,
+   "name": "Ratnagiri",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-sangli",
+   "label": "top",
+   "location": {
+    "lat": 16.85,
+    "lng": 74.58
+   },
+   "major": false,
+   "name": "Sangli",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-satara",
+   "label": "right",
+   "location": {
+    "lat": 17.69,
+    "lng": 74
+   },
+   "major": false,
+   "name": "Satara",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-solapur",
+   "label": "right",
+   "location": {
+    "lat": 17.66,
+    "lng": 75.91
+   },
+   "major": true,
+   "name": "Solapur",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-thane",
+   "label": "right",
+   "location": {
+    "lat": 19.28,
+    "lng": 73.12
+   },
+   "major": false,
+   "name": "Thane · Kalyan",
+   "networks": [
+    "msrtc",
+    "central-railway",
+    "nmmt"
+   ]
+  },
+  {
+   "id": "town-wardha",
+   "label": "left",
+   "location": {
+    "lat": 20.74,
+    "lng": 78.6
+   },
+   "major": false,
+   "name": "Wardha",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-washim",
+   "label": "right",
+   "location": {
+    "lat": 20.11,
+    "lng": 77.13
+   },
+   "major": false,
+   "name": "Washim",
+   "networks": [
+    "msrtc"
+   ]
+  },
+  {
+   "id": "town-yavatmal",
+   "label": "right",
+   "location": {
+    "lat": 20.39,
+    "lng": 78.12
+   },
+   "major": false,
+   "name": "Yavatmal",
+   "networks": [
+    "msrtc"
+   ]
+  }
+ ],
+ "images": {
+  "cms-5447e4ca735de288": {
+   "w": 1400,
+   "h": 630,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/5447e4ca735de28837f28984f0de54617ca3c910-1400x630.webp?auto=format&q=80&w=1400",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/5447e4ca735de28837f28984f0de54617ca3c910-1400x630.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/5447e4ca735de28837f28984f0de54617ca3c910-1400x630.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/5447e4ca735de28837f28984f0de54617ca3c910-1400x630.webp?auto=format&q=80&w=1200 1200w, https://cdn.sanity.io/images/j55ydkls/production/5447e4ca735de28837f28984f0de54617ca3c910-1400x630.webp?auto=format&q=80&w=1400 1400w"
+  },
+  "cms-13f87df39ad8fab2": {
+   "w": 960,
+   "h": 838,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/13f87df39ad8fab24facdba4b46c9f5844be9a28-960x838.webp?auto=format&q=80&w=960",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/13f87df39ad8fab24facdba4b46c9f5844be9a28-960x838.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/13f87df39ad8fab24facdba4b46c9f5844be9a28-960x838.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/13f87df39ad8fab24facdba4b46c9f5844be9a28-960x838.webp?auto=format&q=80&w=960 960w"
+  },
+  "cms-49943ff9d18c2e9b": {
+   "w": 1400,
+   "h": 730,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/49943ff9d18c2e9b22bb3c0c4e6ccbaaf3d0791c-1400x730.webp?auto=format&q=80&w=1400",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/49943ff9d18c2e9b22bb3c0c4e6ccbaaf3d0791c-1400x730.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/49943ff9d18c2e9b22bb3c0c4e6ccbaaf3d0791c-1400x730.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/49943ff9d18c2e9b22bb3c0c4e6ccbaaf3d0791c-1400x730.webp?auto=format&q=80&w=1200 1200w, https://cdn.sanity.io/images/j55ydkls/production/49943ff9d18c2e9b22bb3c0c4e6ccbaaf3d0791c-1400x730.webp?auto=format&q=80&w=1400 1400w"
+  },
+  "cms-0b73605b9d642b8c": {
+   "w": 1200,
+   "h": 944,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/0b73605b9d642b8cfb14a3d62d2da22c8dcf51a2-1200x944.webp?auto=format&q=80&w=1200",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/0b73605b9d642b8cfb14a3d62d2da22c8dcf51a2-1200x944.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/0b73605b9d642b8cfb14a3d62d2da22c8dcf51a2-1200x944.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/0b73605b9d642b8cfb14a3d62d2da22c8dcf51a2-1200x944.webp?auto=format&q=80&w=1200 1200w"
+  },
+  "cms-4b2effd5ae22883d": {
+   "w": 1400,
+   "h": 693,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/4b2effd5ae22883d8fd7e698c7f8a90d0496cd64-1400x693.webp?auto=format&q=80&w=1400",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/4b2effd5ae22883d8fd7e698c7f8a90d0496cd64-1400x693.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/4b2effd5ae22883d8fd7e698c7f8a90d0496cd64-1400x693.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/4b2effd5ae22883d8fd7e698c7f8a90d0496cd64-1400x693.webp?auto=format&q=80&w=1200 1200w, https://cdn.sanity.io/images/j55ydkls/production/4b2effd5ae22883d8fd7e698c7f8a90d0496cd64-1400x693.webp?auto=format&q=80&w=1400 1400w"
+  },
+  "cms-62e5c3652e99e125": {
+   "w": 1200,
+   "h": 1200,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/62e5c3652e99e12538a1b80c34f8c38b7fdaeee1-1200x1200.webp?auto=format&q=80&w=1200",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/62e5c3652e99e12538a1b80c34f8c38b7fdaeee1-1200x1200.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/62e5c3652e99e12538a1b80c34f8c38b7fdaeee1-1200x1200.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/62e5c3652e99e12538a1b80c34f8c38b7fdaeee1-1200x1200.webp?auto=format&q=80&w=1200 1200w"
+  },
+  "cms-359952def551d8c4": {
+   "w": 1200,
+   "h": 1184,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/359952def551d8c43f78b3db97b111679c598535-1200x1184.webp?auto=format&q=80&w=1200",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/359952def551d8c43f78b3db97b111679c598535-1200x1184.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/359952def551d8c43f78b3db97b111679c598535-1200x1184.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/359952def551d8c43f78b3db97b111679c598535-1200x1184.webp?auto=format&q=80&w=1200 1200w"
+  },
+  "cms-8007ac3fb4537179": {
+   "w": 1400,
+   "h": 672,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/8007ac3fb45371796ffb5173fd16759e6ed2366d-1400x672.webp?auto=format&q=80&w=1400",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/8007ac3fb45371796ffb5173fd16759e6ed2366d-1400x672.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/8007ac3fb45371796ffb5173fd16759e6ed2366d-1400x672.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/8007ac3fb45371796ffb5173fd16759e6ed2366d-1400x672.webp?auto=format&q=80&w=1200 1200w, https://cdn.sanity.io/images/j55ydkls/production/8007ac3fb45371796ffb5173fd16759e6ed2366d-1400x672.webp?auto=format&q=80&w=1400 1400w"
+  },
+  "cms-5eb8d1cabf1f9b9e": {
+   "w": 1400,
+   "h": 735,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/5eb8d1cabf1f9b9e2fb7c50d342428039babff20-1400x735.webp?auto=format&q=80&w=1400",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/5eb8d1cabf1f9b9e2fb7c50d342428039babff20-1400x735.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/5eb8d1cabf1f9b9e2fb7c50d342428039babff20-1400x735.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/5eb8d1cabf1f9b9e2fb7c50d342428039babff20-1400x735.webp?auto=format&q=80&w=1200 1200w, https://cdn.sanity.io/images/j55ydkls/production/5eb8d1cabf1f9b9e2fb7c50d342428039babff20-1400x735.webp?auto=format&q=80&w=1400 1400w"
+  },
+  "cms-3844d4eb25a42200": {
+   "w": 1200,
+   "h": 960,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/3844d4eb25a4220007965ef5b5afd5748fab28b2-1200x960.webp?auto=format&q=80&w=1200",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/3844d4eb25a4220007965ef5b5afd5748fab28b2-1200x960.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/3844d4eb25a4220007965ef5b5afd5748fab28b2-1200x960.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/3844d4eb25a4220007965ef5b5afd5748fab28b2-1200x960.webp?auto=format&q=80&w=1200 1200w"
+  },
+  "cms-681b787cf2196d5f": {
+   "w": 1240,
+   "h": 1400,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/681b787cf2196d5f9114f5f1dad51bbb5156e0d9-1240x1400.webp?auto=format&q=80&w=1240",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/681b787cf2196d5f9114f5f1dad51bbb5156e0d9-1240x1400.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/681b787cf2196d5f9114f5f1dad51bbb5156e0d9-1240x1400.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/681b787cf2196d5f9114f5f1dad51bbb5156e0d9-1240x1400.webp?auto=format&q=80&w=1200 1200w, https://cdn.sanity.io/images/j55ydkls/production/681b787cf2196d5f9114f5f1dad51bbb5156e0d9-1240x1400.webp?auto=format&q=80&w=1240 1240w"
+  },
+  "cms-59f5ac565b8d6a88": {
+   "w": 1469,
+   "h": 600,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/59f5ac565b8d6a88c3b88c33c06bd865b1faefaf-1469x600.webp?auto=format&q=80&w=1469",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/59f5ac565b8d6a88c3b88c33c06bd865b1faefaf-1469x600.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/59f5ac565b8d6a88c3b88c33c06bd865b1faefaf-1469x600.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/59f5ac565b8d6a88c3b88c33c06bd865b1faefaf-1469x600.webp?auto=format&q=80&w=1200 1200w, https://cdn.sanity.io/images/j55ydkls/production/59f5ac565b8d6a88c3b88c33c06bd865b1faefaf-1469x600.webp?auto=format&q=80&w=1469 1469w"
+  },
+  "cms-82b7f8b2091e22af": {
+   "w": 1200,
+   "h": 952,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/82b7f8b2091e22af52ab1d536e9607494ba81d05-1200x952.webp?auto=format&q=80&w=1200",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/82b7f8b2091e22af52ab1d536e9607494ba81d05-1200x952.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/82b7f8b2091e22af52ab1d536e9607494ba81d05-1200x952.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/82b7f8b2091e22af52ab1d536e9607494ba81d05-1200x952.webp?auto=format&q=80&w=1200 1200w"
+  },
+  "cms-3bca1c7aa9e886fb": {
+   "w": 1007,
+   "h": 425,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/3bca1c7aa9e886fb904fc34830c4ab30dd975aa1-1007x425.webp?auto=format&q=80&w=1007",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/3bca1c7aa9e886fb904fc34830c4ab30dd975aa1-1007x425.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/3bca1c7aa9e886fb904fc34830c4ab30dd975aa1-1007x425.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/3bca1c7aa9e886fb904fc34830c4ab30dd975aa1-1007x425.webp?auto=format&q=80&w=1007 1007w"
+  },
+  "cms-7f7eb08f717ec2ae": {
+   "w": 1400,
+   "h": 455,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/7f7eb08f717ec2ae71c2675f267f9d80b79741ad-1400x455.webp?auto=format&q=80&w=1400",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/7f7eb08f717ec2ae71c2675f267f9d80b79741ad-1400x455.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/7f7eb08f717ec2ae71c2675f267f9d80b79741ad-1400x455.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/7f7eb08f717ec2ae71c2675f267f9d80b79741ad-1400x455.webp?auto=format&q=80&w=1200 1200w, https://cdn.sanity.io/images/j55ydkls/production/7f7eb08f717ec2ae71c2675f267f9d80b79741ad-1400x455.webp?auto=format&q=80&w=1400 1400w"
+  },
+  "cms-520f245efa066319": {
+   "w": 825,
+   "h": 1040,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/520f245efa066319a1156d6ecd0d93176d76fbff-825x1040.webp?auto=format&q=80&w=825",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/520f245efa066319a1156d6ecd0d93176d76fbff-825x1040.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/520f245efa066319a1156d6ecd0d93176d76fbff-825x1040.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/520f245efa066319a1156d6ecd0d93176d76fbff-825x1040.webp?auto=format&q=80&w=825 825w"
+  },
+  "cms-bbbaae9e5f6cd19a": {
+   "w": 1200,
+   "h": 1136,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/bbbaae9e5f6cd19adabbb654b90b4d76d444dc76-1200x1136.webp?auto=format&q=80&w=1200",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/bbbaae9e5f6cd19adabbb654b90b4d76d444dc76-1200x1136.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/bbbaae9e5f6cd19adabbb654b90b4d76d444dc76-1200x1136.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/bbbaae9e5f6cd19adabbb654b90b4d76d444dc76-1200x1136.webp?auto=format&q=80&w=1200 1200w"
+  },
+  "cms-43bae2e4b836e6b1": {
+   "w": 825,
+   "h": 1040,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/43bae2e4b836e6b1c2a9e0b6b21c73c2c8c8d3c0-825x1040.webp?auto=format&q=80&w=825",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/43bae2e4b836e6b1c2a9e0b6b21c73c2c8c8d3c0-825x1040.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/43bae2e4b836e6b1c2a9e0b6b21c73c2c8c8d3c0-825x1040.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/43bae2e4b836e6b1c2a9e0b6b21c73c2c8c8d3c0-825x1040.webp?auto=format&q=80&w=825 825w"
+  },
+  "cms-ce508cdcf086ddb0-at-42-60": {
+   "w": 1400,
+   "h": 725,
+   "focus": "42% 60%",
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/ce508cdcf086ddb0f7eba4b1b387ac85d62548c4-1400x725.webp?auto=format&q=80&w=1400",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/ce508cdcf086ddb0f7eba4b1b387ac85d62548c4-1400x725.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/ce508cdcf086ddb0f7eba4b1b387ac85d62548c4-1400x725.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/ce508cdcf086ddb0f7eba4b1b387ac85d62548c4-1400x725.webp?auto=format&q=80&w=1200 1200w, https://cdn.sanity.io/images/j55ydkls/production/ce508cdcf086ddb0f7eba4b1b387ac85d62548c4-1400x725.webp?auto=format&q=80&w=1400 1400w"
+  },
+  "cms-d967f5715e63b073-at-60-45": {
+   "w": 1040,
+   "h": 700,
+   "focus": "60% 45%",
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/d967f5715e63b073d618b728ad8aba84bc195de4-1040x700.webp?auto=format&q=80&w=1040",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/d967f5715e63b073d618b728ad8aba84bc195de4-1040x700.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/d967f5715e63b073d618b728ad8aba84bc195de4-1040x700.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/d967f5715e63b073d618b728ad8aba84bc195de4-1040x700.webp?auto=format&q=80&w=1040 1040w"
+  },
+  "cms-59f5ac565b8d6a88-at-55-50": {
+   "w": 1469,
+   "h": 600,
+   "focus": "55% 50%",
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/59f5ac565b8d6a88c3b88c33c06bd865b1faefaf-1469x600.webp?auto=format&q=80&w=1469",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/59f5ac565b8d6a88c3b88c33c06bd865b1faefaf-1469x600.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/59f5ac565b8d6a88c3b88c33c06bd865b1faefaf-1469x600.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/59f5ac565b8d6a88c3b88c33c06bd865b1faefaf-1469x600.webp?auto=format&q=80&w=1200 1200w, https://cdn.sanity.io/images/j55ydkls/production/59f5ac565b8d6a88c3b88c33c06bd865b1faefaf-1469x600.webp?auto=format&q=80&w=1469 1469w"
+  },
+  "cms-442167ad8334e0f2": {
+   "w": 820,
+   "h": 600,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/442167ad8334e0f27878ae38758bc5c491eb7e15-820x600.webp?auto=format&q=80&w=820",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/442167ad8334e0f27878ae38758bc5c491eb7e15-820x600.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/442167ad8334e0f27878ae38758bc5c491eb7e15-820x600.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/442167ad8334e0f27878ae38758bc5c491eb7e15-820x600.webp?auto=format&q=80&w=820 820w"
+  },
+  "cms-98f797ec9d45f87c": {
+   "w": 820,
+   "h": 620,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/98f797ec9d45f87c9d3d2625b565779b7ee08922-820x620.webp?auto=format&q=80&w=820",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/98f797ec9d45f87c9d3d2625b565779b7ee08922-820x620.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/98f797ec9d45f87c9d3d2625b565779b7ee08922-820x620.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/98f797ec9d45f87c9d3d2625b565779b7ee08922-820x620.webp?auto=format&q=80&w=820 820w"
+  },
+  "cms-305a7d5b54b949b9": {
+   "w": 780,
+   "h": 650,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/305a7d5b54b949b9464215874079ed204f00e445-780x650.webp?auto=format&q=80&w=780",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/305a7d5b54b949b9464215874079ed204f00e445-780x650.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/305a7d5b54b949b9464215874079ed204f00e445-780x650.webp?auto=format&q=80&w=780 780w"
+  },
+  "cms-1b76be812cde2475": {
+   "w": 820,
+   "h": 276,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/1b76be812cde2475193e8aba9172c89bed85620c-820x276.webp?auto=format&q=80&w=820",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/1b76be812cde2475193e8aba9172c89bed85620c-820x276.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/1b76be812cde2475193e8aba9172c89bed85620c-820x276.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/1b76be812cde2475193e8aba9172c89bed85620c-820x276.webp?auto=format&q=80&w=820 820w"
+  },
+  "cms-0794b8204b01c332": {
+   "w": 978,
+   "h": 650,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/0794b8204b01c332a82747f8fd6a7b20bf7807f9-978x650.webp?auto=format&q=80&w=978",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/0794b8204b01c332a82747f8fd6a7b20bf7807f9-978x650.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/0794b8204b01c332a82747f8fd6a7b20bf7807f9-978x650.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/0794b8204b01c332a82747f8fd6a7b20bf7807f9-978x650.webp?auto=format&q=80&w=978 978w"
+  },
+  "cms-6296cb216f03b17b": {
+   "w": 1319,
+   "h": 930,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/6296cb216f03b17b3b904a958ef35ab7662ec2eb-1319x930.webp?auto=format&q=80&w=1319",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/6296cb216f03b17b3b904a958ef35ab7662ec2eb-1319x930.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/6296cb216f03b17b3b904a958ef35ab7662ec2eb-1319x930.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/6296cb216f03b17b3b904a958ef35ab7662ec2eb-1319x930.webp?auto=format&q=80&w=1200 1200w, https://cdn.sanity.io/images/j55ydkls/production/6296cb216f03b17b3b904a958ef35ab7662ec2eb-1319x930.webp?auto=format&q=80&w=1319 1319w"
+  },
+  "cms-3075adda5145840a": {
+   "w": 640,
+   "h": 390,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/3075adda5145840a7ba00561c19e2e71949cd2cb-640x390.webp?auto=format&q=80&w=640",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/3075adda5145840a7ba00561c19e2e71949cd2cb-640x390.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/3075adda5145840a7ba00561c19e2e71949cd2cb-640x390.webp?auto=format&q=80&w=640 640w"
+  },
+  "cms-84f7a6d0ebb8ab51": {
+   "w": 690,
+   "h": 456,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/84f7a6d0ebb8ab51db228c8e52f9cd706f9303bb-690x456.webp?auto=format&q=80&w=690",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/84f7a6d0ebb8ab51db228c8e52f9cd706f9303bb-690x456.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/84f7a6d0ebb8ab51db228c8e52f9cd706f9303bb-690x456.webp?auto=format&q=80&w=690 690w"
+  },
+  "cms-b756ee23392487f5": {
+   "w": 674,
+   "h": 456,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/b756ee23392487f5844b50299b322c8925d0f702-674x456.webp?auto=format&q=80&w=674",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/b756ee23392487f5844b50299b322c8925d0f702-674x456.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/b756ee23392487f5844b50299b322c8925d0f702-674x456.webp?auto=format&q=80&w=674 674w"
+  },
+  "cms-4b7c81f4c61f5494": {
+   "w": 990,
+   "h": 400,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/4b7c81f4c61f5494020a3b6167b9ca3744173ebb-990x400.webp?auto=format&q=80&w=990",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/4b7c81f4c61f5494020a3b6167b9ca3744173ebb-990x400.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/4b7c81f4c61f5494020a3b6167b9ca3744173ebb-990x400.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/4b7c81f4c61f5494020a3b6167b9ca3744173ebb-990x400.webp?auto=format&q=80&w=990 990w"
+  },
+  "cms-dcd2e20186ffc649": {
+   "w": 956,
+   "h": 410,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/dcd2e20186ffc649bb385fc632ee64171b38ca5c-956x410.webp?auto=format&q=80&w=956",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/dcd2e20186ffc649bb385fc632ee64171b38ca5c-956x410.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/dcd2e20186ffc649bb385fc632ee64171b38ca5c-956x410.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/dcd2e20186ffc649bb385fc632ee64171b38ca5c-956x410.webp?auto=format&q=80&w=956 956w"
+  },
+  "cms-4f5487ed2898a87c": {
+   "w": 986,
+   "h": 410,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/4f5487ed2898a87c8f3036c62c21f2f7ce21c4ea-986x410.webp?auto=format&q=80&w=986",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/4f5487ed2898a87c8f3036c62c21f2f7ce21c4ea-986x410.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/4f5487ed2898a87c8f3036c62c21f2f7ce21c4ea-986x410.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/4f5487ed2898a87c8f3036c62c21f2f7ce21c4ea-986x410.webp?auto=format&q=80&w=986 986w"
+  },
+  "cms-06f24c730890d04d": {
+   "w": 990,
+   "h": 412,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/06f24c730890d04deba7be44808a1ab13c5c1dce-990x412.webp?auto=format&q=80&w=990",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/06f24c730890d04deba7be44808a1ab13c5c1dce-990x412.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/06f24c730890d04deba7be44808a1ab13c5c1dce-990x412.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/06f24c730890d04deba7be44808a1ab13c5c1dce-990x412.webp?auto=format&q=80&w=990 990w"
+  },
+  "cms-50dd01244941bb96": {
+   "w": 956,
+   "h": 474,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/50dd01244941bb96e8c465616eba9cf2fbf7449d-956x474.webp?auto=format&q=80&w=956",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/50dd01244941bb96e8c465616eba9cf2fbf7449d-956x474.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/50dd01244941bb96e8c465616eba9cf2fbf7449d-956x474.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/50dd01244941bb96e8c465616eba9cf2fbf7449d-956x474.webp?auto=format&q=80&w=956 956w"
+  },
+  "cms-29287e8357764a29": {
+   "w": 986,
+   "h": 420,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/29287e8357764a297a84599c1231ac1f5d762414-986x420.webp?auto=format&q=80&w=986",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/29287e8357764a297a84599c1231ac1f5d762414-986x420.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/29287e8357764a297a84599c1231ac1f5d762414-986x420.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/29287e8357764a297a84599c1231ac1f5d762414-986x420.webp?auto=format&q=80&w=986 986w"
+  },
+  "cms-ce508cdcf086ddb0": {
+   "w": 1400,
+   "h": 725,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/ce508cdcf086ddb0f7eba4b1b387ac85d62548c4-1400x725.webp?auto=format&q=80&w=1400",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/ce508cdcf086ddb0f7eba4b1b387ac85d62548c4-1400x725.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/ce508cdcf086ddb0f7eba4b1b387ac85d62548c4-1400x725.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/ce508cdcf086ddb0f7eba4b1b387ac85d62548c4-1400x725.webp?auto=format&q=80&w=1200 1200w, https://cdn.sanity.io/images/j55ydkls/production/ce508cdcf086ddb0f7eba4b1b387ac85d62548c4-1400x725.webp?auto=format&q=80&w=1400 1400w"
+  },
+  "cms-d967f5715e63b073": {
+   "w": 1040,
+   "h": 700,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/d967f5715e63b073d618b728ad8aba84bc195de4-1040x700.webp?auto=format&q=80&w=1040",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/d967f5715e63b073d618b728ad8aba84bc195de4-1040x700.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/d967f5715e63b073d618b728ad8aba84bc195de4-1040x700.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/d967f5715e63b073d618b728ad8aba84bc195de4-1040x700.webp?auto=format&q=80&w=1040 1040w"
+  },
+  "cms-747d125bf1a890ff": {
+   "w": 820,
+   "h": 306,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/747d125bf1a890ffc3538d6c31e50c1e9687f037-820x306.webp?auto=format&q=80&w=820",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/747d125bf1a890ffc3538d6c31e50c1e9687f037-820x306.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/747d125bf1a890ffc3538d6c31e50c1e9687f037-820x306.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/747d125bf1a890ffc3538d6c31e50c1e9687f037-820x306.webp?auto=format&q=80&w=820 820w"
+  },
+  "cms-0d37196dc018f469": {
+   "w": 820,
+   "h": 272,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/0d37196dc018f46939a124aa17859bca51f436a8-820x272.webp?auto=format&q=80&w=820",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/0d37196dc018f46939a124aa17859bca51f436a8-820x272.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/0d37196dc018f46939a124aa17859bca51f436a8-820x272.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/0d37196dc018f46939a124aa17859bca51f436a8-820x272.webp?auto=format&q=80&w=820 820w"
+  },
+  "cms-d2eeba316412b3ed": {
+   "w": 596,
+   "h": 360,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/d2eeba316412b3ed46e1cc814664bb91f5a8482f-596x360.webp?auto=format&q=80&w=596",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/d2eeba316412b3ed46e1cc814664bb91f5a8482f-596x360.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/d2eeba316412b3ed46e1cc814664bb91f5a8482f-596x360.webp?auto=format&q=80&w=596 596w"
+  },
+  "cms-8e61ddea162ed781": {
+   "w": 660,
+   "h": 580,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/8e61ddea162ed7817206641b6894e0033f2a14eb-660x580.webp?auto=format&q=80&w=660",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/8e61ddea162ed7817206641b6894e0033f2a14eb-660x580.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/8e61ddea162ed7817206641b6894e0033f2a14eb-660x580.webp?auto=format&q=80&w=660 660w"
+  },
+  "cms-cbd35cbd708fbc69": {
+   "w": 686,
+   "h": 348,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/cbd35cbd708fbc6978f6e7c270678afa9d1eb834-686x348.webp?auto=format&q=80&w=686",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/cbd35cbd708fbc6978f6e7c270678afa9d1eb834-686x348.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/cbd35cbd708fbc6978f6e7c270678afa9d1eb834-686x348.webp?auto=format&q=80&w=686 686w"
+  },
+  "cms-f18bbfd73e6778d3": {
+   "w": 820,
+   "h": 376,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/f18bbfd73e6778d32d37b837e284e721c13d5ce2-820x376.webp?auto=format&q=80&w=820",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/f18bbfd73e6778d32d37b837e284e721c13d5ce2-820x376.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/f18bbfd73e6778d32d37b837e284e721c13d5ce2-820x376.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/f18bbfd73e6778d32d37b837e284e721c13d5ce2-820x376.webp?auto=format&q=80&w=820 820w"
+  },
+  "cms-8d6c819e3ee4c508": {
+   "w": 688,
+   "h": 348,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/8d6c819e3ee4c5085a8661efd509328960ee1217-688x348.webp?auto=format&q=80&w=688",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/8d6c819e3ee4c5085a8661efd509328960ee1217-688x348.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/8d6c819e3ee4c5085a8661efd509328960ee1217-688x348.webp?auto=format&q=80&w=688 688w"
+  },
+  "cms-71cfc36031a09396": {
+   "w": 528,
+   "h": 484,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/71cfc36031a093960060096b4e6d78c290653828-528x484.webp?auto=format&q=80&w=528",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/71cfc36031a093960060096b4e6d78c290653828-528x484.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/71cfc36031a093960060096b4e6d78c290653828-528x484.webp?auto=format&q=80&w=528 528w"
+  },
+  "cms-7889b73a3d2d3955": {
+   "w": 524,
+   "h": 484,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/7889b73a3d2d39558bcf677e57a70720d3a4037c-524x484.webp?auto=format&q=80&w=524",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/7889b73a3d2d39558bcf677e57a70720d3a4037c-524x484.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/7889b73a3d2d39558bcf677e57a70720d3a4037c-524x484.webp?auto=format&q=80&w=524 524w"
+  }
+ }
+}

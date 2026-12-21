@@ -5,16 +5,17 @@
  * Deliberately left out until the client confirms them: prices (never shown publicly),
  * audience / footfall numbers, client names and testimonials.
  *
- * The shapes below mirror the document types planned for Sanity (network, mediaFormat, faq…),
- * so moving to the CMS later is a data-source swap, not a redesign.
+ * This is the text the website starts with. Whatever the client's team publishes in the CMS replaces it: see
+ * `cms.ts` next to this file. To change something on the website, change it in the CMS, not here.
  */
 import type { ConceptId, SubPage } from "@/lib/site";
 import type { IconName } from "@/components/shared/Icon";
+import * as cms from "./cms";
 import type { ImageName } from "./media";
 
 /* ------------------------------------------------------------------ Company */
 
-export const company = {
+const baseCompany = {
   legalName: "Krish Intratrade Pvt. Ltd.",
   brand: "Krish Outdoor Media",
   short: "KIPL",
@@ -41,7 +42,12 @@ export const company = {
   ],
   social: ["LinkedIn", "Instagram", "Facebook"],
   disclaimer: "Media rights and availability are subject to the applicable authorisation/agreement and inventory status.",
+  /** Where job applications go, when it is not `email`. */
+  careersEmail: undefined as string | undefined,
+  /** Addresses of the company's pages on social media. Without them the icons lead nowhere. */
+  socialLinks: undefined as readonly { name: string; url: string }[] | undefined,
 } as const;
+export const company = { ...baseCompany, ...cms.company };
 
 export const whatsappLink = (text = "Hello Krish Outdoor Media, I would like to enquire about advertising.") =>
   `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(text)}`;
@@ -96,7 +102,7 @@ export type HeroSlide = {
   button: { label: string; hash: string };
 };
 
-export const heroSlides: readonly HeroSlide[] = [
+export const heroSlides: readonly HeroSlide[] = cms.heroSlides ?? [
   {
     id: "road",
     tab: "Road",
@@ -138,7 +144,7 @@ export const heroSlides: readonly HeroSlide[] = [
  * MSRTC bus-stand boards already installed, counted from the client's installation photo records
  * ("Fabric Installation" Drive folder: 427 bus-stand folders in 35 district folders, 423 with photos).
  */
-export const msrtcReach = { stands: "420+", districts: "35" } as const;
+export const msrtcReach: { stands: string; districts: string } = cms.reach ?? { stands: "420+", districts: "35" };
 
 export type NetworkId = "msrtc" | "central-railway" | "western-railway" | "nmmt" | "nagpur-metro";
 export type Mode = "Bus" | "Train" | "Metro";
@@ -158,120 +164,127 @@ export type Network = {
   imageAlt: string;
   /** One lead picture and two supporting ones, for richer network panels. */
   gallery: readonly (readonly [image: ImageName, alt: string])[];
+  /** The picture behind its panel on Concept 2's homepage, when it is not `image`. */
+  face?: ImageName;
 };
 
-export const networks: readonly Network[] = [
-  {
-    id: "msrtc",
-    name: "MSRTC",
-    fullName: "Maharashtra State Road Transport Corporation",
-    mode: "Bus",
-    region: `Statewide · ${msrtcReach.districts} districts`,
-    headline: `Advertising boards at ${msrtcReach.stands} bus stands`,
-    blurb: `Our boards are already up at ${msrtcReach.stands} MSRTC bus stands in ${msrtcReach.districts} districts — at entrances, platforms and waiting areas — and on board MSRTC buses on routes across the state.`,
-    scale: [msrtcReach.stands, "bus stands"],
-    facts: [
-      ["Bus stands", `${msrtcReach.stands} in ${msrtcReach.districts} districts`],
-      ["On board", "Grab handles on all routes"],
-      ["Formats", "3 available · 6 coming soon"],
-    ],
-    image: "msrtc-kolhapur-cbs",
-    imageAlt: "Krish advertising boards across the bus shelter at Kolhapur central bus stand",
-    gallery: [
-      ["msrtc-parel-depot", "MSRTC buses at the Parel depot in Mumbai, with Krish boards along the building"],
-      ["msrtc-nagpur-ganeshpeth", "A Krish advertising board over the platform at Nagpur's Ganeshpeth bus stand"],
-      ["msrtc-mumbai-central-standee", "A Krish pillar board beside waiting passengers at Mumbai Central bus stand"],
-    ],
-  },
-  {
-    id: "central-railway",
-    name: "Central Railway",
-    fullName: "Central Railway — Mumbai suburban",
-    mode: "Train",
-    region: "Mumbai suburban",
-    headline: "AC and non-AC local train branding",
-    blurb: "Put your brand on Mumbai's local trains along the CSMT–Kalyan, Kasara and Karjat corridors — about 121 km of daily commuter traffic.",
-    scale: ["6", "local trains"],
-    facts: [
-      ["Trains", "5 non-AC locals · 1 AC local"],
-      ["Corridor", "CSMT–Kalyan, Kasara and Karjat (≈ 121 km)"],
-      ["AC local", "14–15 runs every day"],
-    ],
-    image: "cr-local-train",
-    imageAlt: "A Central Railway local train at a Mumbai platform",
-    gallery: [
-      ["csmt-train", "A local train at Mumbai CSMT"],
-      ["cr-below-window-wrap", "Below-window advertising wrap on a local train"],
-      ["cr-ac-interior", "Interior side panels and route-map branding in an AC local"],
-    ],
-  },
-  {
-    id: "western-railway",
-    name: "Western Railway",
-    fullName: "Western Railway — Mumbai to Surat",
-    mode: "Train",
-    region: "Mumbai – Surat",
-    headline: "Train wraps, in-train screens and station displays",
-    blurb: "Exterior train wraps, 960 screens inside local trains, and digital displays at ticket counters in 77 stations from Mumbai to Surat.",
-    scale: ["960", "in-train screens"],
-    facts: [
-      ["Train wraps", "15 non-AC locals"],
-      ["In-train screens", "960 (20 trains × 48 screens)"],
-      ["Station displays", "77 stations, Mumbai to Surat"],
-    ],
-    image: "ddis-ticket-counters",
-    imageAlt: "Digital advertising screens above Western Railway ticket counters",
-    gallery: [
-      ["wr-ac-local", "A Western Railway local train at a platform"],
-      ["real-in-train-lcd", "A 27-inch advertising screen inside a local train"],
-      ["real-ddis-counters", "Advertising screens above Western Railway ticket counters"],
-    ],
-  },
-  {
-    id: "nmmt",
-    name: "N.M.M.T.",
-    fullName: "Navi Mumbai Municipal Transport",
-    mode: "Bus",
-    region: "Navi Mumbai · Mumbai · Thane",
-    headline: "Bus exterior and interior branding",
-    blurb: "150 buses covering Navi Mumbai and key routes into Mumbai, Thane and Borivali — outside the bus and inside the journey.",
-    scale: ["150", "buses"],
-    facts: [
-      ["Fleet", "150 buses"],
-      ["Routes", "Navi Mumbai, Mumbai, Thane and Borivali"],
-      ["Inside the bus", "Grab handles, seat backs, window-top panels"],
-    ],
-    image: "nmmt-bus-exterior",
-    imageAlt: "An N.M.M.T. bus with a full exterior wrap",
-    gallery: [
-      ["real-nmmt-window-top", "Window-top advertising panels inside a bus"],
-      ["real-nmmt-wrap", "An N.M.M.T. bus with a full exterior wrap, parked at a depot"],
-      ["real-nmmt-seat-back", "Seat-back advertising inside an N.M.M.T. bus"],
-    ],
-  },
-  {
-    id: "nagpur-metro",
-    name: "Nagpur Metro",
-    fullName: "Nagpur Metro",
-    mode: "Metro",
-    region: "Nagpur",
-    headline: "Illuminated sign boards",
-    blurb: "829 backlit boards on platforms and concourses in 36 metro stations — about 37,350 sq ft of advertising area.",
-    scale: ["829", "illuminated boards"],
-    facts: [
-      ["Boards", "829 illuminated sign boards"],
-      ["Stations", "36 metro stations"],
-      ["Sizes", "8 × 6 ft (platform) · 8 × 5 ft (concourse)"],
-    ],
-    image: "nagpur-metro-platform",
-    imageAlt: "An illuminated advertising board on a Nagpur Metro platform",
-    gallery: [
-      ["nagpur-metro-platform", "An illuminated board on a Nagpur Metro platform"],
-      ["real-nagpur-platform", "Passengers in front of an illuminated board on a metro platform"],
-      ["real-nagpur-concourse", "An illuminated board in a metro concourse"],
-    ],
-  },
-] as const;
+export const networks: readonly Network[] =
+  cms.networks ??
+  ([
+    {
+      id: "msrtc",
+      name: "MSRTC",
+      fullName: "Maharashtra State Road Transport Corporation",
+      mode: "Bus",
+      region: `Statewide · ${msrtcReach.districts} districts`,
+      headline: `Advertising boards at ${msrtcReach.stands} bus stands`,
+      blurb: `Our boards are already up at ${msrtcReach.stands} MSRTC bus stands in ${msrtcReach.districts} districts — at entrances, platforms and waiting areas — and on board MSRTC buses on routes across the state.`,
+      scale: [msrtcReach.stands, "bus stands"],
+      facts: [
+        ["Bus stands", `${msrtcReach.stands} in ${msrtcReach.districts} districts`],
+        ["On board", "Grab handles on all routes"],
+        ["Formats", "3 available · 6 coming soon"],
+      ],
+      image: "msrtc-kolhapur-cbs",
+      imageAlt: "Krish advertising boards across the bus shelter at Kolhapur central bus stand",
+      face: "msrtc-parel-depot",
+      gallery: [
+        ["msrtc-parel-depot", "MSRTC buses at the Parel depot in Mumbai, with Krish boards along the building"],
+        ["msrtc-nagpur-ganeshpeth", "A Krish advertising board over the platform at Nagpur's Ganeshpeth bus stand"],
+        ["msrtc-mumbai-central-standee", "A Krish pillar board beside waiting passengers at Mumbai Central bus stand"],
+      ],
+    },
+    {
+      id: "central-railway",
+      name: "Central Railway",
+      fullName: "Central Railway — Mumbai suburban",
+      mode: "Train",
+      region: "Mumbai suburban",
+      headline: "AC and non-AC local train branding",
+      blurb: "Put your brand on Mumbai's local trains along the CSMT–Kalyan, Kasara and Karjat corridors — about 121 km of daily commuter traffic.",
+      scale: ["6", "local trains"],
+      facts: [
+        ["Trains", "5 non-AC locals · 1 AC local"],
+        ["Corridor", "CSMT–Kalyan, Kasara and Karjat (≈ 121 km)"],
+        ["AC local", "14–15 runs every day"],
+      ],
+      image: "cr-local-train",
+      imageAlt: "A Central Railway local train at a Mumbai platform",
+      face: "csmt-train",
+      gallery: [
+        ["csmt-train", "A local train at Mumbai CSMT"],
+        ["cr-below-window-wrap", "Below-window advertising wrap on a local train"],
+        ["cr-ac-interior", "Interior side panels and route-map branding in an AC local"],
+      ],
+    },
+    {
+      id: "western-railway",
+      name: "Western Railway",
+      fullName: "Western Railway — Mumbai to Surat",
+      mode: "Train",
+      region: "Mumbai – Surat",
+      headline: "Train wraps, in-train screens and station displays",
+      blurb: "Exterior train wraps, 960 screens inside local trains, and digital displays at ticket counters in 77 stations from Mumbai to Surat.",
+      scale: ["960", "in-train screens"],
+      facts: [
+        ["Train wraps", "15 non-AC locals"],
+        ["In-train screens", "960 (20 trains × 48 screens)"],
+        ["Station displays", "77 stations, Mumbai to Surat"],
+      ],
+      image: "ddis-ticket-counters",
+      imageAlt: "Digital advertising screens above Western Railway ticket counters",
+      face: "wr-ac-local",
+      gallery: [
+        ["wr-ac-local", "A Western Railway local train at a platform"],
+        ["real-in-train-lcd", "A 27-inch advertising screen inside a local train"],
+        ["real-ddis-counters", "Advertising screens above Western Railway ticket counters"],
+      ],
+    },
+    {
+      id: "nmmt",
+      name: "N.M.M.T.",
+      fullName: "Navi Mumbai Municipal Transport",
+      mode: "Bus",
+      region: "Navi Mumbai · Mumbai · Thane",
+      headline: "Bus exterior and interior branding",
+      blurb: "150 buses covering Navi Mumbai and key routes into Mumbai, Thane and Borivali — outside the bus and inside the journey.",
+      scale: ["150", "buses"],
+      facts: [
+        ["Fleet", "150 buses"],
+        ["Routes", "Navi Mumbai, Mumbai, Thane and Borivali"],
+        ["Inside the bus", "Grab handles, seat backs, window-top panels"],
+      ],
+      image: "nmmt-bus-exterior",
+      imageAlt: "An N.M.M.T. bus with a full exterior wrap",
+      gallery: [
+        ["real-nmmt-window-top", "Window-top advertising panels inside a bus"],
+        ["real-nmmt-wrap", "An N.M.M.T. bus with a full exterior wrap, parked at a depot"],
+        ["real-nmmt-seat-back", "Seat-back advertising inside an N.M.M.T. bus"],
+      ],
+    },
+    {
+      id: "nagpur-metro",
+      name: "Nagpur Metro",
+      fullName: "Nagpur Metro",
+      mode: "Metro",
+      region: "Nagpur",
+      headline: "Illuminated sign boards",
+      blurb: "829 backlit boards on platforms and concourses in 36 metro stations — about 37,350 sq ft of advertising area.",
+      scale: ["829", "illuminated boards"],
+      facts: [
+        ["Boards", "829 illuminated sign boards"],
+        ["Stations", "36 metro stations"],
+        ["Sizes", "8 × 6 ft (platform) · 8 × 5 ft (concourse)"],
+      ],
+      image: "nagpur-metro-platform",
+      imageAlt: "An illuminated advertising board on a Nagpur Metro platform",
+      gallery: [
+        ["nagpur-metro-platform", "An illuminated board on a Nagpur Metro platform"],
+        ["real-nagpur-platform", "Passengers in front of an illuminated board on a metro platform"],
+        ["real-nagpur-concourse", "An illuminated board in a metro concourse"],
+      ],
+    },
+  ] as const);
 
 export const networkById = (id: NetworkId) => networks.find((n) => n.id === id)!;
 
@@ -298,332 +311,334 @@ export type MediaFormat = {
   status: "available" | "coming-soon";
 };
 
-export const formats: readonly MediaFormat[] = [
-  /* MSRTC */
-  {
-    id: "msrtc-bus-stand-branding",
-    network: "msrtc",
-    name: "Bus-stand advertising boards",
-    short: "Bus-stand boards",
-    kind: "Static",
-    placement: "Station",
-    regions: ["statewide"],
-    summary: `Framed boards at entrances, platforms, pillars and waiting areas, already installed at ${msrtcReach.stands} MSRTC bus stands.`,
-    scale: `${msrtcReach.stands} bus stands`,
-    specs: [
-      ["Locations", `${msrtcReach.stands} bus stands, ${msrtcReach.districts} districts`],
-      ["Placements", "Entrances, platforms, pillars, waiting areas"],
-      ["Minimum booking", "500 sq ft at one station, 1 month"],
-    ],
-    image: "msrtc-kolhapur-waiting",
-    imageAlt: "A Krish advertising board above the passenger seating at Kolhapur central bus stand",
-    status: "available",
-  },
-  {
-    id: "msrtc-digital-led",
-    network: "msrtc",
-    name: "Digital LED hoardings at bus stands",
-    short: "Digital LED hoardings",
-    kind: "Digital",
-    placement: "Station",
-    regions: ["statewide"],
-    summary: "High-impact digital displays at prominent MSRTC bus stations, with flexible spot options.",
-    scale: "10-sec spots",
-    specs: [
-      ["Spot length", "10 seconds"],
-      ["File format", "MP4"],
-      ["Spots", "Multiple options to suit the campaign"],
-    ],
-    image: "real-led-hoarding",
-    imageAlt: "A digital LED hoarding at an MSRTC bus stand",
-    status: "available",
-  },
-  {
-    id: "msrtc-grab-handles",
-    network: "msrtc",
-    name: "Bus grab handles",
-    short: "Grab handles",
-    kind: "Static",
-    placement: "Interior",
-    regions: ["statewide"],
-    summary: "Direct engagement with daily passengers on MSRTC buses, on routes all across Maharashtra.",
-    scale: "12 per bus",
-    specs: [
-      ["Per bus", "12 handles"],
-      ["Minimum booking", "5 buses per depot"],
-      ["Routes", "All routes across Maharashtra"],
-    ],
-    image: "real-grab-handles",
-    imageAlt: "Branded grab handles inside an MSRTC bus",
-    status: "available",
-  },
-  /* Central Railway */
-  {
-    id: "cr-non-ac-wrap",
-    network: "central-railway",
-    name: "Non-AC local train wrap",
-    short: "Non-AC train wrap",
-    kind: "Wrap",
-    placement: "Exterior",
-    regions: ["mumbai"],
-    summary: "Below-window exterior branding that travels Mumbai's Central Railway suburban network all day.",
-    scale: "5 trains",
-    specs: [
-      ["Trains", "5 non-AC locals"],
-      ["Area", "Below-window exterior wrap"],
-      ["Booking", "Monthly"],
-    ],
-    image: "cr-local-train",
-    imageAlt: "A Central Railway local train at a Mumbai platform",
-    status: "available",
-  },
-  {
-    id: "cr-ac-local",
-    network: "central-railway",
-    name: "AC local: exterior and interior",
-    short: "AC local branding",
-    kind: "Wrap",
-    placement: "Exterior",
-    regions: ["mumbai"],
-    summary: "360° visibility on an AC local — full exterior wrap, interior side panels and route-map branding.",
-    scale: "≈ 121 km",
-    specs: [
-      ["Train", "AC local, 12 / 15 coaches"],
-      ["Route", "CSMT–Kalyan, Kasara, Karjat"],
-      ["Options", "Exterior, interior or both"],
-    ],
-    image: "cr-ac-exterior-wrap",
-    imageAlt: "Full exterior advertising wrap on an AC local train",
-    status: "available",
-  },
-  /* Western Railway */
-  {
-    id: "wr-non-ac-wrap",
-    network: "western-railway",
-    name: "Non-AC local train wrap",
-    short: "Non-AC train wrap",
-    kind: "Wrap",
-    placement: "Exterior",
-    regions: ["mumbai"],
-    summary: "Below-window exterior branding across Mumbai's busy Western suburban routes.",
-    scale: "15 trains",
-    specs: [
-      ["Trains", "15 non-AC locals"],
-      ["Area", "Below-window exterior wrap"],
-      ["Booking", "Monthly"],
-    ],
-    image: "wr-ac-local",
-    imageAlt: "A Western Railway local train at a platform",
-    status: "available",
-  },
-  {
-    id: "wr-in-train-screens",
-    network: "western-railway",
-    name: "Digital screens inside trains",
-    short: "In-train screens",
-    kind: "Digital",
-    placement: "Interior",
-    regions: ["mumbai"],
-    summary: "27-inch screens inside non-AC locals, playing 10-second spots to a seated, attentive audience.",
-    scale: "960 screens",
-    specs: [
-      ["Screens", "960 (20 trains × 48)"],
-      ["Screen", "27-inch LCD"],
-      ["Spot / loop", "10 seconds in a 6-minute loop"],
-    ],
-    image: "in-train-screen",
-    imageAlt: "A digital advertising screen inside a Mumbai local train",
-    status: "available",
-  },
-  {
-    id: "wr-station-displays",
-    network: "western-railway",
-    name: "Station digital displays (DDIS)",
-    short: "Station displays",
-    kind: "Digital",
-    placement: "Station",
-    regions: ["mumbai", "surat-corridor"],
-    summary: "32-inch displays at ticket counters across 77 Western Railway stations, from Mumbai to Surat.",
-    scale: "77 stations",
-    specs: [
-      ["Stations", "77, Mumbai to Surat"],
-      ["Screen", "32-inch LCD at UTS / PRS / UCP counters"],
-      ["Spot length", "10 seconds"],
-    ],
-    image: "ddis-ticket-counters",
-    imageAlt: "Digital displays above railway ticket counters",
-    status: "available",
-  },
-  /* N.M.M.T. */
-  {
-    id: "nmmt-exterior-wrap",
-    network: "nmmt",
-    name: "Bus exterior full wrap",
-    short: "Bus full wrap",
-    kind: "Wrap",
-    placement: "Exterior",
-    regions: ["navi-mumbai", "mumbai"],
-    summary: "A complete exterior wrap on N.M.M.T. buses across Navi Mumbai and key routes into the city.",
-    scale: "150 buses",
-    specs: [
-      ["Fleet", "150 buses"],
-      ["Minimum booking", "5 buses per depot"],
-      ["Routes", "Navi Mumbai, Mumbai, Thane, Borivali"],
-    ],
-    image: "nmmt-bus-exterior",
-    imageAlt: "An N.M.M.T. bus with a full exterior advertising wrap",
-    status: "available",
-  },
-  {
-    id: "nmmt-interior",
-    network: "nmmt",
-    name: "Bus interior branding",
-    short: "Bus interior",
-    kind: "Static",
-    placement: "Interior",
-    regions: ["navi-mumbai", "mumbai"],
-    summary: "Grab handles, seat backs and window-top panels that stay with passengers for the whole journey.",
-    scale: "3 touchpoints",
-    specs: [
-      ["Touchpoints", "Grab handles, seat backs, window top"],
-      ["Minimum booking", "5 buses per depot"],
-      ["Fleet", "150 buses"],
-    ],
-    image: "nmmt-seat-back",
-    imageAlt: "Seat-back advertising panels inside an N.M.M.T. bus",
-    status: "available",
-  },
-  /* Nagpur Metro */
-  {
-    id: "nagpur-platform-boards",
-    network: "nagpur-metro",
-    name: "Illuminated platform boards",
-    short: "Platform boards",
-    kind: "Static",
-    placement: "Station",
-    regions: ["nagpur"],
-    summary: "Backlit 8 × 6 ft boards on Nagpur Metro platforms, where passengers wait for every train.",
-    scale: "8 × 6 ft",
-    specs: [
-      ["Size", "8 × 6 ft (48 sq ft)"],
-      ["Station grades", "SP, A, B and C"],
-      ["Print", "Translit / eco-translit, backlit"],
-    ],
-    image: "nagpur-platform-boards",
-    imageAlt: "Illuminated advertising boards on a Nagpur Metro platform",
-    status: "available",
-  },
-  {
-    id: "nagpur-concourse-boards",
-    network: "nagpur-metro",
-    name: "Illuminated concourse boards",
-    short: "Concourse boards",
-    kind: "Static",
-    placement: "Station",
-    regions: ["nagpur"],
-    summary: "Backlit 8 × 5 ft boards in concourses, staircases and entry–exit areas of 36 metro stations.",
-    scale: "8 × 5 ft",
-    specs: [
-      ["Size", "8 × 5 ft (40 sq ft)"],
-      ["Network", "829 boards in 36 stations"],
-      ["Print", "Translit / eco-translit, backlit"],
-    ],
-    image: "nagpur-staircase",
-    imageAlt: "An illuminated advertising board in a Nagpur Metro concourse",
-    status: "available",
-  },
-  /* MSRTC — announced, not yet on sale */
-  {
-    id: "msrtc-hoardings",
-    network: "msrtc",
-    name: "Traditional hoardings",
-    short: "Hoardings",
-    kind: "Static",
-    placement: "Station",
-    regions: ["statewide"],
-    summary: "Large-format hoardings at MSRTC bus stations.",
-    scale: "Coming soon",
-    specs: [],
-    image: "hoarding",
-    imageAlt: "A large hoarding at a bus station",
-    status: "coming-soon",
-  },
-  {
-    id: "msrtc-glow-signs",
-    network: "msrtc",
-    name: "Glow sign boards",
-    short: "Glow signs",
-    kind: "Static",
-    placement: "Station",
-    regions: ["statewide"],
-    summary: "Backlit boards inside bus-station waiting areas.",
-    scale: "Coming soon",
-    specs: [],
-    image: "glow-sign",
-    imageAlt: "A glow sign board inside a bus station",
-    status: "coming-soon",
-  },
-  {
-    id: "msrtc-bus-wrap",
-    network: "msrtc",
-    name: "Bus full wrap",
-    short: "Bus full wrap",
-    kind: "Wrap",
-    placement: "Exterior",
-    regions: ["statewide"],
-    summary: "Full exterior wraps on MSRTC buses.",
-    scale: "Coming soon",
-    specs: [],
-    image: "bus-full-wrap",
-    imageAlt: "An MSRTC bus with a full exterior wrap",
-    status: "coming-soon",
-  },
-  {
-    id: "msrtc-electronic-media",
-    network: "msrtc",
-    name: "Electronic media",
-    short: "Electronic media",
-    kind: "Digital",
-    placement: "Station",
-    regions: ["statewide"],
-    summary: "Digital screens inside bus stations.",
-    scale: "Coming soon",
-    specs: [],
-    image: "electronic-media",
-    imageAlt: "A digital screen inside a bus station",
-    status: "coming-soon",
-  },
-  {
-    id: "msrtc-av-announcements",
-    network: "msrtc",
-    name: "Audio / visual announcement systems",
-    short: "AV announcements",
-    kind: "Digital",
-    placement: "Station",
-    regions: ["statewide"],
-    summary: "Sponsored announcement systems at bus terminals.",
-    scale: "Coming soon",
-    specs: [],
-    image: "av-announcement",
-    imageAlt: "A display totem at a bus terminus",
-    status: "coming-soon",
-  },
-  {
-    id: "msrtc-in-bus-led",
-    network: "msrtc",
-    name: "In-bus LED displays",
-    short: "In-bus LED",
-    kind: "Digital",
-    placement: "Interior",
-    regions: ["statewide"],
-    summary: "LED screens on board MSRTC buses.",
-    scale: "Coming soon",
-    specs: [],
-    image: "in-bus-led",
-    imageAlt: "An LED display inside a bus",
-    status: "coming-soon",
-  },
-] as const;
+export const formats: readonly MediaFormat[] =
+  cms.formats ??
+  ([
+    /* MSRTC */
+    {
+      id: "msrtc-bus-stand-branding",
+      network: "msrtc",
+      name: "Bus-stand advertising boards",
+      short: "Bus-stand boards",
+      kind: "Static",
+      placement: "Station",
+      regions: ["statewide"],
+      summary: `Framed boards at entrances, platforms, pillars and waiting areas, already installed at ${msrtcReach.stands} MSRTC bus stands.`,
+      scale: `${msrtcReach.stands} bus stands`,
+      specs: [
+        ["Locations", `${msrtcReach.stands} bus stands, ${msrtcReach.districts} districts`],
+        ["Placements", "Entrances, platforms, pillars, waiting areas"],
+        ["Minimum booking", "500 sq ft at one station, 1 month"],
+      ],
+      image: "msrtc-kolhapur-waiting",
+      imageAlt: "A Krish advertising board above the passenger seating at Kolhapur central bus stand",
+      status: "available",
+    },
+    {
+      id: "msrtc-digital-led",
+      network: "msrtc",
+      name: "Digital LED hoardings at bus stands",
+      short: "Digital LED hoardings",
+      kind: "Digital",
+      placement: "Station",
+      regions: ["statewide"],
+      summary: "High-impact digital displays at prominent MSRTC bus stations, with flexible spot options.",
+      scale: "10-sec spots",
+      specs: [
+        ["Spot length", "10 seconds"],
+        ["File format", "MP4"],
+        ["Spots", "Multiple options to suit the campaign"],
+      ],
+      image: "real-led-hoarding",
+      imageAlt: "A digital LED hoarding at an MSRTC bus stand",
+      status: "available",
+    },
+    {
+      id: "msrtc-grab-handles",
+      network: "msrtc",
+      name: "Bus grab handles",
+      short: "Grab handles",
+      kind: "Static",
+      placement: "Interior",
+      regions: ["statewide"],
+      summary: "Direct engagement with daily passengers on MSRTC buses, on routes all across Maharashtra.",
+      scale: "12 per bus",
+      specs: [
+        ["Per bus", "12 handles"],
+        ["Minimum booking", "5 buses per depot"],
+        ["Routes", "All routes across Maharashtra"],
+      ],
+      image: "real-grab-handles",
+      imageAlt: "Branded grab handles inside an MSRTC bus",
+      status: "available",
+    },
+    /* Central Railway */
+    {
+      id: "cr-non-ac-wrap",
+      network: "central-railway",
+      name: "Non-AC local train wrap",
+      short: "Non-AC train wrap",
+      kind: "Wrap",
+      placement: "Exterior",
+      regions: ["mumbai"],
+      summary: "Below-window exterior branding that travels Mumbai's Central Railway suburban network all day.",
+      scale: "5 trains",
+      specs: [
+        ["Trains", "5 non-AC locals"],
+        ["Area", "Below-window exterior wrap"],
+        ["Booking", "Monthly"],
+      ],
+      image: "cr-local-train",
+      imageAlt: "A Central Railway local train at a Mumbai platform",
+      status: "available",
+    },
+    {
+      id: "cr-ac-local",
+      network: "central-railway",
+      name: "AC local: exterior and interior",
+      short: "AC local branding",
+      kind: "Wrap",
+      placement: "Exterior",
+      regions: ["mumbai"],
+      summary: "360° visibility on an AC local — full exterior wrap, interior side panels and route-map branding.",
+      scale: "≈ 121 km",
+      specs: [
+        ["Train", "AC local, 12 / 15 coaches"],
+        ["Route", "CSMT–Kalyan, Kasara, Karjat"],
+        ["Options", "Exterior, interior or both"],
+      ],
+      image: "cr-ac-exterior-wrap",
+      imageAlt: "Full exterior advertising wrap on an AC local train",
+      status: "available",
+    },
+    /* Western Railway */
+    {
+      id: "wr-non-ac-wrap",
+      network: "western-railway",
+      name: "Non-AC local train wrap",
+      short: "Non-AC train wrap",
+      kind: "Wrap",
+      placement: "Exterior",
+      regions: ["mumbai"],
+      summary: "Below-window exterior branding across Mumbai's busy Western suburban routes.",
+      scale: "15 trains",
+      specs: [
+        ["Trains", "15 non-AC locals"],
+        ["Area", "Below-window exterior wrap"],
+        ["Booking", "Monthly"],
+      ],
+      image: "wr-ac-local",
+      imageAlt: "A Western Railway local train at a platform",
+      status: "available",
+    },
+    {
+      id: "wr-in-train-screens",
+      network: "western-railway",
+      name: "Digital screens inside trains",
+      short: "In-train screens",
+      kind: "Digital",
+      placement: "Interior",
+      regions: ["mumbai"],
+      summary: "27-inch screens inside non-AC locals, playing 10-second spots to a seated, attentive audience.",
+      scale: "960 screens",
+      specs: [
+        ["Screens", "960 (20 trains × 48)"],
+        ["Screen", "27-inch LCD"],
+        ["Spot / loop", "10 seconds in a 6-minute loop"],
+      ],
+      image: "in-train-screen",
+      imageAlt: "A digital advertising screen inside a Mumbai local train",
+      status: "available",
+    },
+    {
+      id: "wr-station-displays",
+      network: "western-railway",
+      name: "Station digital displays (DDIS)",
+      short: "Station displays",
+      kind: "Digital",
+      placement: "Station",
+      regions: ["mumbai", "surat-corridor"],
+      summary: "32-inch displays at ticket counters across 77 Western Railway stations, from Mumbai to Surat.",
+      scale: "77 stations",
+      specs: [
+        ["Stations", "77, Mumbai to Surat"],
+        ["Screen", "32-inch LCD at UTS / PRS / UCP counters"],
+        ["Spot length", "10 seconds"],
+      ],
+      image: "ddis-ticket-counters",
+      imageAlt: "Digital displays above railway ticket counters",
+      status: "available",
+    },
+    /* N.M.M.T. */
+    {
+      id: "nmmt-exterior-wrap",
+      network: "nmmt",
+      name: "Bus exterior full wrap",
+      short: "Bus full wrap",
+      kind: "Wrap",
+      placement: "Exterior",
+      regions: ["navi-mumbai", "mumbai"],
+      summary: "A complete exterior wrap on N.M.M.T. buses across Navi Mumbai and key routes into the city.",
+      scale: "150 buses",
+      specs: [
+        ["Fleet", "150 buses"],
+        ["Minimum booking", "5 buses per depot"],
+        ["Routes", "Navi Mumbai, Mumbai, Thane, Borivali"],
+      ],
+      image: "nmmt-bus-exterior",
+      imageAlt: "An N.M.M.T. bus with a full exterior advertising wrap",
+      status: "available",
+    },
+    {
+      id: "nmmt-interior",
+      network: "nmmt",
+      name: "Bus interior branding",
+      short: "Bus interior",
+      kind: "Static",
+      placement: "Interior",
+      regions: ["navi-mumbai", "mumbai"],
+      summary: "Grab handles, seat backs and window-top panels that stay with passengers for the whole journey.",
+      scale: "3 touchpoints",
+      specs: [
+        ["Touchpoints", "Grab handles, seat backs, window top"],
+        ["Minimum booking", "5 buses per depot"],
+        ["Fleet", "150 buses"],
+      ],
+      image: "nmmt-seat-back",
+      imageAlt: "Seat-back advertising panels inside an N.M.M.T. bus",
+      status: "available",
+    },
+    /* Nagpur Metro */
+    {
+      id: "nagpur-platform-boards",
+      network: "nagpur-metro",
+      name: "Illuminated platform boards",
+      short: "Platform boards",
+      kind: "Static",
+      placement: "Station",
+      regions: ["nagpur"],
+      summary: "Backlit 8 × 6 ft boards on Nagpur Metro platforms, where passengers wait for every train.",
+      scale: "8 × 6 ft",
+      specs: [
+        ["Size", "8 × 6 ft (48 sq ft)"],
+        ["Station grades", "SP, A, B and C"],
+        ["Print", "Translit / eco-translit, backlit"],
+      ],
+      image: "nagpur-platform-boards",
+      imageAlt: "Illuminated advertising boards on a Nagpur Metro platform",
+      status: "available",
+    },
+    {
+      id: "nagpur-concourse-boards",
+      network: "nagpur-metro",
+      name: "Illuminated concourse boards",
+      short: "Concourse boards",
+      kind: "Static",
+      placement: "Station",
+      regions: ["nagpur"],
+      summary: "Backlit 8 × 5 ft boards in concourses, staircases and entry–exit areas of 36 metro stations.",
+      scale: "8 × 5 ft",
+      specs: [
+        ["Size", "8 × 5 ft (40 sq ft)"],
+        ["Network", "829 boards in 36 stations"],
+        ["Print", "Translit / eco-translit, backlit"],
+      ],
+      image: "nagpur-staircase",
+      imageAlt: "An illuminated advertising board in a Nagpur Metro concourse",
+      status: "available",
+    },
+    /* MSRTC — announced, not yet on sale */
+    {
+      id: "msrtc-hoardings",
+      network: "msrtc",
+      name: "Traditional hoardings",
+      short: "Hoardings",
+      kind: "Static",
+      placement: "Station",
+      regions: ["statewide"],
+      summary: "Large-format hoardings at MSRTC bus stations.",
+      scale: "Coming soon",
+      specs: [],
+      image: "hoarding",
+      imageAlt: "A large hoarding at a bus station",
+      status: "coming-soon",
+    },
+    {
+      id: "msrtc-glow-signs",
+      network: "msrtc",
+      name: "Glow sign boards",
+      short: "Glow signs",
+      kind: "Static",
+      placement: "Station",
+      regions: ["statewide"],
+      summary: "Backlit boards inside bus-station waiting areas.",
+      scale: "Coming soon",
+      specs: [],
+      image: "glow-sign",
+      imageAlt: "A glow sign board inside a bus station",
+      status: "coming-soon",
+    },
+    {
+      id: "msrtc-bus-wrap",
+      network: "msrtc",
+      name: "Bus full wrap",
+      short: "Bus full wrap",
+      kind: "Wrap",
+      placement: "Exterior",
+      regions: ["statewide"],
+      summary: "Full exterior wraps on MSRTC buses.",
+      scale: "Coming soon",
+      specs: [],
+      image: "bus-full-wrap",
+      imageAlt: "An MSRTC bus with a full exterior wrap",
+      status: "coming-soon",
+    },
+    {
+      id: "msrtc-electronic-media",
+      network: "msrtc",
+      name: "Electronic media",
+      short: "Electronic media",
+      kind: "Digital",
+      placement: "Station",
+      regions: ["statewide"],
+      summary: "Digital screens inside bus stations.",
+      scale: "Coming soon",
+      specs: [],
+      image: "electronic-media",
+      imageAlt: "A digital screen inside a bus station",
+      status: "coming-soon",
+    },
+    {
+      id: "msrtc-av-announcements",
+      network: "msrtc",
+      name: "Audio / visual announcement systems",
+      short: "AV announcements",
+      kind: "Digital",
+      placement: "Station",
+      regions: ["statewide"],
+      summary: "Sponsored announcement systems at bus terminals.",
+      scale: "Coming soon",
+      specs: [],
+      image: "av-announcement",
+      imageAlt: "A display totem at a bus terminus",
+      status: "coming-soon",
+    },
+    {
+      id: "msrtc-in-bus-led",
+      network: "msrtc",
+      name: "In-bus LED displays",
+      short: "In-bus LED",
+      kind: "Digital",
+      placement: "Interior",
+      regions: ["statewide"],
+      summary: "LED screens on board MSRTC buses.",
+      scale: "Coming soon",
+      specs: [],
+      image: "in-bus-led",
+      imageAlt: "An LED display inside a bus",
+      status: "coming-soon",
+    },
+  ] as const);
 
 export const liveFormats = formats.filter((f) => f.status === "available");
 export const upcomingFormats = formats.filter((f) => f.status === "coming-soon");
@@ -631,39 +646,45 @@ export const formatsFor = (id: NetworkId) => formats.filter((f) => f.network ===
 
 /* ------------------------------------------------------------------ Numbers (inventory facts only) */
 
-export const stats = [
-  { value: msrtcReach.stands, label: "MSRTC bus stands", detail: `Boards installed in ${msrtcReach.districts} districts` },
-  { value: "21", label: "local trains to brand", detail: "Central and Western lines" },
-  { value: "960", label: "screens inside trains", detail: "Western Railway locals" },
-  { value: "77", label: "stations with digital displays", detail: "Mumbai to Surat" },
-  { value: "829", label: "illuminated metro boards", detail: "36 Nagpur Metro stations" },
-  { value: "150", label: "N.M.M.T. buses", detail: "Navi Mumbai, Mumbai, Thane" },
-] as const;
+type Card = { title: string; text: string };
+
+export const stats: readonly { value: string; label: string; detail: string }[] =
+  cms.stats ??
+  ([
+    { value: msrtcReach.stands, label: "MSRTC bus stands", detail: `Boards installed in ${msrtcReach.districts} districts` },
+    { value: "21", label: "local trains to brand", detail: "Central and Western lines" },
+    { value: "960", label: "screens inside trains", detail: "Western Railway locals" },
+    { value: "77", label: "stations with digital displays", detail: "Mumbai to Surat" },
+    { value: "829", label: "illuminated metro boards", detail: "36 Nagpur Metro stations" },
+    { value: "150", label: "N.M.M.T. buses", detail: "Navi Mumbai, Mumbai, Thane" },
+  ] as const);
 
 /* ------------------------------------------------------------------ Why Krish */
 
-export const strengths = [
-  {
-    title: "Authorised media access",
-    text: "Advertising media across major transit networks, handled by one team from the first call to the last day of the campaign.*",
-  },
-  {
-    title: "Road + rail",
-    text: "Bus stations, buses, local trains and metro stations planned together, so your budget follows the commuter rather than the contract.",
-  },
-  {
-    title: "Traditional + digital",
-    text: "Static boards, full wraps and digital screens in one media ecosystem — mix formats without juggling suppliers.",
-  },
-  {
-    title: "Statewide execution",
-    text: `Boards already installed at ${msrtcReach.stands} bus stands in ${msrtcReach.districts} districts, backed by KIPL's 90+ professionals on the ground.`,
-  },
-  {
-    title: "End-to-end capability",
-    text: "Planning, execution, monitoring and maintenance all sit with us, so one partner is accountable for the result.",
-  },
-] as const;
+export const strengths: readonly Card[] =
+  cms.strengths ??
+  ([
+    {
+      title: "Authorised media access",
+      text: "Advertising media across major transit networks, handled by one team from the first call to the last day of the campaign.*",
+    },
+    {
+      title: "Road + rail",
+      text: "Bus stations, buses, local trains and metro stations planned together, so your budget follows the commuter rather than the contract.",
+    },
+    {
+      title: "Traditional + digital",
+      text: "Static boards, full wraps and digital screens in one media ecosystem — mix formats without juggling suppliers.",
+    },
+    {
+      title: "Statewide execution",
+      text: `Boards already installed at ${msrtcReach.stands} bus stands in ${msrtcReach.districts} districts, backed by KIPL's 90+ professionals on the ground.`,
+    },
+    {
+      title: "End-to-end capability",
+      text: "Planning, execution, monitoring and maintenance all sit with us, so one partner is accountable for the result.",
+    },
+  ] as const);
 
 export const journey = [
   { title: "Awareness", text: "at transit points" },
@@ -672,38 +693,42 @@ export const journey = [
   { title: "Lasting recall", text: "in people's minds" },
 ] as const;
 
-export const process = [
-  {
-    title: "Share your brief",
-    text: "Tell us the markets, audience and dates you have in mind. A short call or a WhatsApp message is enough to start.",
-  },
-  {
-    title: "Get a media plan",
-    text: "We recommend networks, formats and locations, and send a customised quotation for your campaign.",
-  },
-  {
-    title: "Production and approvals",
-    text: "Artwork checks, printing, mounting and installation — plus the transport authority's approval of your creative.",
-  },
-  {
-    title: "Go live, stay visible",
-    text: "Your campaign goes up on schedule and our team monitors and maintains it until the last day.",
-  },
-] as const;
+export const process: readonly Card[] =
+  cms.process ??
+  ([
+    {
+      title: "Share your brief",
+      text: "Tell us the markets, audience and dates you have in mind. A short call or a WhatsApp message is enough to start.",
+    },
+    {
+      title: "Get a media plan",
+      text: "We recommend networks, formats and locations, and send a customised quotation for your campaign.",
+    },
+    {
+      title: "Production and approvals",
+      text: "Artwork checks, printing, mounting and installation — plus the transport authority's approval of your creative.",
+    },
+    {
+      title: "Go live, stay visible",
+      text: "Your campaign goes up on schedule and our team monitors and maintains it until the last day.",
+    },
+  ] as const);
 
-export const sectors = [
-  "FMCG",
-  "Banking and finance",
-  "Real estate",
-  "Education",
-  "Government and public sector",
-  "Regional and national brands",
-  "Media and advertising agencies",
-] as const;
+export const sectors: readonly string[] =
+  cms.sectors ??
+  ([
+    "FMCG",
+    "Banking and finance",
+    "Real estate",
+    "Education",
+    "Government and public sector",
+    "Regional and national brands",
+    "Media and advertising agencies",
+  ] as const);
 
 /* ------------------------------------------------------------------ About / divisions */
 
-export const about = {
+const baseAbout = {
   lead: "Krish Intratrade Pvt. Ltd. is a Maharashtra-based technology, infrastructure and media company, incorporated in 2012.",
   body: "For more than a decade KIPL has delivered large-scale projects for government and public-sector organisations. Krish Outdoor Media is its dedicated outdoor and transit advertising division, built on the same statewide execution capability.",
   facts: [
@@ -713,57 +738,64 @@ export const about = {
     ["Statewide", "Execution capability"],
   ],
 } as const;
+export const about = { ...baseAbout, ...cms.about };
 
-export const divisions = [
-  {
-    title: "Media and advertising",
-    items: ["Transit and outdoor media", "Digital out-of-home", "MSRTC, railway, bus and metro advertising"],
-    current: true,
-  },
-  { title: "Government technology", items: ["e-Challan systems", "Cyber forensic lab", "Aadhaar services"], current: false },
-  { title: "Digital infrastructure", items: ["Variable messaging systems", "IT and ICT infrastructure", "Digital systems"], current: false },
-  { title: "Statewide operations", items: ["Citizen facilitation centres", "Third-party audits", "Training and field support"], current: false },
-] as const;
+export const divisions: readonly { title: string; items: readonly string[]; current: boolean }[] =
+  cms.divisions ??
+  ([
+    {
+      title: "Media and advertising",
+      items: ["Transit and outdoor media", "Digital out-of-home", "MSRTC, railway, bus and metro advertising"],
+      current: true,
+    },
+    { title: "Government technology", items: ["e-Challan systems", "Cyber forensic lab", "Aadhaar services"], current: false },
+    { title: "Digital infrastructure", items: ["Variable messaging systems", "IT and ICT infrastructure", "Digital systems"], current: false },
+    { title: "Statewide operations", items: ["Citizen facilitation centres", "Third-party audits", "Training and field support"], current: false },
+  ] as const);
 
 /** Krish Intratrade's public-sector work, as stated in the client's presentation (slide 3). */
-export const publicWork = [
-  { value: "6,500+", label: "POS devices deployed for e-Challan" },
-  { value: "14", label: "Lok Adalats supported, assisting the recovery of more than ₹615 crore" },
-  { value: "35+", label: "people in the statewide support team" },
-] as const;
+export const publicWork: readonly { value: string; label: string }[] =
+  cms.publicWork ??
+  ([
+    { value: "6,500+", label: "POS devices deployed for e-Challan" },
+    { value: "14", label: "Lok Adalats supported, assisting the recovery of more than ₹615 crore" },
+    { value: "35+", label: "people in the statewide support team" },
+  ] as const);
 
 /* ------------------------------------------------------------------ FAQ (no prices, by design) */
 
-export const faqs = [
-  {
-    q: "Which advertising media do you offer?",
-    a: "Transit and outdoor media on five networks: MSRTC bus stations and buses across Maharashtra, Central Railway and Western Railway local trains and stations, N.M.M.T. buses in Navi Mumbai, and illuminated boards in Nagpur Metro stations. Formats include signboards, train and bus wraps, interior branding and digital screens.",
-  },
-  {
-    q: "Where is your media located?",
-    a: `MSRTC boards are installed at ${msrtcReach.stands} bus stands in ${msrtcReach.districts} districts, from Mumbai and Pune to Nagpur and Kolhapur. Central Railway branding runs on the CSMT–Kalyan, Kasara and Karjat corridors. Western Railway media covers Mumbai's western suburbs, with station displays in 77 stations up to Surat. N.M.M.T. buses serve Navi Mumbai, Mumbai, Thane and Borivali, and our metro boards are in 36 Nagpur Metro stations.`,
-  },
-  {
-    q: "How is pricing worked out?",
-    a: "Rates depend on the network, the format, the location category, how long you book and how many units you take. Share your brief and our sales team will send a quotation built for your campaign.",
-  },
-  {
-    q: "What is the minimum booking?",
-    a: "Most media is booked for a minimum of one month, subject to availability. Some formats also have a minimum quantity — for example 500 sq ft at a single bus station, or five buses per depot for bus branding.",
-  },
-  {
-    q: "What do you need from us for the creative?",
-    a: "Approved artwork in the size and format of the media you book. Digital screens run 10-second spots supplied as MP4 files. We share an exact specification sheet with every quotation.",
-  },
-  {
-    q: "Do you handle printing and installation?",
-    a: "Yes. Printing, mounting and installation are arranged by our team and quoted alongside the media, and we monitor and maintain the display for the length of the campaign.",
-  },
-  {
-    q: "Does my advertisement need approval?",
-    a: "Yes. All advertisements are subject to the guidelines and permissions of the respective transport authority. We guide you through that approval before the campaign goes live.",
-  },
-] as const;
+export const faqs: readonly { q: string; a: string }[] =
+  cms.faqs ??
+  ([
+    {
+      q: "Which advertising media do you offer?",
+      a: "Transit and outdoor media on five networks: MSRTC bus stations and buses across Maharashtra, Central Railway and Western Railway local trains and stations, N.M.M.T. buses in Navi Mumbai, and illuminated boards in Nagpur Metro stations. Formats include signboards, train and bus wraps, interior branding and digital screens.",
+    },
+    {
+      q: "Where is your media located?",
+      a: `MSRTC boards are installed at ${msrtcReach.stands} bus stands in ${msrtcReach.districts} districts, from Mumbai and Pune to Nagpur and Kolhapur. Central Railway branding runs on the CSMT–Kalyan, Kasara and Karjat corridors. Western Railway media covers Mumbai's western suburbs, with station displays in 77 stations up to Surat. N.M.M.T. buses serve Navi Mumbai, Mumbai, Thane and Borivali, and our metro boards are in 36 Nagpur Metro stations.`,
+    },
+    {
+      q: "How is pricing worked out?",
+      a: "Rates depend on the network, the format, the location category, how long you book and how many units you take. Share your brief and our sales team will send a quotation built for your campaign.",
+    },
+    {
+      q: "What is the minimum booking?",
+      a: "Most media is booked for a minimum of one month, subject to availability. Some formats also have a minimum quantity — for example 500 sq ft at a single bus station, or five buses per depot for bus branding.",
+    },
+    {
+      q: "What do you need from us for the creative?",
+      a: "Approved artwork in the size and format of the media you book. Digital screens run 10-second spots supplied as MP4 files. We share an exact specification sheet with every quotation.",
+    },
+    {
+      q: "Do you handle printing and installation?",
+      a: "Yes. Printing, mounting and installation are arranged by our team and quoted alongside the media, and we monitor and maintain the display for the length of the campaign.",
+    },
+    {
+      q: "Does my advertisement need approval?",
+      a: "Yes. All advertisements are subject to the guidelines and permissions of the respective transport authority. We guide you through that approval before the campaign goes live.",
+    },
+  ] as const);
 
 /* ------------------------------------------------------------------ Coverage map */
 
@@ -780,7 +812,7 @@ export type City = {
   major?: boolean;
 };
 
-export const cities: readonly City[] = [
+const baseCities: readonly City[] = [
   {
     id: "mumbai",
     name: "Mumbai",
@@ -828,8 +860,10 @@ export const cities: readonly City[] = [
   { id: "dharashiv", name: "Dharashiv", lon: 76.04, lat: 18.19, networks: ["msrtc"], label: "right" },
   { id: "sindhudurg", name: "Kudal", lon: 73.68, lat: 16.03, networks: ["msrtc"], label: "right" },
 ] as const;
+/** Towns from the CMS. Where a name goes on phones is a matter of layout, so that stays here. */
+export const cities: readonly City[] = cms.cities?.map((c) => ({ ...c, labelPhone: baseCities.find((b) => b.id === c.id)?.labelPhone })) ?? baseCities;
 
-export const coverage: readonly { network: NetworkId; where: string }[] = [
+export const coverage: readonly { network: NetworkId; where: string }[] = cms.coverage ?? [
   { network: "msrtc", where: `${msrtcReach.stands} bus stands in ${msrtcReach.districts} districts, across all of Maharashtra` },
   { network: "central-railway", where: "Mumbai CSMT to Kalyan, Kasara and Karjat" },
   { network: "western-railway", where: "Mumbai's western suburbs, and 77 stations up to Surat" },
@@ -843,7 +877,7 @@ export const coverage: readonly { network: NetworkId; where: string }[] = [
  * "On the ground" pictures. MSRTC entries are real installation photos (with the bus stand in `network`);
  * the other networks still use representative visuals from the client's deck.
  */
-export const gallery: readonly { image: ImageName; alt: string; format: string; network: string }[] = [
+export const gallery: readonly { image: ImageName; alt: string; format: string; network: string }[] = cms.gallery ?? [
   {
     image: "msrtc-vasai-navghar",
     alt: "A long Krish advertising board along the bus shelter at Vasai Navghar bus stand",
@@ -880,7 +914,7 @@ export const gallery: readonly { image: ImageName; alt: string; format: string; 
 ];
 
 /** More real bus-stand photos, one per city, for the MSRTC showcase strip. */
-export const installations: readonly { image: ImageName; alt: string; city: string; stand: string }[] = [
+export const installations: readonly { image: ImageName; alt: string; city: string; stand: string }[] = cms.installations ?? [
   { image: "msrtc-nanded-gate", alt: "A Krish board over the entrance gate of Nanded central bus stand", city: "Nanded", stand: "Central bus stand" },
   { image: "msrtc-thane-khopat", alt: "A Krish board under the canopy at Khopat bus stand, Thane", city: "Thane", stand: "Khopat" },
   { image: "msrtc-wardha", alt: "A Krish advertising board on a wall at Wardha bus stand", city: "Wardha", stand: "Wardha bus stand" },
@@ -891,7 +925,7 @@ export const installations: readonly { image: ImageName; alt: string; city: stri
 
 /* ------------------------------------------------------------------ About page */
 
-export const aboutPage = {
+const baseAboutPage = {
   lead: "Krish Intratrade Pvt. Ltd. is a Maharashtra-based technology, infrastructure and media company. Krish Outdoor Media is its outdoor and transit advertising division.",
   story: [
     "KIPL was incorporated in 2012. For more than a decade it has delivered large-scale projects for government and public-sector organisations across Maharashtra: work that needs careful planning, reliable execution and people on the ground in every district.",
@@ -921,12 +955,13 @@ export const aboutPage = {
   ],
   pillars: ["Technology", "Infrastructure", "Digital solutions", "Operational excellence"],
 } as const;
+export const aboutPage = { ...baseAboutPage, ...cms.aboutPage };
 
 /* ------------------------------------------------------------------ Team page
    Leadership names, photographs and designations are not in the client's material yet,
    so the profiles below are clearly marked placeholders.                              */
 
-export const teamPage = {
+const baseTeamPage = {
   lead: "More than 90 professionals across Maharashtra plan, install, monitor and maintain the media your brand runs on.",
   facts: [
     ["90+", "Dedicated professionals"],
@@ -959,6 +994,7 @@ export const teamPage = {
   careers: "We are growing with Maharashtra's transit networks. If you would like to work with us, write to us with a little about yourself.",
   note: "Leadership profiles are placeholders. Names, photographs and designations will come from Krish Intratrade.",
 } as const;
+export const teamPage = { ...baseTeamPage, ...cms.teamPage };
 
 /* ------------------------------------------------------------------ People (Concept 2)
    The client has not sent names, photographs or profiles yet. Roles and descriptions below are drafts.
@@ -1110,10 +1146,14 @@ const members: readonly Person[] = [
   },
 ];
 
-export const leadership = leaders.map(orSample);
-export const teamMembers = members.map(orSample);
+export const leadership = cms.leadership ?? leaders.map(orSample);
+export const teamMembers = cms.teamMembers ?? members.map(orSample);
 
-export const peopleNote = `${showSamples ? "Sample profiles, for design review. " : ""}Names, photographs, designations and experience will come from Krish Intratrade.`;
+/** Empty once the real people are in the CMS. */
+export const peopleNote =
+  cms.leadership && cms.teamMembers
+    ? ""
+    : `${showSamples ? "Sample profiles, for design review. " : ""}Names, photographs, designations and experience will come from Krish Intratrade.`;
 
 /* ------------------------------------------------------------------ Team activities
    The client wants to show events, celebrations and team building. Photos and captions have not
@@ -1132,56 +1172,66 @@ export type LifeCategory = {
   title: string;
   text: string;
   icon: IconName;
+  /** Without one, the first photograph of the first event is used. */
+  cover?: ImageName;
   events: readonly LifeEvent[];
   /** AI-generated pictures, shown while `showSamples` is on and there are no events. `more` fills the small frames. */
   sample?: { cover: ImageName; more: ImageName };
 };
 
+const lifeItems: readonly LifeCategory[] = [
+  {
+    slug: "corporate-events",
+    title: "Corporate events",
+    text: "Company meets, launches and milestones.",
+    icon: "megaphone",
+    sample: { cover: "sample-corporate-events", more: "sample-corporate-events" },
+    events: [],
+  },
+  {
+    slug: "celebrations",
+    title: "Celebrations",
+    text: "Festivals and special days at our offices.",
+    icon: "calendar",
+    sample: { cover: "sample-celebrations", more: "sample-celebrations-rangoli" },
+    events: [],
+  },
+  {
+    slug: "employee-engagement",
+    title: "Employee engagement",
+    text: "Activities that bring our teams together.",
+    icon: "users",
+    sample: { cover: "sample-employee-engagement", more: "sample-employee-engagement" },
+    events: [],
+  },
+  {
+    slug: "team-building",
+    title: "Team building",
+    text: "Outings and days away from the desk.",
+    icon: "route",
+    sample: { cover: "sample-team-building", more: "sample-team-building" },
+    events: [],
+  },
+];
+
 export const teamLife = {
-  lead: "The people behind the boards: how we celebrate, learn and work together.",
-  items: [
-    {
-      slug: "corporate-events",
-      title: "Corporate events",
-      text: "Company meets, launches and milestones.",
-      icon: "megaphone",
-      sample: { cover: "sample-corporate-events", more: "sample-corporate-events" },
-      events: [],
-    },
-    {
-      slug: "celebrations",
-      title: "Celebrations",
-      text: "Festivals and special days at our offices.",
-      icon: "calendar",
-      sample: { cover: "sample-celebrations", more: "sample-celebrations-rangoli" },
-      events: [],
-    },
-    {
-      slug: "employee-engagement",
-      title: "Employee engagement",
-      text: "Activities that bring our teams together.",
-      icon: "users",
-      sample: { cover: "sample-employee-engagement", more: "sample-employee-engagement" },
-      events: [],
-    },
-    {
-      slug: "team-building",
-      title: "Team building",
-      text: "Outings and days away from the desk.",
-      icon: "route",
-      sample: { cover: "sample-team-building", more: "sample-team-building" },
-      events: [],
-    },
-  ] as readonly LifeCategory[],
+  lead: cms.lifeLead ?? "The people behind the boards: how we celebrate, learn and work together.",
+  items: (cms.lifeCategories ?? lifeItems).map((c): LifeCategory => ({
+    ...c,
+    sample: lifeItems.find((x) => x.slug === c.slug)?.sample,
+    events: cms.lifeEvents(c.slug),
+  })),
   note: `${showSamples ? "Sample images, for design review" : "Illustrations"}. Photographs, videos, dates and descriptions will come from Krish Intratrade.`,
 };
+/** True once every section has a cover or an event of its own; the note about samples is then left out. */
+export const lifeIsReal = teamLife.items.every((c) => c.cover || c.events.length > 0);
 
 /* ------------------------------------------------------------------ Testimonials
    Never write these ourselves. Add an entry only when the client has sent the real words
    and the person quoted has agreed to be named; the placeholders then disappear.         */
 
-export type Testimonial = { quote: string; name: string; role: string; company: string; avatar?: AvatarLook };
-const clientTestimonials: readonly Testimonial[] = [];
+export type Testimonial = { quote: string; name: string; role: string; company: string; photo?: ImageName; avatar?: AvatarLook };
+const clientTestimonials: readonly Testimonial[] = cms.testimonials ?? [];
 
 /** Invented, for design review only. */
 const sampleTestimonials: readonly Testimonial[] = [
@@ -1247,7 +1297,7 @@ export type CaseStudy = {
   sample?: boolean;
 };
 
-const realCases: readonly CaseStudy[] = [
+const realCases: readonly CaseStudy[] = cms.cases ?? [
   {
     slug: "msrtc-bus-stands",
     title: `Boards at ${msrtcReach.stands} bus stands`,
@@ -1724,7 +1774,9 @@ const sampleCases: readonly CaseStudy[] = [
   },
 ];
 
-export const cases: readonly CaseStudy[] = showSamples ? [...realCases, ...sampleCases] : realCases;
+/** The samples leave as soon as there is a second real one. They also need their network to exist. */
+export const cases: readonly CaseStudy[] =
+  showSamples && realCases.length < 2 ? [...realCases, ...sampleCases.filter((c) => networks.some((n) => n.id === c.network))] : realCases;
 
 export const caseSlots: readonly { title: string; image: ImageName; imageAlt: string; focus: string }[] = [
   { title: "Train campaign", image: "tile-train-wrap", imageAlt: "A Mumbai local train at a platform", focus: "50% 40%" },
@@ -1738,8 +1790,8 @@ export const caseNeeds = "Brand name with permission, campaign dates, locations,
    The client has not sent vacancies, staff photographs, quotes, benefits, job levels or hiring steps yet.
    Everything marked "sample" or "placeholder" below is also marked on the page. Replace it, never just unmark it. */
 
-/** The five teams are the ones on the Team page; a vacancy belongs to one of them. */
-export type TeamName = (typeof teamPage.functions)[number]["title"];
+/** One of the teams on the Team page; a vacancy belongs to one of them. */
+export type TeamName = string;
 
 export const jobPlaces = ["Chh. Sambhajinagar", "Mumbai", "On the ground, statewide"] as const;
 
@@ -1757,7 +1809,7 @@ export type Job = {
   sample?: boolean;
 };
 
-export const jobs: readonly Job[] = [
+export const jobs: readonly Job[] = cms.jobs ?? [
   { id: "sales", title: "Client servicing role", team: "Sales and client servicing", place: "Mumbai", sample: true },
   { id: "planning", title: "Media planning role", team: "Media planning", place: "Mumbai", sample: true },
   { id: "production", title: "Production role", team: "Production and installation", place: "Chh. Sambhajinagar", sample: true },
@@ -1767,7 +1819,7 @@ export const jobs: readonly Job[] = [
 
 /** Employees' own words. Add one only when the person has written it and agreed to be shown. */
 export type EmployeeStory = { quote: string; name: string; role: string; photo?: ImageName; avatar?: AvatarLook };
-const realStories: readonly EmployeeStory[] = [];
+const realStories: readonly EmployeeStory[] = cms.employeeStories ?? [];
 
 /** Invented, for design review only. */
 const sampleStories: readonly EmployeeStory[] = [
@@ -1797,7 +1849,7 @@ export const storySlots = ["Someone from sales or planning", "Someone from produ
 
 type WallTile = { image: ImageName } | { value: string; label: string };
 
-export const careersPage = {
+const baseCareersPage = {
   lead: "Help brands reach people at Maharashtra's bus stands, on its trains and in its metro stations.",
   /** The moving wall in the hero: real installation photographs and confirmed numbers. */
   wall: [
@@ -1834,7 +1886,7 @@ export const careersPage = {
     { title: "Pay and leave", icon: "calendar" },
     { title: "Health and safety", icon: "shield" },
     { title: "Recognition", icon: "users" },
-  ] satisfies { title: string; icon: IconName }[],
+  ] as { title: string; text?: string; icon: IconName }[],
   hiring: [
     { title: "Apply", text: "Send the form on this page with your CV.", icon: "send" },
     { title: "First call", text: "A short talk about you and the role.", icon: "phone" },
@@ -1852,13 +1904,22 @@ export const careersPage = {
     { q: "Do you offer internships?" },
   ] as { q: string; a?: string }[],
 } as const;
+const answered = cms.careersFaqs;
+export const careersPage = {
+  ...baseCareersPage,
+  /** Set in the CMS once the levels, benefits and hiring steps are final. */
+  confirmed: false,
+  ...cms.careersPage,
+  // questions without an answer stay until the CMS has them, but only while we are still collecting content
+  faqs: answered ? [...answered, ...(showSamples ? baseCareersPage.faqs.filter((f) => !f.a && !answered.some((x) => x.q === f.q)) : [])] : baseCareersPage.faqs,
+};
 
 /** Opens an email about a job. The client still has to confirm which inbox should receive applications. */
-export const careersMail = `mailto:${company.email}?subject=${encodeURIComponent("Careers at Krish Outdoor Media")}`;
+export const careersMail = `mailto:${company.careersEmail ?? company.email}?subject=${encodeURIComponent("Careers at Krish Outdoor Media")}`;
 
 /* ------------------------------------------------------------------ Contact page */
 
-export const contactPage = {
+const baseContactPage = {
   lead: "Tell us where you want to be seen. Our sales team will reply with media options and a quotation built for your campaign.",
   next: [
     { title: "We review your brief", text: "Our sales team reads every enquiry, and may call you to understand the campaign better." },
@@ -1866,9 +1927,10 @@ export const contactPage = {
     { title: "You receive a quotation", text: "A customised quotation covering media, production and timelines for your campaign." },
   ],
 } as const;
+export const contactPage = { ...baseContactPage, ...cms.contactPage };
 
 /** Directions link for an office (opens Google Maps with the address). */
 export const directionsLink = (lines: readonly string[]) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lines.join(", "))}`;
 
 /** The questions most useful on the contact page: pricing, minimum booking, creative. */
-export const contactFaqs = faqs.slice(2, 5);
+export const contactFaqs = cms.contactFaqs ?? faqs.slice(2, 5);

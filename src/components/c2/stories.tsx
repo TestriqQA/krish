@@ -3,6 +3,7 @@ import {
   caseSlots,
   cases,
   networkById,
+  lifeIsReal,
   teamLife,
   testimonialSlots,
   testimonials,
@@ -212,7 +213,7 @@ export function TeamLife() {
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-note text-white/60">{teamLife.note}</p>
+        {!lifeIsReal && <p className="mt-6 text-note text-white/60">{teamLife.note}</p>}
       </div>
     </section>
   );

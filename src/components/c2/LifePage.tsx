@@ -101,8 +101,8 @@ function EmptyEvent({ category: c }: { category: LifeCategory }) {
         </ul>
       ) : (
         <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {[undefined, ...LIFE_CROPS[c.slug]].map((crop, i) => (
-            <li key={i} className={cx("relative aspect-[4/3] overflow-clip rounded-3xl", i === 0 && "col-span-2 row-span-2")}>
+          {[undefined, ...(LIFE_CROPS[c.slug] ?? [])].map((crop, i) => (
+            <li key={i} className={cx("relative aspect-[4/3] overflow-clip rounded-3xl bg-brand-900", i === 0 && "col-span-2 row-span-2")}>
               <LifeArt slug={c.slug} crop={crop} label={i === 0 ? `Illustration: ${c.title.toLowerCase()}` : undefined} />
               {i === 2 && <PlayMark />}
             </li>
@@ -124,12 +124,14 @@ const PlayMark = () => (
   </span>
 );
 
-/** The cover of a category: the first photograph (or video picture) of its first event, once there is one. */
+/** The cover of a category: its own picture, or the first photograph (or video picture) of its first event, once there is one. */
 export function LifeCover({ category: c, className }: { category: LifeCategory; className?: string }) {
-  const cover = c.events
-    .flatMap((e) => e.media)
-    .map((m) => (m.type === "photo" ? m.image : m.poster))
-    .find(Boolean);
+  const cover =
+    c.cover ??
+    c.events
+      .flatMap((e) => e.media)
+      .map((m) => (m.type === "photo" ? m.image : m.poster))
+      .find(Boolean);
   if (!cover && showSamples && c.sample) {
     return (
       <div className={cx("overflow-hidden bg-brand-900", className)}>
@@ -139,7 +141,7 @@ export function LifeCover({ category: c, className }: { category: LifeCategory; 
   }
   if (!cover) {
     return (
-      <div className={cx("relative overflow-hidden", className)}>
+      <div className={cx("relative overflow-hidden bg-brand-900", className)}>
         <LifeArt slug={c.slug} className="transition-transform duration-700 ease-out-expo group-hover:scale-105" />
       </div>
     );

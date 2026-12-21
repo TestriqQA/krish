@@ -243,7 +243,7 @@ export function NetworkSection() {
 const FEATURED = ["wr-in-train-screens", "nmmt-exterior-wrap", "msrtc-bus-stand-branding", "nagpur-platform-boards", "wr-station-displays", "cr-non-ac-wrap"];
 
 export function Formats() {
-  const featured = FEATURED.map((id) => formats.find((f) => f.id === id)!);
+  const featured = FEATURED.flatMap((id) => formats.find((f) => f.id === id) ?? []);
   return (
     <section id="formats" className="bg-white">
       <div className="wrap py-20 lg:py-28">
@@ -381,7 +381,8 @@ export function Coverage() {
 
 /* ------------------------------------------------------------------ 05 On the ground */
 
-function GalleryFigure({ item, className, height }: { item: (typeof gallery)[number]; className: string; height: string }) {
+function GalleryFigure({ item, className, height }: { item?: (typeof gallery)[number]; className: string; height: string }) {
+  if (!item) return null;
   return (
     <figure className={cx("reveal group", className)}>
       <div className={cx("overflow-hidden rounded-[4px] bg-ink-100", height)}>

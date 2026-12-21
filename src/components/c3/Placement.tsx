@@ -75,7 +75,7 @@ export function Placement() {
             <ol className="divide-y divide-ink-100 lg:col-span-5">
               {scene.spots.map((s, i) => {
                 const on = i === active;
-                const format = formats.find((f) => f.id === s.formatId)!;
+                const format = formats.find((f) => f.id === s.formatId);
                 return (
                   <li key={s.title} className={cx("transition-colors", on && "bg-brand-50/60")}>
                     <button type="button" onClick={() => setActive(i)} aria-expanded={on} className="flex w-full items-start gap-4 px-5 py-4 text-left sm:px-7">
@@ -96,9 +96,7 @@ export function Placement() {
                     {on && (
                       <div className="rise px-5 pb-5 pl-16 sm:px-7 sm:pl-[4.5rem]">
                         <p className="text-[0.94rem] leading-relaxed text-ink-700">{s.text}</p>
-                        <div className="mt-4 flex max-w-[15rem]">
-                          <PlanToggle format={format} />
-                        </div>
+                        <div className="mt-4 flex max-w-[15rem]">{format && <PlanToggle format={format} />}</div>
                       </div>
                     )}
                   </li>

@@ -287,7 +287,7 @@ export function TeamPage() {
           <div className="mt-10">
             <TeamCards />
           </div>
-          <p className="mt-8 text-center text-note text-white/60">{peopleNote}</p>
+          {peopleNote && <p className="mt-8 text-center text-note text-white/60">{peopleNote}</p>}
         </div>
       </section>
 

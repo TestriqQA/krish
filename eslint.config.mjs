@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // the CMS is a project of its own
+    "studio/**",
   ]),
 ]);
 
