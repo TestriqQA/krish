@@ -421,7 +421,7 @@ select.field {
   .orbit-icon {
     animation-name: orbit-icon;
   }
-  .orbit-paused * {
+  .orbit:hover * {
     animation-play-state: paused;
   }
 }
@@ -556,12 +556,94 @@ select.field {
   .wall-column:nth-child(even) {
     animation-direction: reverse;
   }
-  .wall-paused .wall-column {
+  .wall-box:hover .wall-column {
     animation-play-state: paused;
   }
 }
 @keyframes wall-drift {
   to {
     transform: translateY(-50%);
+  }
+}
+
+/* ------------------------------------------------------------------ Hero slider (Concept 2)
+   The line under the chosen slide fills up; when it is full, the next slide comes in. Pointing at the text,
+   dragging or using the keyboard inside the banner stops the line, and so the slider. Without motion nothing moves by itself. */
+/* The picture fades out where the text stands: downwards on phones, to the left on wide screens. */
+.slide-frame {
+  mask: linear-gradient(#000 45%, transparent);
+}
+@media (min-width: 64rem) {
+  .slide-frame {
+    mask: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.55) 30%, #000 62%);
+  }
+}
+.slide-line {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .slide-line {
+    animation: slide-line 4.5s linear both;
+  }
+  .hero-dragging .slide-line,
+  .hero-slider:has(:focus-visible) .slide-line {
+    animation-play-state: paused;
+  }
+  .slide-picture {
+    transition: transform 6s linear;
+  }
+  .slide-on .slide-picture {
+    transform: scale(1.06);
+  }
+}
+@media (hover: hover) {
+  .hero-slider:has(.hero-hold:hover) .slide-line {
+    animation-play-state: paused;
+  }
+}
+@keyframes slide-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ------------------------------------------------------------------ Placement drawings on dark (Concept 2) */
+.placement-dark {
+  --pl-line: #7a6594;
+  --pl-glass: #2b1941;
+  --pl-ink: #0b0512;
+  --pl-paper: #1c1030;
+  --pl-active: var(--color-gold-400);
+  --pl-wave: var(--color-brand-500);
+  --pl-zone: #4b2d6a;
+  --pl-zone-line: #a481c6;
+  --pl-marker-line: #120a1c;
+  --pl-roof: #5b3f7a;
+  --pl-counter: #35204e;
+  --pl-font: inherit;
+}
+
+/* ------------------------------------------------------------------ Flip cards (Concept 2, Team page) */
+.flip {
+  perspective: 1400px;
+}
+.flip-inner {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+.flip-inner > * {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+}
+.flip-back,
+.flip-on .flip-inner {
+  transform: rotateY(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner {
+    transition: none;
   }
 }

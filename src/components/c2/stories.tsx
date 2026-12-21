@@ -1,7 +1,8 @@
-import { caseNeeds, caseSlots, cases, networkById, teamLife, testimonialSlots, testimonials, type CaseStudy } from "@/content/site";
+import { caseNeeds, caseSlots, cases, networkById, teamLife, testimonialSlots, testimonials, type CaseStudy, type LifeCategory } from "@/content/site";
 import { asset, cx, pageHref } from "@/lib/site";
 import { Icon, type IconName } from "@/components/shared/Icon";
 import { Img } from "@/components/shared/Img";
+import { LifeCover } from "./LifePage";
 import { PlaceholderTag } from "./PlaceholderTag";
 import { SectionHead } from "./sections";
 
@@ -21,6 +22,7 @@ export function PhotoSlot({ icon, className }: { icon: IconName; className?: str
 
 /* ------------------------------------------------------------------ Case studies */
 
+export const lifeHref = (c: LifeCategory) => asset(`/concept-2/life/${c.slug}/`);
 export const caseHref = (c: CaseStudy) => asset(`/concept-2/case-studies/${c.slug}/`);
 
 export function CaseGrid() {
@@ -144,14 +146,24 @@ export function TeamLife() {
         >
           {teamLife.lead}
         </SectionHead>
-        <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:mt-14 lg:grid-cols-12">
-          {teamLife.items.map((item, i) => (
-            <li key={item.title} className={cx("reveal relative overflow-hidden rounded-3xl", i === 0 || i === 3 ? "lg:col-span-7" : "lg:col-span-5")}>
-              <PhotoSlot icon={item.icon} className="h-72 lg:h-80" />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/90 to-transparent p-6 pt-14">
-                <h3 className="display text-title text-white">{item.title}</h3>
-                <p className="mt-1.5 text-copy text-white/75">{item.text}</p>
-              </div>
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:gap-5">
+          {teamLife.items.map((item) => (
+            <li key={item.slug} className="reveal">
+              <a href={lifeHref(item)} className="person-card person-lift group flex h-full flex-col overflow-clip rounded-3xl">
+                <LifeCover category={item} className="h-64 lg:h-80" />
+                <span className="flex flex-1 items-end justify-between gap-6 p-6 sm:p-7">
+                  <span>
+                    <span className="block text-title font-bold leading-tight text-white">{item.title}</span>
+                    <span className="mt-2 block text-copy leading-relaxed text-white/75">{item.text}</span>
+                    <span className="mt-4 flex items-center gap-2 text-note font-semibold text-gold-400">
+                      <Icon name="camera" size={18} /> Photos and videos
+                    </span>
+                  </span>
+                  <span className="grid size-12 shrink-0 place-items-center rounded-full border border-white/25 text-white transition-colors group-hover:border-gold-400 group-hover:bg-gold-400 group-hover:text-brand-950">
+                    <Icon name="arrow-right" size={20} stroke={2} />
+                  </span>
+                </span>
+              </a>
             </li>
           ))}
         </ul>

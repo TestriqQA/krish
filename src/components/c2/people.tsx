@@ -195,54 +195,68 @@ export function LeadershipCarousel() {
 
 /* ------------------------------------------------------------------ The rest of the team */
 
+/** Photograph, name and role in front; profile, skills and LinkedIn on the back. Hover to turn it, or tap on a phone. */
+function FlipCard({ person: p }: { person: Person }) {
+  const [turned, setTurned] = useState(false);
+  const face = "person-card flex flex-col rounded-3xl p-6 sm:p-7";
+  return (
+    <div
+      className={cx("flip group h-full", turned && "flip-on")}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setTurned(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setTurned(false)}
+    >
+      <div className="flip-inner">
+        <div inert={turned} className={cx(face, "relative items-center justify-center text-center")}>
+          <Portrait person={p} className="size-36" />
+          <h4 className="mt-6 text-title-s font-bold leading-tight text-white">{p.name ?? "Name to be confirmed"}</h4>
+          <p className="mt-2 text-copy font-semibold leading-snug text-gold-400">{p.role}</p>
+          <button type="button" aria-label={`More about the ${p.role}`} onClick={() => setTurned(true)} className="absolute inset-0 rounded-3xl" />
+        </div>
+
+        <div inert={!turned} className={cx(face, "flip-back border-gold-400/60")} onClick={() => setTurned(false)}>
+          <h4 className="text-title-s font-bold leading-tight text-white">{p.name ?? "Name to be confirmed"}</h4>
+          <p className="mt-1.5 text-note font-semibold leading-snug text-gold-400">{p.role}</p>
+          <p className="mb-5 mt-4 text-copy leading-relaxed text-white/80">{p.bio}</p>
+          {p.skills && (
+            <ul className="mt-auto flex flex-wrap gap-2">
+              {p.skills.map((s) => (
+                <li key={s} className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-note font-semibold text-white/80">
+                  {s}
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="mt-5 flex items-center justify-between gap-4 border-t border-white/12 pt-4 text-note">
+            {p.linkedin ? (
+              <a
+                href={p.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 font-semibold text-white transition-colors hover:text-gold-400"
+              >
+                <Icon name="linkedin" size={16} /> LinkedIn <Icon name="arrow-up-right" size={15} />
+              </a>
+            ) : (
+              <p className="inline-flex items-center gap-2 text-white/65">
+                <Icon name="linkedin" size={16} /> LinkedIn to come
+              </p>
+            )}
+            <button type="button" className="font-semibold text-gold-400 [@media(hover:hover)]:sr-only">
+              Turn back
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function TeamCards() {
   return (
-    <ul className="mx-auto grid max-w-[68rem] gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <ul className="mx-auto grid max-w-[68rem] gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {teamMembers.map((p) => (
-        <li key={p.role} className="reveal">
-          <div onPointerMove={followPointer} className="person-card person-lift group flex h-full flex-col rounded-3xl p-6">
-            <div className="flex items-center gap-4">
-              <Portrait person={p} className="size-20" />
-              <div className="min-w-0">
-                <h4 className="text-title-s font-bold leading-tight text-white">{p.name ?? "Name to be confirmed"}</h4>
-                <p className="mt-1.5 text-note font-semibold leading-snug text-gold-400">{p.role}</p>
-              </div>
-            </div>
-            <p className="mb-6 mt-5 text-copy leading-relaxed text-white/75">{p.bio}</p>
-            {p.skills && (
-              <ul className="mt-auto flex flex-wrap gap-2">
-                {p.skills.map((s) => (
-                  <li
-                    key={s}
-                    className="rounded-full border border-white/12 bg-white/[0.05] px-3 py-1 text-note font-semibold text-white/75 transition-colors duration-300 group-hover:border-gold-400/50 group-hover:text-white"
-                  >
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            )}
-            <div className="mt-5 border-t border-white/12 pt-4 text-note">
-              {p.linkedin ? (
-                <a
-                  href={p.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-semibold text-white transition-colors hover:text-gold-400"
-                >
-                  <Icon name="linkedin" size={16} /> LinkedIn
-                  <Icon
-                    name="arrow-up-right"
-                    size={15}
-                    className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  />
-                </a>
-              ) : (
-                <p className="inline-flex items-center gap-2 text-white/60">
-                  <Icon name="linkedin" size={16} /> Photo and LinkedIn to come
-                </p>
-              )}
-            </div>
-          </div>
+        <li key={p.role} className="min-h-[22rem]">
+          <FlipCard person={p} />
         </li>
       ))}
     </ul>

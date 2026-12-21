@@ -17,7 +17,6 @@ import {
   strengths,
   whatsappLink,
 } from "@/content/site";
-import type { ImageName } from "@/content/media";
 import { cx, pageHref } from "@/lib/site";
 import { Icon, type IconName } from "@/components/shared/Icon";
 import { Img, Logo } from "@/components/shared/Img";
@@ -25,7 +24,6 @@ import { MaharashtraMap } from "@/components/shared/MaharashtraMap";
 import { QuoteButton } from "@/components/shared/Quote";
 import { Board } from "./Board";
 import { CorporateSite } from "./CorporateSite";
-import { NetworkLineup } from "./NetworkLineup";
 
 /* ------------------------------------------------------------------ Small shared pieces */
 
@@ -64,85 +62,6 @@ export function GoldPanel({ className, children, ...rest }: ComponentProps<"sect
 const MODE_ICON = { Bus: "bus", Train: "train", Metro: "metro" } as const;
 export const primaryBtn = "label rounded-full inline-flex items-center gap-3 bg-gold-400 px-7 py-[1.15rem] text-brand-950 transition-colors hover:bg-gold-300";
 
-/* ------------------------------------------------------------------ Hero */
-
-const HERO_PANELS: { image: ImageName; alt: string; pos: string; title: string; sub: string }[] = [
-  {
-    image: "msrtc-nashik-mahamarg",
-    alt: "Passengers below a Krish advertising board at Nashik Mahamarg bus stand",
-    pos: "50% 40%",
-    title: "Road",
-    sub: "MSRTC · N.M.M.T.",
-  },
-  { image: "csmt-train", alt: "A Mumbai local train at the platform", pos: "66% 50%", title: "Rail", sub: "Central · Western Railway" },
-  { image: "nagpur-metro-platform", alt: "A Nagpur Metro train at a station", pos: "22% 50%", title: "Metro", sub: "Nagpur Metro" },
-];
-
-export function Hero() {
-  return (
-    <section id="top" className="relative -mt-[4.75rem] overflow-hidden pt-[4.75rem] lg:-mt-[5.5rem] lg:pt-[5.5rem]">
-      {/* atmosphere */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -right-[20%] -top-[30%] size-[70rem] rounded-full bg-brand-600/35 blur-[140px]" />
-        <div className="absolute -left-[15%] top-[45%] size-[40rem] rounded-full bg-brand-700/25 blur-[120px]" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-night to-transparent" />
-      </div>
-
-      <div className="wrap relative pb-16 pt-10 lg:pb-24 lg:pt-14">
-        <div className="rise">
-          <Kicker>Outdoor &amp; transit media · Maharashtra</Kicker>
-        </div>
-        <h1 className="display rise rise-1 mt-6 text-hero text-white">
-          Your brand.
-          <br />
-          <span className="whitespace-nowrap text-gold-400">Every journey.</span>
-        </h1>
-
-        <div className="mt-9 grid items-start gap-x-12 gap-y-12 lg:mt-11 lg:grid-cols-12">
-          <div className="rise rise-2 lg:col-span-4">
-            <p className="max-w-[30rem] text-lead leading-relaxed text-white/75">
-              Wherever Maharashtra moves, your brand can be seen — at bus stations, on local trains, across city buses and inside metro stations.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <QuoteButton className={primaryBtn}>
-                Get a quote <Icon name="arrow-right" size={17} stroke={2.2} />
-              </QuoteButton>
-              <a href="#formats" className="label group inline-flex items-center gap-2.5 py-3 text-white">
-                <span className="border-b-2 border-white/25 pb-1 transition-colors group-hover:border-gold-400">See what&rsquo;s available</span>
-                <Icon name="arrow-down" size={16} stroke={2.2} className="text-gold-400" />
-              </a>
-            </div>
-            <p className="label mt-10 text-white/60">{company.tagline}</p>
-          </div>
-
-          {/* three leaning panels: road, rail, metro. The frame is skewed and its content skewed back. */}
-          <div className="rise rise-3 flex h-[17rem] gap-2 pr-10 sm:h-[24rem] sm:gap-3 sm:pr-14 lg:col-span-8 lg:h-[27rem] lg:pr-16">
-            {HERO_PANELS.map((p, i) => (
-              <div key={p.title} className="group relative flex-1 origin-bottom -skew-x-8 overflow-hidden rounded-2xl bg-brand-900 sm:rounded-[1.75rem]">
-                <div className="absolute inset-y-0 -right-16 left-0 origin-bottom skew-x-8">
-                  <Img
-                    name={p.image}
-                    alt={p.alt}
-                    priority
-                    className="size-full object-cover transition-transform duration-[1200ms] ease-out-expo group-hover:scale-105"
-                    style={{ objectPosition: p.pos }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-night/95 via-night/10 to-transparent" />
-                  <div className="absolute bottom-5 left-3.5 sm:bottom-7 sm:left-7">
-                    <p className="label text-gold-400">0{i + 1}</p>
-                    <p className="display mt-1 text-title-s text-white sm:text-h3">{p.title}</p>
-                    <p className="mt-1 hidden text-note text-white/70 sm:block">{p.sub}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ------------------------------------------------------------------ Network strip */
 
 export function NetworkStrip() {
@@ -171,7 +90,7 @@ export function NetworkStrip() {
 
 export function BoardSection() {
   return (
-    <section id="formats" className="relative">
+    <section id="board" className="relative">
       <div className="wrap py-20 lg:py-28">
         <SectionHead
           kicker="Now available for brand advertising"
@@ -181,7 +100,7 @@ export function BoardSection() {
             </>
           }
         >
-          Every format we offer, in one place. Filter by network, then tap a row to ask about locations, dates and a quotation.
+          All our formats at a glance. Filter by network, then tap a row to ask about locations, dates and a quotation.
         </SectionHead>
         <div className="mt-12 lg:mt-14">
           <Board />
@@ -208,30 +127,6 @@ export function StatsBand() {
         ))}
       </dl>
     </GoldPanel>
-  );
-}
-
-/* ------------------------------------------------------------------ Networks */
-
-export function NetworksSection() {
-  return (
-    <section id="network" className="overflow-hidden pb-20 pt-20 lg:pb-28 lg:pt-28">
-      <div className="wrap">
-        <SectionHead
-          kicker="Our media network"
-          title={
-            <>
-              Five networks. <span className="text-gold-400">One partner.</span>
-            </>
-          }
-        >
-          State buses, Mumbai&rsquo;s local trains, city buses and Nagpur&rsquo;s metro, all booked through one team. Choose a network to see what it offers.
-        </SectionHead>
-      </div>
-      <div className="mt-12 lg:mt-14">
-        <NetworkLineup />
-      </div>
-    </section>
   );
 }
 

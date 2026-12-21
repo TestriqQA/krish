@@ -4,11 +4,12 @@ import { cx } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
 import { Img } from "@/components/shared/Img";
 import { ApplySection, CareersProvider, CareersWall, Openings, Teams } from "./careers";
+import { LifeCover } from "./LifePage";
 import { goldLink, PageHero } from "./pages";
 import { Portrait } from "./people";
 import { PlaceholderTag } from "./PlaceholderTag";
 import { GoldPanel, Kicker, primaryBtn, SectionHead } from "./sections";
-import { PhotoSlot } from "./stories";
+import { lifeHref } from "./stories";
 
 export function CareersPage() {
   return (
@@ -71,9 +72,13 @@ function Culture() {
           </div>
           <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-7 lg:pb-10">
             {teamLife.items.map((item, i) => (
-              <li key={item.title} className={cx("reveal relative h-56 overflow-clip rounded-3xl sm:h-72", i % 2 === 1 && "lg:-mb-10 lg:mt-10")}>
-                <PhotoSlot icon={item.icon} className="size-full" />
-                <p className="absolute inset-x-5 bottom-5 text-copy font-bold leading-tight sm:text-title-s text-white">{item.title}</p>
+              <li key={item.slug} className={cx("reveal", i % 2 === 1 && "lg:-mb-10 lg:mt-10")}>
+                <a href={lifeHref(item)} className="group relative block h-56 overflow-clip rounded-3xl sm:h-72">
+                  <LifeCover category={item} className="size-full" />
+                  <span className="absolute inset-x-5 bottom-5 text-copy font-bold leading-tight text-white transition-colors group-hover:text-gold-400 sm:text-title-s">
+                    {item.title}
+                  </span>
+                </a>
               </li>
             ))}
           </ul>

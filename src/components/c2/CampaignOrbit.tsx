@@ -1,8 +1,5 @@
-"use client";
-
-import { useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { teamPage } from "@/content/site";
-import { cx } from "@/lib/site";
 import { Icon, type IconName } from "@/components/shared/Icon";
 import { Logo } from "@/components/shared/Img";
 
@@ -18,12 +15,11 @@ const SPOTS: CSSProperties[] = [
 
 /**
  * "How every campaign runs": a light travels round one track and each stage lights up as it arrives,
- * with Krish in the middle. All movement is CSS (see "Campaign orbit" in globals.css).
+ * with Krish in the middle. It pauses while the pointer is over it. All movement is CSS (see "Campaign orbit" in globals.css).
  */
 export function CampaignOrbit() {
-  const [paused, setPaused] = useState(false);
   return (
-    <div className={cx("orbit mx-auto w-full max-w-[29rem]", paused && "orbit-paused")}>
+    <div className="orbit mx-auto w-full max-w-[29rem]">
       <div className="relative aspect-square">
         <div aria-hidden="true" className="absolute inset-0">
           <div className="absolute inset-[22%] rounded-full bg-brand-500/45 blur-[60px]" />
@@ -67,14 +63,6 @@ export function CampaignOrbit() {
           <p className="label text-white">How every campaign runs</p>
           <p className="mt-2.5 text-copy leading-relaxed text-white/70">One team handles all four stages, so one partner is accountable for your campaign.</p>
         </div>
-        <button
-          type="button"
-          onClick={() => setPaused(!paused)}
-          aria-label={paused ? "Play the animation" : "Pause the animation"}
-          className="grid size-11 shrink-0 place-items-center rounded-full border border-white/20 text-white/75 transition-colors hover:border-gold-400 hover:text-gold-400 motion-reduce:hidden"
-        >
-          <Icon name={paused ? "play" : "pause"} size={16} stroke={2} />
-        </button>
       </div>
     </div>
   );

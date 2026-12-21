@@ -35,10 +35,10 @@ export function CareersProvider({ children }: { children: ReactNode }) {
 
 /* ------------------------------------------------------------------ Hero wall */
 
+/** Drifts on its own and pauses while the pointer is over it. */
 export function CareersWall() {
-  const [paused, setPaused] = useState(false);
   return (
-    <div className={cx("relative", paused && "wall-paused")}>
+    <div className="wall-box relative">
       <div aria-hidden="true" className="wall grid h-[22rem] grid-cols-2 gap-3 overflow-hidden sm:h-[31rem] sm:gap-4">
         {careersPage.wall.map((column, i) => (
           <div key={i} className="wall-column self-start">
@@ -57,14 +57,6 @@ export function CareersWall() {
           </div>
         ))}
       </div>
-      <button
-        type="button"
-        onClick={() => setPaused(!paused)}
-        aria-label={paused ? "Play the moving pictures" : "Pause the moving pictures"}
-        className="absolute bottom-3 right-3 grid size-11 place-items-center rounded-full border border-white/25 bg-night/85 text-white transition-colors hover:border-gold-400 hover:text-gold-400 motion-reduce:hidden"
-      >
-        <Icon name={paused ? "play" : "pause"} size={16} stroke={2} />
-      </button>
     </div>
   );
 }

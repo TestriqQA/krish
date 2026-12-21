@@ -77,6 +77,61 @@ export const navFor = (id: ConceptId): NavItem[] => [
   { label: "Contact", page: "contact" },
 ];
 
+/* ------------------------------------------------------------------ Hero slides (Concept 2)
+   The homepage banner. Each entry is one slide and will be one document in the CMS, so the client's team can
+   add, reorder and replace them. Pictures: 2560 × 1440 px, without text on them. */
+
+export type HeroSlide = {
+  id: string;
+  /** Short name under the banner, for example "Rail". */
+  tab: string;
+  label: string;
+  /** The heading: a white part and a gold part. */
+  title: readonly [plain: string, gold: string];
+  text: string;
+  image: ImageName;
+  imageAlt: string;
+  /** Which part of the picture to keep when it is cropped (CSS object-position). */
+  focus: string;
+  button: { label: string; hash: string };
+};
+
+export const heroSlides: readonly HeroSlide[] = [
+  {
+    id: "road",
+    tab: "Road",
+    label: "Outdoor and transit media · Maharashtra",
+    title: ["Your brand.", "Every journey."],
+    text: "Wherever Maharashtra moves, your brand can be seen: at bus stations, on local trains, across city buses and inside metro stations.",
+    image: "msrtc-parel-depot",
+    imageAlt: "MSRTC buses at the Parel depot in Mumbai, with Krish boards along the building",
+    focus: "42% 60%",
+    button: { label: "Explore our networks", hash: "network" },
+  },
+  {
+    id: "rail",
+    tab: "Rail",
+    label: "Central Railway · Western Railway",
+    title: ["Ride along with", "Mumbai."],
+    text: "Train wraps, 960 screens inside local trains, and displays at ticket counters in 77 stations from Mumbai to Surat.",
+    image: "csmt-train",
+    imageAlt: "A local train at Mumbai CSMT",
+    focus: "60% 45%",
+    button: { label: "See railway formats", hash: "formats" },
+  },
+  {
+    id: "metro",
+    tab: "Metro",
+    label: "Nagpur Metro",
+    title: ["Light up", "every platform."],
+    text: "829 illuminated boards on platforms and concourses in 36 Nagpur Metro stations.",
+    image: "nagpur-metro-platform",
+    imageAlt: "An illuminated advertising board on a Nagpur Metro platform",
+    focus: "55% 50%",
+    button: { label: "See where ads appear", hash: "placements" },
+  },
+];
+
 /* ------------------------------------------------------------------ Media network */
 
 /**
@@ -981,16 +1036,26 @@ export const peopleNote = "Placeholder profiles. Names, photographs, final desig
    The client wants to show events, celebrations and team building. Photos and captions have not
    been supplied yet, so each entry only names the kind of picture that belongs there.        */
 
+/** One photograph or video. Videos are best kept on YouTube (give the ID from the address); a file in /public also works. */
+export type LifeMedia =
+  { type: "photo"; image: ImageName; alt: string } | { type: "video"; title: string; youtube?: string; file?: string; poster?: ImageName };
+
+/** One event: a heading, two or three lines, and any number of photographs and videos. The first photograph is its cover. */
+export type LifeEvent = { title: string; date?: string; text: string; media: readonly LifeMedia[] };
+
+/** Only Krish's own events belong here, never pictures of another company's. */
+export type LifeCategory = { slug: string; title: string; text: string; icon: IconName; events: readonly LifeEvent[] };
+
 export const teamLife = {
   lead: "The people behind the boards: how we celebrate, learn and work together.",
   items: [
-    { title: "Corporate events", text: "Company meets, launches and milestones.", icon: "megaphone" },
-    { title: "Celebrations", text: "Festivals and special days at our offices.", icon: "calendar" },
-    { title: "Employee engagement", text: "Activities that bring our teams together.", icon: "users" },
-    { title: "Team building", text: "Outings and days away from the desk.", icon: "route" },
-  ] satisfies { title: string; text: string; icon: IconName }[],
-  note: "Placeholders. Photographs, dates and captions will come from Krish Intratrade.",
-} as const;
+    { slug: "corporate-events", title: "Corporate events", text: "Company meets, launches and milestones.", icon: "megaphone", events: [] },
+    { slug: "celebrations", title: "Celebrations", text: "Festivals and special days at our offices.", icon: "calendar", events: [] },
+    { slug: "employee-engagement", title: "Employee engagement", text: "Activities that bring our teams together.", icon: "users", events: [] },
+    { slug: "team-building", title: "Team building", text: "Outings and days away from the desk.", icon: "route", events: [] },
+  ] as readonly LifeCategory[],
+  note: "Placeholders. Photographs, videos, dates and descriptions will come from Krish Intratrade.",
+};
 
 /* ------------------------------------------------------------------ Testimonials
    Never write these ourselves. Add an entry only when the client has sent the real words
