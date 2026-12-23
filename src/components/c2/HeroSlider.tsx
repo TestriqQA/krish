@@ -96,7 +96,14 @@ export function HeroSlider() {
               style={{ transform: `translateX(calc(${at * 100}% + ${drag ?? 0}px))` }}
             >
               <div className="slide-frame absolute inset-x-0 top-0 h-[25rem] overflow-hidden sm:h-[32rem] lg:left-[26%] lg:h-full">
-                <Img name={s.image} alt={s.imageAlt} priority={i === 0} className="slide-picture size-full object-cover" style={{ objectPosition: s.focus }} />
+                <Img
+                  name={s.image}
+                  phone={s.imagePhone}
+                  alt={s.imageAlt}
+                  priority={i === 0}
+                  className="slide-picture size-full object-cover"
+                  style={{ objectPosition: s.focus }}
+                />
                 <div className="absolute -inset-px bg-gradient-to-t from-night from-5% via-night/60 via-40% to-transparent to-80% lg:hidden" />
                 <div className="absolute inset-x-0 bottom-0 hidden h-1/2 bg-gradient-to-t from-night to-transparent lg:block" />
               </div>

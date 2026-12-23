@@ -7,7 +7,8 @@
     "dev": "sanity dev",
     "build": "sanity build",
     "deploy": "sanity deploy",
-    "check": "tsc --noEmit && sanity schemas validate"
+    "check": "tsc --noEmit && sanity schemas validate",
+    "preview:drafts": "sanity exec scripts/preview-drafts.ts --with-user-token"
   },
   "dependencies": {
     "@sanity/icons": "^5.4.1",

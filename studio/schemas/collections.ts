@@ -18,7 +18,8 @@ export const heroSlide = defineType({
     line("titlePlain", "Heading, white part", { required: true, max: 24 }),
     line("titleGold", "Heading, gold part", { required: true, max: 24 }),
     paragraph("text", "Text", { required: true, max: 170 }),
-    picture("image", "Picture", { required: true, description: "2560 × 1440 px, without text on it." }),
+    picture("image", "Picture", { required: true, description: "Landscape, at least 1920 × 1080 px, without text on it." }),
+    picture("imagePhone", "Picture for phones", { description: "Upright, 1080 × 1350 px. Leave empty to use the picture above." }),
     line("buttonLabel", "Button text", { required: true, max: 28 }),
     defineField({
       name: "buttonTarget",

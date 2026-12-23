@@ -58,6 +58,7 @@ type Snapshot = {
     titleGold: string;
     text: string;
     image: Pic;
+    imagePhone?: Pic;
     buttonLabel: string;
     buttonTarget: string;
   }[];
@@ -212,6 +213,7 @@ export const heroSlides = filled(data.heroSlide, (s): HeroSlide => ({
   text: s.text,
   image: s.image.image,
   imageAlt: s.image.alt,
+  imagePhone: s.imagePhone?.image,
   focus: s.image.focus ?? "50% 50%",
   button: { label: s.buttonLabel, hash: s.buttonTarget },
 }));

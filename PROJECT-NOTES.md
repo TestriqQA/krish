@@ -172,5 +172,7 @@ The site lists 12 formats as available. Six more are marked "Coming soon", all M
 - If Sanity cannot be reached, the build on Vercel stops and the website that is online stays as it is. On a developer's computer the last `cms.json` is used.
 - Pictures from the CMS come from Sanity's image server, in several sizes, with the crop and focus point set in the form.
 - Sample people, testimonials, stories and jobs disappear by themselves as soon as the CMS has a real one of their kind; the sample case studies leave when there is a second real one.
+- To see drafts on your own computer before publishing: `npm run preview:drafts` inside `studio/`, then `npm run content` in the website to go back. Never commit `cms.json` from a drafts run.
+- Hero slides can have a second, upright picture for phones (1080 × 1350).
 - `studio/scripts/seed.ts` copied the starting texts into the CMS. It creates only what is missing and never overwrites.
 - Not in the CMS: section headings, the placement guide, the commuter journey and the moving wall on the careers page. They are part of the design and stay in the code for now.

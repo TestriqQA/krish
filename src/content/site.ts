@@ -97,6 +97,8 @@ export type HeroSlide = {
   text: string;
   image: ImageName;
   imageAlt: string;
+  /** An upright version for phones and tablets, 1080 × 1350 px. */
+  imagePhone?: ImageName;
   /** Which part of the picture to keep when it is cropped (CSS object-position). */
   focus: string;
   button: { label: string; hash: string };

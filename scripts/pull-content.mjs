@@ -4,6 +4,9 @@
  *
  * On Vercel a failure stops the build, so the website that is already online stays as it is.
  * On a developer's computer the file from the last run is used instead.
+ *
+ * To see unpublished drafts on your own computer: `npm run preview:drafts` inside studio/ (after `npx sanity login`).
+ * Never commit cms.json from such a run.
  */
 import { readFile, writeFile } from "node:fs/promises";
 
@@ -93,8 +96,10 @@ function clean(value) {
 }
 
 try {
-  const url = `${API}?${new URLSearchParams({ query: QUERY, perspective: "published" })}`;
-  const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+  // a token (given only by studio/scripts/preview-drafts.ts) also shows drafts
+  const token = process.env.SANITY_PREVIEW_TOKEN;
+  const url = `${API}?${new URLSearchParams({ query: QUERY, perspective: token ? "drafts" : "published" })}`;
+  const response = await fetch(url, { signal: AbortSignal.timeout(30_000), headers: token ? { Authorization: `Bearer ${token}` } : {} });
   if (!response.ok) throw new Error(`Sanity answered ${response.status}: ${(await response.text()).slice(0, 300)}`);
   const { result } = await response.json();
   const content = clean(result);
@@ -102,7 +107,9 @@ try {
   const before = await readFile(FILE, "utf8").catch(() => "");
   if (before.replace(/\r\n/g, "\n") !== text) await writeFile(FILE, text);
   const count = Object.values(content).reduce((n, v) => n + (Array.isArray(v) ? v.length : 1), 0);
-  console.log(`CMS: ${count} entries and ${Object.keys(images).length} pictures${before ? "" : " (new file)"}`);
+  console.log(
+    `CMS${process.env.SANITY_PREVIEW_TOKEN ? " (with drafts)" : ""}: ${count} entries and ${Object.keys(images).length} pictures${before ? "" : " (new file)"}`,
+  );
 } catch (error) {
   console.error(`CMS: could not read the content. ${error instanceof Error ? error.message : error}`);
   if (process.env.VERCEL || process.env.CI) process.exit(1);
