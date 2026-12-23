@@ -42,6 +42,3 @@ next-env.d.ts
 
 # packaged static export
 *.zip
-
-# local, per-developer tool settings
-.claude/settings.local.json

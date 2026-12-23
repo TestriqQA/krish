@@ -1,6 +1,6 @@
 # Handoff: Krish Outdoor Media website
 
-For a new Claude Code session, or a developer, picking this project up on another computer. Written on 18 December 2026.
+For a developer picking this project up on another computer. Written on 18 December 2026.
 
 ## Start here
 
@@ -43,8 +43,6 @@ Each concept also has `about/`, `team/` and `contact/`. Concept 2 also has `care
 
 3. The `docs/` folder comes with the clone: the client's rate card, questionnaire, deck and logo, and the full project notes. Nothing in it is published on the website.
 4. Sign in to GitHub, and commit with the same GitHub account as before. Vercel has blocked a deployment once, probably because it did not recognise the commit's author.
-
-Claude's memory from the old computer does not move across. Everything it held that matters is in these files.
 
 ## Rules to follow
 
