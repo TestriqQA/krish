@@ -40,7 +40,7 @@ export function Board() {
         })}
       </div>
 
-      <div className="mt-6 overflow-clip rounded-3xl border border-white/12 bg-[#170d26]">
+      <div className="mt-6 overflow-clip rounded-3xl border border-white/12 bg-panel">
         {/* board header */}
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-white/12 px-5 py-4 sm:px-7">
           <p className="label flex items-center gap-3 text-white/60">
@@ -93,7 +93,12 @@ export function Board() {
                       live ? "text-gold-400" : "text-white/60",
                     )}
                   >
-                    <span className={cx("size-1.5 rounded-full", live ? "bg-gold-400 shadow-[0_0_10px_2px_rgb(255_201_5/0.55)]" : "border border-white/45")} />
+                    <span
+                      className={cx(
+                        "size-1.5 rounded-full",
+                        live ? "bg-gold-400 shadow-[0_0_10px_2px_color-mix(in_srgb,var(--color-gold-400)_55%,transparent)]" : "border border-white/45",
+                      )}
+                    />
                     {live ? "Available" : "Coming soon"}
                   </p>
 

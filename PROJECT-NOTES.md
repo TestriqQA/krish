@@ -174,5 +174,12 @@ The site lists 12 formats as available. Six more are marked "Coming soon", all M
 - Sample people, testimonials, stories and jobs disappear by themselves as soon as the CMS has a real one of their kind; the sample case studies leave when there is a second real one.
 - To see drafts on your own computer before publishing: `npm run preview:drafts` inside `studio/`, then `npm run content` in the website to go back. Never commit `cms.json` from a drafts run.
 - Hero slides can have a second, upright picture for phones (1080 × 1350).
+- The second button of a hero slide can open the media catalogue on one network: #formats-msrtc, #formats-railway (both railways), #formats-nmmt, #formats-nagpur-metro. These addresses also work in e-mails and on other pages.
+- The width of the content on every page of Concept 2 is one value, --page in globals.css. Use .wrap or var(--page) in new sections.
 - `studio/scripts/seed.ts` copied the starting texts into the CMS. It creates only what is missing and never overwrites.
-- Not in the CMS: section headings, the placement guide, the commuter journey and the moving wall on the careers page. They are part of the design and stay in the code for now.
+- Every photograph, the logo, the browser tab icon and the moving wall on the careers page can be changed in the CMS. Until a field is filled, the website shows the file from `public/`.
+- Videos: a hero slide can have a silent video (MP4, up to 15 MB; tablets and computers only, phones keep the picture). Events take a YouTube link or an uploaded video (up to 60 MB).
+- "Website design" in the CMS sets three colours, headings, text size, corners and extra CSS. `src/content/theme.ts` works out all other shades and puts the result after `globals.css`; an empty form changes nothing. Use the colour names (`bg-card`, `text-gold-400`) in new code, never a fixed colour, and keep the list in `theme.ts` the same as the one in `globals.css`.
+- The form refuses colours on which the text could not be read, and CSS with a missing bracket. Other mistakes in the extra CSS can still break the page: empty the field and publish.
+- `studio/scripts/fill-media.ts` puts today's logo and pictures into the empty fields, so that the team sees them. It writes only with `-- --write`.
+- Not in the CMS: section headings, the fonts, the icons and the drawings (placement guide, commuter journey, map). They are part of the design and stay in the code for now.

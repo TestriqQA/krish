@@ -1,6 +1,6 @@
 import { orderRankField, orderRankOrdering } from "@sanity/orderable-document-list";
 import { defineArrayMember, defineField, defineType } from "sanity";
-import { cards, choice, consent, icon, line, lines, networkReference, pairs, paragraph, paragraphs, photo, picture, slug } from "./helpers";
+import { cards, choice, consent, icon, line, lines, networkReference, pairs, paragraph, paragraphs, photo, picture, slug, videoFile } from "./helpers";
 
 /* Lists that the team can add to, sort by dragging, and remove from. */
 
@@ -20,6 +20,11 @@ export const heroSlide = defineType({
     paragraph("text", "Text", { required: true, max: 170 }),
     picture("image", "Picture", { required: true, description: "Landscape, at least 1920 × 1080 px, without text on it." }),
     picture("imagePhone", "Picture for phones", { description: "Upright, 1080 × 1350 px. Leave empty to use the picture above." }),
+    videoFile("video", "Video", {
+      description:
+        "Optional. Plays without sound over the picture on tablets and computers; phones show the picture. MP4, landscape, 5 to 30 seconds, without text on it.",
+      most: 15,
+    }),
     line("buttonLabel", "Button text", { required: true, max: 28 }),
     defineField({
       name: "buttonTarget",
@@ -29,7 +34,13 @@ export const heroSlide = defineType({
       options: {
         list: [
           { title: "Media network", value: "network" },
-          { title: "Formats", value: "formats" },
+          { title: "Media catalogue: MSRTC", value: "formats-msrtc" },
+          { title: "Media catalogue: Central and Western Railway", value: "formats-railway" },
+          { title: "Media catalogue: Central Railway", value: "formats-central-railway" },
+          { title: "Media catalogue: Western Railway", value: "formats-western-railway" },
+          { title: "Media catalogue: N.M.M.T.", value: "formats-nmmt" },
+          { title: "Media catalogue: Nagpur Metro", value: "formats-nagpur-metro" },
+          { title: "Media catalogue: all networks", value: "formats" },
           { title: "Placement guide", value: "placements" },
           { title: "Case studies", value: "case-studies" },
         ],
@@ -329,14 +340,15 @@ export const lifeEvent = defineType({
               name: "youtube",
               title: "YouTube link",
               type: "url",
-              description: "Upload the video to YouTube first (it can be unlisted), then paste the link here.",
-              validation: (rule) => [
-                rule.required(),
-                rule.custom((value) =>
-                  !value || /^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(value) ? true : "Please paste a link from YouTube.",
-                ),
-              ],
+              description: "Best for long videos. Upload the video to YouTube first (it can be unlisted), then paste the link here.",
+              validation: (rule) =>
+                rule.custom((value, context) => {
+                  if (value) return /^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(value) ? true : "Please paste a link from YouTube.";
+                  const { file } = (context.parent ?? {}) as { file?: { asset?: unknown } };
+                  return file?.asset ? true : "Please paste a YouTube link, or upload a video below.";
+                }),
             }),
+            videoFile("file", "Or upload the video here", { description: "MP4, for short videos. Only used when there is no YouTube link.", most: 60 }),
             picture("poster", "Picture before the video starts"),
           ],
           preview: { select: { title: "title", subtitle: "youtube", media: "poster" } },

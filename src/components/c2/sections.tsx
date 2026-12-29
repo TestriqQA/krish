@@ -52,8 +52,8 @@ export function SectionHead({ kicker, title, children }: { kicker: string; title
 export function GoldPanel({ className, children, ...rest }: ComponentProps<"section">) {
   return (
     <section {...rest} className="p-3 text-brand-950 sm:p-5" style={{ "--focus": "var(--color-brand-950)" } as CSSProperties}>
-      <div className="rounded-[2rem] bg-gold-400 lg:rounded-[2.5rem]">
-        <div className={cx("mx-auto w-full max-w-[80rem] px-6 sm:px-7", className)}>{children}</div>
+      <div className="rounded-4xl bg-gold-400 lg:rounded-[calc(var(--radius-4xl)*1.25)]">
+        <div className={cx("mx-auto w-full max-w-[calc(var(--page)+3.5rem)] px-6 sm:px-7", className)}>{children}</div>
       </div>
     </section>
   );
@@ -134,7 +134,7 @@ export function StatsBand() {
 
 export function Journey() {
   return (
-    <section className="border-y border-white/10 bg-[#170d26]">
+    <section className="border-y border-white/10 bg-panel">
       <div className="wrap py-20 lg:py-24">
         <div className="grid gap-x-12 gap-y-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -155,10 +155,7 @@ export function Journey() {
           />
           {journey.map((step, i) => (
             <li key={step.title} className="reveal relative pl-12 md:pl-0 md:pr-8 md:pt-12">
-              <span
-                aria-hidden="true"
-                className="absolute left-0 top-0 grid size-[1.45rem] place-items-center rounded-full border-2 border-gold-400 bg-[#170d26]"
-              >
+              <span aria-hidden="true" className="absolute left-0 top-0 grid size-[1.45rem] place-items-center rounded-full border-2 border-gold-400 bg-panel">
                 <span className="size-1.5 rounded-full bg-gold-400" />
               </span>
               <p className="label text-white/60">Stop 0{i + 1}</p>
@@ -234,7 +231,7 @@ export function Why() {
                   "rounded-3xl reveal flex flex-col p-8 lg:p-10",
                   i < 2 ? "lg:col-span-3" : "lg:col-span-2",
                   lead && "sm:col-span-2",
-                  lead ? "bg-gold-400 text-brand-950" : i === 1 ? "bg-brand-700 text-white" : "bg-[#1c1030] text-white",
+                  lead ? "bg-gold-400 text-brand-950" : i === 1 ? "bg-brand-700 text-white" : "bg-card text-white",
                 )}
               >
                 <div className="flex items-start justify-between">
@@ -257,7 +254,7 @@ export function Why() {
 
 export function Process() {
   return (
-    <section className="border-t border-white/10 bg-[#170d26]">
+    <section className="border-t border-white/10 bg-panel">
       <div className="wrap py-20 lg:py-24">
         <SectionHead
           kicker="How it works"
@@ -269,9 +266,9 @@ export function Process() {
         />
         <ol className="mt-12 grid gap-px overflow-clip rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
           {process.map((step, i) => (
-            <li key={step.title} className="reveal bg-[#170d26] p-7 lg:p-8">
+            <li key={step.title} className="reveal bg-panel p-7 lg:p-8">
               <span className="display text-stat text-gold-400">{i + 1}</span>
-              <h3 className="mt-5 text-title-s font-bold text-white">{step.title}</h3>
+              <h3 className="mt-5 text-title-s font-semibold text-white">{step.title}</h3>
               <p className="mt-2.5 text-copy leading-relaxed text-white/65">{step.text}</p>
             </li>
           ))}
@@ -299,7 +296,7 @@ export function Filmstrip() {
           with representative visuals.
         </SectionHead>
       </div>
-      <div className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-20 sm:scroll-px-8 sm:px-8 lg:mt-14 lg:scroll-px-[max(3rem,calc((100vw-82.5rem)/2+3rem))] lg:px-[max(3rem,calc((100vw-82.5rem)/2+3rem))] lg:pb-28">
+      <div className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-20 sm:scroll-px-8 sm:px-8 lg:mt-14 lg:scroll-px-[max(3rem,calc((100%-var(--page))/2))] lg:px-[max(3rem,calc((100%-var(--page))/2))] lg:pb-28">
         {[...gallery, ...installations.map((p) => ({ image: p.image, alt: p.alt, format: p.city, network: `MSRTC · ${p.stand}` }))].map((g, i) => (
           <figure key={g.image} className="rounded-3xl group relative w-[76vw] shrink-0 snap-start overflow-hidden bg-brand-900 sm:w-[23rem]">
             <Img
@@ -389,7 +386,7 @@ export function About() {
 
 export function Faq() {
   return (
-    <section id="faq" className="border-t border-white/10 bg-[#170d26]">
+    <section id="faq" className="border-t border-white/10 bg-panel">
       <div className="wrap grid gap-x-16 gap-y-10 py-20 lg:grid-cols-12 lg:py-28">
         <div className="lg:col-span-4">
           <Kicker>Before you book</Kicker>
@@ -458,7 +455,7 @@ export function Cta() {
         ].map(([label, value, href]) => (
           <div key={label} className="border-t-2 border-brand-950/25 py-5">
             <dt className="label text-brand-950/60">{label}</dt>
-            <dd className="mt-1.5 break-all text-title-s font-bold leading-tight">
+            <dd className="mt-1.5 break-all text-title-s font-semibold leading-tight">
               <a href={href} className="hover:underline">
                 {value}
               </a>
@@ -478,7 +475,7 @@ export function Cta() {
 
 export function Footer() {
   return (
-    <footer className="bg-[#0d0716] pb-24 md:pb-0">
+    <footer className="bg-deep pb-24 md:pb-0">
       <div className="wrap grid gap-x-12 gap-y-12 py-16 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <span className="rounded-xl inline-block bg-white px-4 py-2.5">

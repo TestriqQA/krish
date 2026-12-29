@@ -18,6 +18,9 @@ type Snapshot = {
     legalName: string;
     brand: string;
     tagline?: string;
+    logo?: Pic;
+    logoMark?: Pic;
+    tabIcon?: Pic;
     phone: string;
     whatsapp: string;
     email: string;
@@ -32,6 +35,7 @@ type Snapshot = {
   homePage?: { stats?: (Fact & { detail?: string })[]; strengths?: Card[]; process?: Card[]; sectors?: string[]; aboutLead?: string; aboutBody?: string };
   aboutPage?: {
     lead: string;
+    image?: Pic;
     story?: string[];
     facts?: Fact[];
     milestones?: (Card & { when: string })[];
@@ -42,6 +46,7 @@ type Snapshot = {
   teamPage?: { lead: string; facts?: Fact[]; functions?: Card[]; lifeLead?: string };
   careersPage?: {
     lead: string;
+    wall?: ({ type: "photo"; image: ImageName } | { value: string; label: string })[];
     day?: { when: string; title: string; text?: string; image?: Pic }[];
     fieldWork?: string;
     levels?: string[];
@@ -50,6 +55,18 @@ type Snapshot = {
     confirmed?: boolean;
   };
   contactPage?: { lead: string; next?: Card[] };
+  /** The look of the website, see theme.ts. */
+  websiteDesign?: {
+    main?: string;
+    accent?: string;
+    background?: string;
+    headingWeight?: string;
+    headingLetters?: string;
+    headingSize?: string;
+    textSize?: string;
+    corners?: string;
+    css?: string;
+  };
   heroSlide?: {
     id: string;
     tab: string;
@@ -59,6 +76,7 @@ type Snapshot = {
     text: string;
     image: Pic;
     imagePhone?: Pic;
+    video?: string;
     buttonLabel: string;
     buttonTarget: string;
   }[];
@@ -122,7 +140,7 @@ type Snapshot = {
     category: string;
     date?: string;
     text: string;
-    media?: ((Pic & { type: "photo" }) | { type: "video"; title: string; youtube: string; poster?: Pic })[];
+    media?: ((Pic & { type: "photo" }) | { type: "video"; title: string; youtube?: string; file?: string; poster?: Pic })[];
   }[];
   jobOpening?: { id: string; title: string; open?: boolean; team: string; place: Job["place"]; experience?: string; type?: string; lookingFor?: string[] }[];
   employeeStory?: { quote: string; name: string; role: string; photo?: Pic }[];
@@ -134,6 +152,7 @@ const data = snapshot as unknown as Snapshot;
 
 /** The pictures stored in the CMS, by name. */
 export const cmsImages = data.images ?? {};
+export const design = data.websiteDesign;
 
 /** `undefined` for a list with nothing in it, so that `??` in site.ts falls back to the text in the code. */
 function filled<T, R>(list: readonly T[] | undefined, map: (item: T) => R): R[] | undefined {
@@ -166,6 +185,8 @@ export const company =
     socialLinks: c.social,
     disclaimer: c.disclaimer,
   });
+/** Without these, the files in /public/brand are used. */
+export const brandFiles = { logo: c?.logo?.image, mark: c?.logoMark?.image, tabIcon: c?.tabIcon?.image };
 export const reach = c?.busStands && c.districts ? { stands: c.busStands, districts: c.districts } : undefined;
 
 const home = data.homePage;
@@ -178,6 +199,8 @@ const a = data.aboutPage;
 export const about = only({ lead: home?.aboutLead, body: home?.aboutBody, facts: filled(a?.facts, pair) });
 export const aboutPage = only({
   lead: a?.lead,
+  image: a?.image?.image,
+  imageAlt: a?.image?.alt,
   story: filled(a?.story, (s) => s),
   milestones: filled(a?.milestones, (m) => ({ when: m.when, ...card(m) })),
   values: filled(a?.values, card),
@@ -192,6 +215,8 @@ export const lifeLead = t?.lifeLead;
 const w = data.careersPage;
 export const careersPage = only({
   lead: w?.lead,
+  // one list in the CMS, two columns on the page
+  wall: w?.wall && w.wall.length > 1 ? [0, 1].map((side) => w.wall!.filter((_, i) => i % 2 === side)) : undefined,
   day: filled(
     w?.day?.filter((d) => d.image),
     (d) => ({ when: d.when, ...card(d), image: d.image!.image }),
@@ -214,6 +239,7 @@ export const heroSlides = filled(data.heroSlide, (s): HeroSlide => ({
   image: s.image.image,
   imageAlt: s.image.alt,
   imagePhone: s.imagePhone?.image,
+  video: s.video,
   focus: s.image.focus ?? "50% 50%",
   button: { label: s.buttonLabel, hash: s.buttonTarget },
 }));
@@ -344,7 +370,7 @@ export const lifeEvents = (category: string): LifeEvent[] =>
       media: (e.media ?? []).map((m): LifeMedia =>
         m.type === "photo"
           ? { type: "photo", image: m.image, alt: m.alt }
-          : { type: "video", title: m.title, youtube: youtubeId(m.youtube), poster: m.poster?.image },
+          : { type: "video", title: m.title, youtube: m.youtube && youtubeId(m.youtube), file: m.file, poster: m.poster?.image },
       ),
     }));
 export const lifeCategories = filled(data.lifeCategory, (x) => ({

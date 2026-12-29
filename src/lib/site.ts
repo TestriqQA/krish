@@ -1,8 +1,8 @@
 /** Prefix for static files when the site is hosted in a sub-folder (see next.config.ts). */
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-/** Absolute URL of a file in /public that respects the base path. */
-export const asset = (path: string) => `${BASE_PATH}${path}`;
+/** Absolute URL of a file in /public that respects the base path. Files from the CMS already have a full address. */
+export const asset = (path: string) => (path.startsWith("https://") ? path : `${BASE_PATH}${path}`);
 
 /** Tiny class-name joiner. */
 export const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(" ");

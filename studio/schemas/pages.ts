@@ -1,5 +1,6 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
-import { cards, line, lines, pairs, paragraph, paragraphs, picture } from "./helpers";
+import { websiteDesign } from "./design";
+import { cards, line, lines, logo, pairs, paragraph, paragraphs, photo, picture } from "./helpers";
 
 /* One form per page. There is exactly one of each, see `singletons` in sanity.config.ts. */
 
@@ -11,6 +12,9 @@ export const companyDetails = defineType({
     line("legalName", "Company name", { required: true }),
     line("brand", "Brand name", { required: true }),
     line("tagline", "Tagline"),
+    logo("logo", "Logo", "In the header, the footer and on the About page, always on white. SVG is best; otherwise a PNG at least 1200 px wide."),
+    logo("logoMark", "Small logo", "Only the K sign, for the round picture on the Team page. SVG or PNG."),
+    logo("tabIcon", "Icon in the browser tab", "Square, SVG or a PNG of at least 192 × 192 px."),
     line("phone", "Phone number", { required: true, description: "As it should be read, for example +91 98500 99958." }),
     line("whatsapp", "WhatsApp number", { required: true, description: "Only digits, with the country code: 919850099958." }),
     line("email", "Email address for enquiries", { required: true }),
@@ -102,6 +106,7 @@ export const aboutPage = defineType({
   type: "document",
   fields: [
     paragraph("lead", "Opening text", { required: true }),
+    picture("image", "Picture at the top", { description: "Landscape, at least 1600 × 1200 px." }),
     paragraphs("story", "Our story"),
     pairs("facts", "Facts", ["value", "Number or word"], ["label", "What it means"], { max: 4 }),
     cards("milestones", "Milestones", { when: "Year or period" }),
@@ -144,10 +149,27 @@ export const teamPage = defineType({
 
 export const careersPage = defineType({
   name: "careersPage",
-  title: "Careers page texts",
+  title: "Careers page",
   type: "document",
   fields: [
     paragraph("lead", "Opening text", { required: true }),
+    defineField({
+      name: "wall",
+      title: "Moving pictures at the top",
+      type: "array",
+      description: "Photographs and numbers in two columns: the first goes left, the second right, and so on. Upright pictures fit best.",
+      of: [
+        photo(),
+        defineArrayMember({
+          type: "object",
+          name: "wallNumber",
+          title: "Number",
+          fields: [line("value", "Number", { required: true, max: 6 }), line("label", "What it counts", { required: true, max: 34 })],
+          preview: { select: { title: "value", subtitle: "label" } },
+        }),
+      ],
+      validation: (rule) => rule.custom((list) => (!list?.length || (list.length >= 4 && list.length <= 12) ? true : "Please use 4 to 12 entries.")),
+    }),
     defineField({
       name: "day",
       title: "A day at Krish",
@@ -179,7 +201,7 @@ export const careersPage = defineType({
       description: 'Switch this on to remove the "to be confirmed" labels from the page.',
     }),
   ],
-  preview: { prepare: () => ({ title: "Careers page texts" }) },
+  preview: { prepare: () => ({ title: "Careers page" }) },
 });
 
 export const contactPage = defineType({
@@ -190,4 +212,4 @@ export const contactPage = defineType({
   preview: { prepare: () => ({ title: "Contact page" }) },
 });
 
-export const pageTypes = [companyDetails, homePage, aboutPage, teamPage, careersPage, contactPage];
+export const pageTypes = [companyDetails, homePage, aboutPage, teamPage, careersPage, contactPage, websiteDesign];

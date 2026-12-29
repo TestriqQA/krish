@@ -1,4 +1,4 @@
-import { defineArrayMember, defineField, type StringRule, type TextRule } from "sanity";
+import { defineArrayMember, defineField, type ConditionalProperty, type StringRule, type TextRule } from "sanity";
 
 /** The website never shows a price: every path leads to "Request a quotation". This warns when one slips in. */
 const PRICE = /(₹|\bRs\.?|\bINR)\s*\d/i;
@@ -57,6 +57,35 @@ export const picture = (name: string, title: string, extra: { description?: stri
     options: pictureOptions,
     fields: [altField],
     validation: (rule) => (extra.required ? rule.required().assetRequired() : rule),
+  });
+
+/** A drawing or logo: SVG is welcome, and nothing is cropped. */
+export const logo = (name: string, title: string, description: string) =>
+  defineField({ name, title, type: "image", description, options: { accept: "image/svg+xml,image/png,image/webp" } });
+
+const MB = 1_000_000;
+/** A video file. Large files make the page slow and use up the CMS plan's traffic, so they are refused. */
+export const videoFile = (name: string, title: string, extra: { description: string; most: number; hidden?: ConditionalProperty }) =>
+  defineField({
+    name,
+    title,
+    type: "file",
+    description: extra.description,
+    hidden: extra.hidden,
+    options: { accept: "video/mp4,video/webm" },
+    validation: (rule) =>
+      rule.custom(async (value, context) => {
+        const id = (value as { asset?: { _ref?: string } } | undefined)?.asset?._ref;
+        if (!id) return true;
+        const file = await context
+          .getClient({ apiVersion: "2025-02-19" })
+          .fetch<{ size: number; mimeType: string } | null>("*[_id == $id][0]{ size, mimeType }", { id });
+        if (!file) return true;
+        if (!/^video\/(mp4|webm)$/.test(file.mimeType)) return "Please upload an MP4 or WebM video.";
+        return file.size <= extra.most * MB
+          ? true
+          : `This video has ${Math.round(file.size / MB)} MB. Please make it smaller than ${extra.most} MB, for example with handbrake.fr.`;
+      }),
   });
 
 /** A photograph inside a list. */

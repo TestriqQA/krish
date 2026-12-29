@@ -18,7 +18,7 @@ export function PlacementGuide() {
   const scene = SCENES.find((s) => s.id === sceneId) ?? SCENES[0];
 
   return (
-    <section id="placements" className="border-t border-white/10 bg-[#170d26]">
+    <section id="placements" className="border-t border-white/10 bg-panel">
       <div className="wrap py-20 lg:py-28">
         <SectionHead
           kicker="Placement guide"
@@ -78,7 +78,7 @@ export function PlacementGuide() {
             {scene.spots.map((s, i) => {
               const on = i === active;
               return (
-                <li key={s.title} className={cx("transition-colors", on && "bg-[#1c1030]")}>
+                <li key={s.title} className={cx("transition-colors", on && "bg-card")}>
                   <button
                     type="button"
                     onClick={() => setActive(i)}
@@ -87,14 +87,14 @@ export function PlacementGuide() {
                   >
                     <span
                       className={cx(
-                        "grid size-8 shrink-0 place-items-center rounded-full border-2 border-gold-400 text-note font-bold transition-colors",
+                        "grid size-8 shrink-0 place-items-center rounded-full border-2 border-gold-400 text-note font-semibold transition-colors",
                         on ? "bg-gold-400 text-brand-950" : "text-gold-400",
                       )}
                     >
                       {i + 1}
                     </span>
                     <span className="flex-1">
-                      <span className="block text-lead font-bold leading-tight text-white">{s.title}</span>
+                      <span className="block text-lead font-semibold leading-tight text-white">{s.title}</span>
                       <span className="mt-1 block text-note text-white/65">{s.where}</span>
                     </span>
                     <Icon name="chevron-down" size={20} className={cx("mt-1 shrink-0 text-white/60 transition-transform duration-300", on && "rotate-180")} />

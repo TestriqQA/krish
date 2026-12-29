@@ -35,12 +35,15 @@ export function CareersProvider({ children }: { children: ReactNode }) {
 
 /* ------------------------------------------------------------------ Hero wall */
 
+/** A column has to be taller than the frame, or a gap would drift through it. */
+const tall = <T,>(column: readonly T[]) => (column.length < 4 ? [...column, ...column] : column);
+
 /** Drifts on its own and pauses while the pointer is over it. */
 export function CareersWall() {
   return (
     <div className="wall-box relative">
       <div aria-hidden="true" className="wall grid h-[22rem] grid-cols-2 gap-3 overflow-hidden sm:h-[31rem] sm:gap-4">
-        {careersPage.wall.map((column, i) => (
+        {careersPage.wall.map(tall).map((column, i) => (
           <div key={i} className="wall-column self-start">
             {[...column, ...column].map((tile, j) => (
               <div key={j} className="pb-3 sm:pb-4">
@@ -90,7 +93,7 @@ export function Teams() {
                 <span className="grid size-13 place-items-center rounded-2xl bg-white/[0.08] text-gold-400 transition-colors duration-300 group-hover:bg-gold-400 group-hover:text-brand-950">
                   <Icon name={f.icon} size={24} stroke={1.7} />
                 </span>
-                <h3 className="mt-6 text-title-s font-bold leading-tight text-white">{f.title}</h3>
+                <h3 className="mt-6 text-title-s font-semibold leading-tight text-white">{f.title}</h3>
                 <p className="mb-6 mt-2.5 text-copy leading-relaxed text-white/70">{f.text}</p>
                 <span className="mt-auto inline-flex items-center gap-2 font-semibold text-gold-400">
                   See openings
@@ -107,7 +110,7 @@ export function Teams() {
             >
               <h3 className="display text-title">Not sure where you fit?</h3>
               <p className="mb-6 mt-3 text-copy leading-relaxed text-brand-950/80">Send us your CV and tell us what you are good at.</p>
-              <span className="mt-auto inline-flex items-center gap-2 font-bold">
+              <span className="mt-auto inline-flex items-center gap-2 font-semibold">
                 Apply for any role
                 <Icon name="arrow-right" size={16} stroke={2.2} className="transition-transform duration-300 group-hover:translate-x-1" />
               </span>
@@ -128,7 +131,7 @@ export function Openings() {
   const teams = [null, ...teamPage.functions.map((f) => f.title)];
 
   return (
-    <section id="openings" className="border-t border-white/10 bg-[#170d26]">
+    <section id="openings" className="border-t border-white/10 bg-panel">
       <div className="wrap py-20 lg:py-28">
         <SectionHead
           kicker="Employment opportunities"
@@ -182,7 +185,7 @@ export function Openings() {
               <li key={job.id}>
                 <details className="group rounded-3xl border border-white/12 bg-night transition-colors open:border-gold-400/60 hover:border-gold-400/60">
                   <summary className="grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 rounded-3xl p-5 sm:px-8 sm:py-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1.2fr)_minmax(0,1fr)_auto]">
-                    <span className="text-title-s font-bold text-white">{job.title}</span>
+                    <span className="text-title-s font-semibold text-white">{job.title}</span>
                     <span className="col-start-1 text-copy text-white/70 lg:col-start-auto">{job.team}</span>
                     <span className="col-start-1 flex items-center gap-2 text-copy text-white/70 lg:col-start-auto">
                       <Icon name="pin" size={16} className="shrink-0 text-gold-400" /> {job.place}
@@ -193,11 +196,11 @@ export function Openings() {
                   </summary>
                   <div className="grid gap-x-12 gap-y-7 border-t border-white/10 p-5 sm:p-8 lg:grid-cols-[1fr_1fr_auto]">
                     <div>
-                      <h3 className="font-bold text-white">What the team does</h3>
+                      <h3 className="font-semibold text-white">What the team does</h3>
                       <p className="mt-2 text-copy leading-relaxed text-white/70">{work?.text}</p>
                     </div>
                     <div>
-                      <h3 className="font-bold text-white">What we look for</h3>
+                      <h3 className="font-semibold text-white">What we look for</h3>
                       {job.lookingFor ? (
                         <ul className="mt-2 list-disc space-y-1 pl-5 text-copy leading-relaxed text-white/70">
                           {job.lookingFor.map((l) => (
@@ -227,7 +230,7 @@ export function Openings() {
 
         {list.length === 0 && (
           <div className="mt-5 rounded-3xl border border-dashed border-white/25 p-8 text-center">
-            <p className="text-title-s font-bold text-white">No openings here right now</p>
+            <p className="text-title-s font-semibold text-white">No openings here right now</p>
             <p className="mt-2 text-white/70">
               Try another team or location, or{" "}
               <a href="#apply" onClick={() => setRole(ANY_ROLE)} className="font-semibold text-gold-400 underline underline-offset-4">
@@ -249,7 +252,7 @@ const MAX_MB = 5;
 
 export function ApplySection() {
   return (
-    <section id="apply" className="border-t border-white/10 bg-[#170d26]">
+    <section id="apply" className="border-t border-white/10 bg-panel">
       <div className="wrap grid gap-x-16 gap-y-12 py-20 *:min-w-0 lg:grid-cols-12 lg:py-28">
         <div className="lg:col-span-5">
           <Kicker>Apply</Kicker>
@@ -258,7 +261,7 @@ export function ApplySection() {
           </h2>
           <p className="mt-7 max-w-[42ch] text-copy leading-relaxed text-white/75">Tell us who you are and attach your CV.</p>
           <p className="mt-8 text-white/70">Prefer email?</p>
-          <a href={careersMail} className="mt-1 inline-flex items-center gap-2.5 break-all text-title-s font-bold text-white hover:text-gold-400">
+          <a href={careersMail} className="mt-1 inline-flex items-center gap-2.5 break-all text-title-s font-semibold text-white hover:text-gold-400">
             <Icon name="mail" size={18} className="shrink-0 text-gold-400" /> {company.careersEmail ?? company.email}
           </a>
         </div>
@@ -313,7 +316,7 @@ function ApplyForm() {
         <span className="grid size-14 place-items-center rounded-full bg-gold-400 text-brand-950">
           <Icon name="check" size={26} stroke={2.2} />
         </span>
-        <h3 className="mt-6 text-title font-bold text-white">Thank you, {sent}.</h3>
+        <h3 className="mt-6 text-title font-semibold text-white">Thank you, {sent}.</h3>
         <p className="mt-4 max-w-[52ch] leading-relaxed text-white/75">
           Prototype note: this form is not connected yet, so nothing was sent and your CV was not uploaded. To apply now, write to{" "}
           <a href={careersMail} className="font-semibold text-gold-400 underline underline-offset-4">

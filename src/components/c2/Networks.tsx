@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { formats, liveFormats, networkById, networks, type MediaFormat, type NetworkId } from "@/content/site";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { formats, liveFormats, networkById, networks, type MediaFormat } from "@/content/site";
 import { cx } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
 import { Img } from "@/components/shared/Img";
@@ -11,10 +11,28 @@ import { SectionHead } from "./sections";
 
 const MODE_ICON = { Bus: "bus", Train: "train", Metro: "metro" } as const;
 
-type Choice = NetworkId | "all";
+/* The network chosen in the catalogue is part of the address, for example #formats-nmmt. So any button or link can
+   open the catalogue on one network. "railway" stands for both railways, and #formats for all networks. */
+const RAILWAY = "railway";
+const chosenNetworks = (choice: string) => networks.filter((n) => n.id === choice || (choice === RAILWAY && n.mode === "Train"));
+
+let choice = "";
+function onAddress(update: () => void) {
+  const read = () => {
+    const address = /^#formats(?:-([\w-]+))?$/.exec(window.location.hash);
+    if (address) choice = address[1] ?? ""; // a jump to another section leaves the catalogue as it is
+    update();
+  };
+  read();
+  window.addEventListener("hashchange", read);
+  return () => window.removeEventListener("hashchange", read);
+}
+function choose(network: string) {
+  window.history.replaceState(null, "", network ? `#formats-${network}` : "#formats");
+  window.dispatchEvent(new HashChangeEvent("hashchange"));
+}
 
 export function Networks() {
-  const [choice, setChoice] = useState<Choice>("all");
   return (
     <section id="network" className="overflow-x-clip">
       <div className="wrap py-20 lg:py-28">
@@ -29,9 +47,9 @@ export function Networks() {
           State buses, Mumbai&rsquo;s local trains, city buses and Nagpur&rsquo;s metro, all booked through one team. Choose a network to see what it offers.
         </SectionHead>
         <div className="mt-12 lg:mt-14">
-          <Panels onFormats={setChoice} />
+          <Panels />
         </div>
-        <Catalogue choice={choice} setChoice={setChoice} />
+        <Catalogue />
       </div>
     </section>
   );
@@ -43,7 +61,7 @@ export function Networks() {
  * The five networks as a row of tall panels. The one under the pointer opens wide with its story; the others
  * wait as slim panels with an icon and a name. On phones and tablets they are simple cards.
  */
-function Panels({ onFormats }: { onFormats: (id: NetworkId) => void }) {
+function Panels() {
   const [active, setActive] = useState(0);
   const toFormats = "label inline-flex items-center gap-2.5 text-white transition-colors hover:text-gold-400";
 
@@ -92,7 +110,7 @@ function Panels({ onFormats }: { onFormats: (id: NetworkId) => void }) {
                 <span className="grid size-16 place-items-center rounded-full border border-gold-400/70 bg-night/60 text-gold-400 transition-colors duration-300 group-hover:bg-gold-400 group-hover:text-brand-950">
                   <Icon name={MODE_ICON[n.mode]} size={28} stroke={1.6} />
                 </span>
-                <span className="flex min-h-[2.5em] items-start text-copy font-bold leading-tight">{n.name}</span>
+                <span className="flex min-h-[2.5em] items-start text-copy font-semibold leading-tight">{n.name}</span>
               </button>
 
               {/* open: the story */}
@@ -126,7 +144,7 @@ function Panels({ onFormats }: { onFormats: (id: NetworkId) => void }) {
                     >
                       Enquire now <Icon name="arrow-right" size={16} stroke={2.2} />
                     </QuoteButton>
-                    <a href="#formats" onClick={() => onFormats(n.id)} className={toFormats}>
+                    <a href={`#formats-${n.id}`} className={toFormats}>
                       See its formats <Icon name="arrow-down" size={16} stroke={2.2} className="text-gold-400" />
                     </a>
                   </div>
@@ -139,7 +157,7 @@ function Panels({ onFormats }: { onFormats: (id: NetworkId) => void }) {
 
       <ul className="grid gap-4 sm:grid-cols-2 lg:hidden">
         {networks.map((n) => (
-          <li key={n.id} className="flex flex-col overflow-clip rounded-3xl border border-white/12 bg-[#1c1030]">
+          <li key={n.id} className="flex flex-col overflow-clip rounded-3xl border border-white/12 bg-card">
             <div className="relative">
               <Img name={n.face ?? n.image} alt="" className="aspect-[16/10] w-full object-cover" />
               <span className="absolute bottom-0 left-6 grid size-14 translate-y-1/2 place-items-center rounded-full bg-gold-400 text-brand-950">
@@ -148,7 +166,7 @@ function Panels({ onFormats }: { onFormats: (id: NetworkId) => void }) {
             </div>
             <div className="flex flex-1 flex-col p-6 pt-11">
               <h3 className="display text-title text-white">{n.name}</h3>
-              <p className="mt-2 text-note font-semibold text-gold-400">
+              <p className="mt-2 text-note font-medium text-gold-400">
                 {n.scale[0]} {n.scale[1]}
               </p>
               <p className="mb-6 mt-3 text-copy leading-relaxed text-white/75">{n.blurb}</p>
@@ -156,7 +174,7 @@ function Panels({ onFormats }: { onFormats: (id: NetworkId) => void }) {
                 <QuoteButton preset={{ networks: [n.id] }} className="label inline-flex items-center gap-2 rounded-full bg-gold-400 px-5 py-3.5 text-brand-950">
                   Enquire
                 </QuoteButton>
-                <a href="#formats" onClick={() => onFormats(n.id)} className={toFormats}>
+                <a href={`#formats-${n.id}`} className={toFormats}>
                   See its formats
                 </a>
               </div>
@@ -173,14 +191,33 @@ function Panels({ onFormats }: { onFormats: (id: NetworkId) => void }) {
 const FIRST = 6;
 
 /** Every format as a card with its picture and facts. Prices never appear here; each card leads to an enquiry. */
-function Catalogue({ choice, setChoice }: { choice: Choice; setChoice: (c: Choice) => void }) {
+function Catalogue() {
+  const chosen = chosenNetworks(
+    useSyncExternalStore(
+      onAddress,
+      () => choice,
+      () => "",
+    ),
+  );
   const [all, setAll] = useState(false);
-  const list = choice === "all" ? formats : formats.filter((f) => f.network === choice);
-  const cut = choice === "all" && !all;
+  const list = chosen.length === 0 ? formats : formats.filter((f) => chosen.some((n) => n.id === f.network));
+  const cut = chosen.length === 0 && !all;
   const shown = cut ? liveFormats.slice(0, FIRST) : list;
 
+  // on a phone the names are a strip that scrolls sideways: bring the chosen one into it
+  const names = useRef<HTMLDivElement>(null);
+  const first = chosen[0]?.id;
+  useEffect(() => {
+    const strip = names.current;
+    const name = strip?.querySelector<HTMLElement>("[aria-pressed=true]");
+    if (strip && name) strip.scrollTo({ left: name.offsetLeft - strip.offsetLeft - 20 });
+  }, [first]);
+
   return (
-    <div id="formats" className="pt-20 lg:pt-24">
+    <div id="formats" className="relative pt-20 lg:pt-24">
+      {[...networks.map((n) => n.id), RAILWAY].map((id) => (
+        <span key={id} id={`formats-${id}`} aria-hidden="true" className="absolute top-0" />
+      ))}
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
         <h3 className="display text-h3 text-white">
           Media <span className="text-gold-400">catalogue</span>
@@ -188,15 +225,20 @@ function Catalogue({ choice, setChoice }: { choice: Choice; setChoice: (c: Choic
         <p className="text-copy text-white/70">Sizes, quantities and minimum booking for every format.</p>
       </div>
 
-      <div className="no-scrollbar -mx-5 mt-7 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Choose a network">
-        {[{ id: "all" as const, name: "All networks", mode: null }, ...networks].map((n) => {
-          const on = choice === n.id;
+      <div
+        ref={names}
+        className="no-scrollbar -mx-5 mt-7 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0"
+        role="group"
+        aria-label="Choose a network"
+      >
+        {[{ id: "", name: "All networks", mode: null }, ...networks].map((n) => {
+          const on = n.id ? chosen.some((c) => c.id === n.id) : chosen.length === 0;
           return (
             <button
               key={n.id}
               type="button"
               aria-pressed={on}
-              onClick={() => setChoice(n.id)}
+              onClick={() => choose(n.id)}
               className={cx(
                 "flex shrink-0 items-center gap-2.5 rounded-full border px-5 py-3 text-note font-semibold transition-colors",
                 on ? "border-gold-400 bg-gold-400 text-brand-950" : "border-white/20 text-white/80 hover:border-white/50 hover:text-white",
@@ -240,7 +282,7 @@ function FormatCard({ format: f }: { format: MediaFormat }) {
   return (
     <li>
       <div onPointerMove={followPointer} className="person-card person-lift group flex h-full flex-col rounded-3xl p-3">
-        <div className="relative overflow-hidden rounded-[1.1rem] bg-brand-900">
+        <div className="relative overflow-hidden rounded-[calc(var(--radius-3xl)-0.4rem)] bg-brand-900">
           <Img
             name={f.image}
             alt={f.imageAlt}
@@ -260,11 +302,11 @@ function FormatCard({ format: f }: { format: MediaFormat }) {
         </div>
 
         <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
-          <p className="flex items-center gap-2 text-note font-semibold text-gold-400">
+          <p className="flex items-center gap-2 text-note font-medium text-gold-400">
             <Icon name={MODE_ICON[network.mode]} size={17} />
             {network.name} · {f.kind}
           </p>
-          <h4 className="mt-2 text-title-s font-bold leading-tight text-white">{f.name}</h4>
+          <h4 className="mt-2 text-title-s font-semibold leading-tight text-white">{f.name}</h4>
           <p className="mt-2.5 text-copy leading-relaxed text-white/70">{f.summary}</p>
 
           {f.specs.length > 0 && (
@@ -282,7 +324,7 @@ function FormatCard({ format: f }: { format: MediaFormat }) {
             type="button"
             onClick={() => open(live ? { formatIds: [f.id] } : { networks: [f.network] })}
             aria-label={live ? `Enquire about ${f.name}, ${network.name}` : `Register interest in ${f.name}, ${network.name}`}
-            className="mt-auto inline-flex items-center gap-2 self-start pt-6 text-copy font-bold text-white transition-colors hover:text-gold-400"
+            className="mt-auto inline-flex items-center gap-2 self-start pt-6 text-copy font-semibold text-white transition-colors hover:text-gold-400"
           >
             {live ? "Enquire" : "Register interest"}
             <Icon name="arrow-right" size={17} stroke={2.2} className="text-gold-400 transition-transform duration-300 group-hover:translate-x-1" />

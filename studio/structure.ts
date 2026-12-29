@@ -26,5 +26,6 @@ export const structure: StructureResolver = (S, context) => {
       S.divider(),
       S.listItem().singleton("contactPage"),
       S.listItem().singleton("companyDetails"),
+      S.listItem().singleton("websiteDesign"),
     ]);
 };

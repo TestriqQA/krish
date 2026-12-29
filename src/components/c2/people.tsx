@@ -46,7 +46,7 @@ export function followPointer(e: PointerEvent<HTMLElement>) {
 }
 
 const firstName = (person: Person) => person.name?.split(" ")[0];
-const pill = "inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 text-note font-semibold text-white/75";
+const pill = "inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 text-note font-medium text-white/75";
 
 /* ------------------------------------------------------------------ Leadership */
 
@@ -54,7 +54,7 @@ function LeaderCard({ person }: { person: Person }) {
   return (
     <div
       onPointerMove={followPointer}
-      className="person-card group grid h-full content-center gap-x-10 gap-y-7 rounded-[1.75rem] p-6 sm:p-9 md:grid-cols-[1fr_15rem]"
+      className="person-card group grid h-full content-center gap-x-10 gap-y-7 rounded-[calc(var(--radius-3xl)+0.25rem)] p-6 sm:p-9 md:grid-cols-[1fr_15rem]"
     >
       <div className="flex flex-col items-center justify-center md:order-2">
         <Portrait person={person} className="size-40 md:size-52" />
@@ -74,7 +74,7 @@ function LeaderCard({ person }: { person: Person }) {
 
       <div className="max-md:text-center">
         <p className="label text-gold-400">{person.role}</p>
-        <h3 className="mt-3 text-h3 font-bold leading-tight text-white">{person.name ?? "Name to be confirmed"}</h3>
+        <h3 className="mt-3 text-h3 font-semibold leading-tight text-white">{person.name ?? "Name to be confirmed"}</h3>
         <p className={cx(pill, "mt-4")}>
           <span aria-hidden="true" className="size-1.5 rounded-full bg-gold-400" />
           {person.experience ?? "Experience to be confirmed"}
@@ -82,7 +82,7 @@ function LeaderCard({ person }: { person: Person }) {
         <p className="mt-5 text-copy leading-relaxed text-white/75">{person.bio}</p>
         {person.owns && (
           <div className="mt-6 border-t border-white/12 pt-5 text-left">
-            <h4 className="text-copy font-bold text-white">What {firstName(person) ?? "this role"} looks after</h4>
+            <h4 className="text-copy font-semibold text-white">What {firstName(person) ?? "this role"} looks after</h4>
             <ul className="mt-3 grid gap-2.5">
               {person.owns.map((item) => (
                 <li key={item} className="flex gap-3 text-copy leading-snug text-white/75">
@@ -215,19 +215,19 @@ function FlipCard({ person: p }: { person: Person }) {
       <div className="flip-inner">
         <div inert={turned} className={cx(face, "relative items-center justify-center text-center")}>
           <Portrait person={p} className="size-36" />
-          <h4 className="mt-6 text-title-s font-bold leading-tight text-white">{p.name ?? "Name to be confirmed"}</h4>
-          <p className="mt-2 text-copy font-semibold leading-snug text-gold-400">{p.role}</p>
+          <h4 className="mt-6 text-title-s font-semibold leading-tight text-white">{p.name ?? "Name to be confirmed"}</h4>
+          <p className="mt-2 text-copy font-medium leading-snug text-gold-400">{p.role}</p>
           <button type="button" aria-label={`More about the ${p.role}`} onClick={() => setTurned(true)} className="absolute inset-0 rounded-3xl" />
         </div>
 
         <div inert={!turned} className={cx(face, "flip-back border-gold-400/60")} onClick={() => setTurned(false)}>
-          <h4 className="text-title-s font-bold leading-tight text-white">{p.name ?? "Name to be confirmed"}</h4>
-          <p className="mt-1.5 text-note font-semibold leading-snug text-gold-400">{p.role}</p>
+          <h4 className="text-title-s font-semibold leading-tight text-white">{p.name ?? "Name to be confirmed"}</h4>
+          <p className="mt-1.5 text-note font-medium leading-snug text-gold-400">{p.role}</p>
           <p className="mb-5 mt-4 text-copy leading-relaxed text-white/80">{p.bio}</p>
           {p.skills && (
             <ul className="mt-auto flex flex-wrap gap-2">
               {p.skills.map((s) => (
-                <li key={s} className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-note font-semibold text-white/80">
+                <li key={s} className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-note font-medium text-white/80">
                   {s}
                 </li>
               ))}

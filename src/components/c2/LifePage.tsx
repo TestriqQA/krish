@@ -25,7 +25,7 @@ export function LifePage({ category: c }: { category: LifeCategory }) {
         </div>
       </section>
 
-      <section className="border-t border-white/10 bg-[#170d26]">
+      <section className="border-t border-white/10 bg-panel">
         <div className="wrap py-16 lg:py-20">
           <h2 className="display text-h3 text-white">
             More from <span className="text-gold-400">Krish</span>
@@ -40,7 +40,7 @@ export function LifePage({ category: c }: { category: LifeCategory }) {
                   <span className="grid size-13 shrink-0 place-items-center rounded-full bg-white/[0.08] text-gold-400 transition-colors group-hover:bg-gold-400 group-hover:text-brand-950">
                     <Icon name={o.icon} size={23} stroke={1.7} />
                   </span>
-                  <span className="text-title-s font-bold leading-tight text-white">{o.title}</span>
+                  <span className="text-title-s font-semibold leading-tight text-white">{o.title}</span>
                 </a>
               </li>
             ))}
@@ -58,7 +58,7 @@ function Event({ event: e }: { event: LifeEvent }) {
     <article>
       <div className="grid gap-x-12 gap-y-4 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          {e.date && <p className="text-copy font-semibold text-gold-400">{e.date}</p>}
+          {e.date && <p className="text-copy font-medium text-gold-400">{e.date}</p>}
           <h2 className="display mt-2 text-h3 text-white">{e.title}</h2>
         </div>
         <p className="self-end text-lead leading-relaxed text-white/80 lg:col-span-7">{e.text}</p>

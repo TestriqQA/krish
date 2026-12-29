@@ -14,6 +14,7 @@ const PROJECT = "j55ydkls";
 const DATASET = "production";
 const API = `https://${PROJECT}.api.sanity.io/v2025-02-19/data/query/${DATASET}`;
 const CDN = `https://cdn.sanity.io/images/${PROJECT}/${DATASET}`;
+const FILES = `https://cdn.sanity.io/files/${PROJECT}/${DATASET}`;
 const FILE = new URL("../src/content/cms.json", import.meta.url);
 
 const page = (type) => `*[_id == "${type}"][0]`;
@@ -27,6 +28,7 @@ const QUERY = `{
   "teamPage": ${page("teamPage")},
   "careersPage": ${page("careersPage")},
   "contactPage": ${page("contactPage")},
+  "websiteDesign": ${page("websiteDesign")},
   "heroSlide": ${list("heroSlide")},
   "testimonial": ${list("testimonial")},
   "network": ${list("network")},
@@ -50,6 +52,13 @@ const percent = (n) => `${Math.round(Math.min(1, Math.max(0, n)) * 1000) / 10}%`
 function picture({ asset, alt, crop, hotspot }) {
   const [, hash, w, h, ext] = /^image-([a-f0-9]+)-(\d+)x(\d+)-(\w+)$/.exec(asset._ref) ?? [];
   if (!hash) throw new Error(`Unknown picture reference: ${asset._ref}`);
+  if (ext === "svg") {
+    // drawings are sharp at any size, and the image server leaves them as they are
+    const drawing = `cms-${hash.slice(0, 16)}`;
+    const src = `${CDN}/${hash}-${w}x${h}.svg`;
+    images[drawing] = { w: Number(w), h: Number(h), src, srcSet: `${src} ${w}w` };
+    return { image: drawing, alt: alt ?? "" };
+  }
   const c = { left: 0, top: 0, right: 0, bottom: 0, ...crop };
   const x = Math.round(c.left * w);
   const y = Math.round(c.top * h);
@@ -76,13 +85,21 @@ function picture({ asset, alt, crop, hotspot }) {
   return { image: name, alt: alt ?? "", ...(focus ? { focus } : {}) };
 }
 
-/** Removes Sanity's own fields and empty values, and replaces pictures. */
+/** The address of an uploaded file, such as a video. */
+function fileAddress(ref) {
+  const [, hash, ext] = /^file-([a-f0-9]+)-(\w+)$/.exec(ref) ?? [];
+  if (!hash) throw new Error(`Unknown file reference: ${ref}`);
+  return `${FILES}/${hash}.${ext}`;
+}
+
+/** Removes Sanity's own fields and empty values, and replaces pictures and files. */
 function clean(value) {
   if (Array.isArray(value)) return value.map(clean).filter((v) => v !== undefined);
   if (typeof value === "string") return value.trim() || undefined;
   if (value === null || typeof value !== "object") return value ?? undefined;
+  if (value.asset?._ref?.startsWith("file-")) return fileAddress(value.asset._ref);
   if (value.asset?._ref) return { ...(value._type === "photo" ? { type: "photo" } : {}), ...picture(value) };
-  if (value._type === "image" || value._type === "photo") return undefined; // a description without a picture
+  if (["image", "photo", "file"].includes(value._type)) return undefined; // a description without a picture
   if (value._type === "slug") return value.current;
   const out = {};
   if (value._type === "video") out.type = "video";

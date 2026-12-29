@@ -32,7 +32,7 @@ export function CampaignOrbit() {
           </div>
           <div className="absolute inset-[37%]">
             <span className="orbit-pulse absolute inset-0 rounded-full border-2 border-gold-400" />
-            <span className="absolute inset-0 grid place-items-center rounded-full bg-white shadow-[0_0_50px_rgb(134_88_174/0.8)]">
+            <span className="absolute inset-0 grid place-items-center rounded-full bg-white shadow-[0_0_50px_color-mix(in_srgb,var(--color-brand-500)_80%,transparent)]">
               <Logo variant="mark" className="w-[46%]" />
             </span>
           </div>
@@ -42,16 +42,19 @@ export function CampaignOrbit() {
           {teamPage.workflow.map((step, i) => (
             <li key={step} className="absolute w-[30%] -translate-x-1/2 -translate-y-1/2" style={SPOTS[i]}>
               <div
-                className="orbit-stage relative rounded-2xl border border-white/15 bg-[#1f1235] px-1 py-3 text-center sm:py-4"
+                className="orbit-stage relative rounded-2xl border border-white/15 bg-card px-1 py-3 text-center sm:py-4"
                 style={{ "--i": i } as CSSProperties}
               >
-                <span aria-hidden="true" className="orbit-glow absolute -inset-px rounded-2xl border border-gold-400 shadow-[0_0_34px_rgb(255_201_5/0.35)]" />
+                <span
+                  aria-hidden="true"
+                  className="orbit-glow absolute -inset-px rounded-2xl border border-gold-400 shadow-[0_0_34px_color-mix(in_srgb,var(--color-gold-400)_35%,transparent)]"
+                />
                 <span className="relative mx-auto grid size-9 place-items-center rounded-full bg-white/10 text-white sm:size-11">
                   <span aria-hidden="true" className="orbit-glow absolute inset-0 rounded-full bg-gold-400" />
                   <Icon name={ICONS[i]} size={20} stroke={1.8} className="orbit-icon relative" />
                 </span>
-                <span className="relative mt-2 block text-note font-bold tabular-nums leading-none text-gold-400">0{i + 1}</span>
-                <span className="relative mt-1.5 block text-[0.8125rem] font-bold leading-none text-white sm:text-copy">{step}</span>
+                <span className="relative mt-2 block text-note font-semibold tabular-nums leading-none text-gold-400">0{i + 1}</span>
+                <span className="relative mt-1.5 block text-[0.8125rem] font-semibold leading-none text-white sm:text-copy">{step}</span>
               </div>
             </li>
           ))}

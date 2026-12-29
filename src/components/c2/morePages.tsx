@@ -48,7 +48,7 @@ export function CaseStudyPage({ study: c }: { study: CaseStudy }) {
         title={c.title}
         lead={c.summary}
       >
-        <div className="rounded-[2rem] overflow-hidden bg-brand-900">
+        <div className="rounded-4xl overflow-hidden bg-brand-900">
           <Img name={c.image} alt={c.imageAlt} priority className="aspect-[4/3] w-full object-cover" style={{ objectPosition: c.focus }} />
         </div>
       </PageHero>
@@ -72,10 +72,10 @@ export function CaseStudyPage({ study: c }: { study: CaseStudy }) {
               <h2 className="display text-h3 text-white">The story in short</h2>
               <p className="mt-6 text-title leading-relaxed text-white/90">{c.intro}</p>
             </div>
-            <dl className="self-start rounded-3xl border border-white/12 bg-[#1c1030] px-6 py-2 sm:px-8 lg:col-span-5">
+            <dl className="self-start rounded-3xl border border-white/12 bg-card px-6 py-2 sm:px-8 lg:col-span-5">
               {c.brief.map(([label, value]) => (
                 <div key={label} className="grid grid-cols-[6.5rem_1fr] gap-4 border-b border-white/10 py-4 last:border-0">
-                  <dt className="text-note font-semibold text-gold-400">{label}</dt>
+                  <dt className="text-note font-medium text-gold-400">{label}</dt>
                   <dd className="text-note leading-relaxed text-white/90">{value}</dd>
                 </div>
               ))}
@@ -106,7 +106,7 @@ export function CaseStudyPage({ study: c }: { study: CaseStudy }) {
         </div>
       </section>
 
-      <section className="border-t border-white/10 bg-[#170d26]">
+      <section className="border-t border-white/10 bg-panel">
         <div className="wrap py-20 lg:py-24">
           <h2 className="display text-h2 text-white">
             What we <span className="text-gold-400">used</span>
@@ -120,8 +120,8 @@ export function CaseStudyPage({ study: c }: { study: CaseStudy }) {
                   className={cx("w-full bg-brand-900 object-cover", c.media.length === 2 ? "aspect-[16/9]" : "aspect-[4/3]")}
                 />
                 <div className="p-6">
-                  <h3 className="text-title-s font-bold leading-tight text-white">{m.title}</h3>
-                  <p className="mt-1.5 text-note font-semibold text-gold-400">{m.detail}</p>
+                  <h3 className="text-title-s font-semibold leading-tight text-white">{m.title}</h3>
+                  <p className="mt-1.5 text-note font-medium text-gold-400">{m.detail}</p>
                   <p className="mt-3 text-note leading-relaxed text-white/75">{m.text}</p>
                 </div>
               </li>
@@ -138,8 +138,8 @@ export function CaseStudyPage({ study: c }: { study: CaseStudy }) {
               // the line runs down the side on phones and across the top on large screens
               <li key={step.when} className="relative border-l border-white/20 pl-7 lg:border-l-0 lg:border-t lg:pl-0 lg:pr-8 lg:pt-7">
                 <span aria-hidden className="absolute -left-[7px] top-1 size-3.5 rounded-full bg-gold-400 lg:-top-[7px] lg:left-0" />
-                <p className="text-note font-semibold text-gold-400">{step.when}</p>
-                <h3 className="mt-2 text-title-s font-bold leading-tight text-white">{step.title}</h3>
+                <p className="text-note font-medium text-gold-400">{step.when}</p>
+                <h3 className="mt-2 text-title-s font-semibold leading-tight text-white">{step.title}</h3>
                 <p className="mt-2.5 text-note leading-relaxed text-white/75">{step.text}</p>
               </li>
             ))}
@@ -148,7 +148,7 @@ export function CaseStudyPage({ study: c }: { study: CaseStudy }) {
       </section>
 
       {c.network === "msrtc" && (
-        <section className="border-t border-white/10 bg-[#170d26]">
+        <section className="border-t border-white/10 bg-panel">
           <div className="wrap py-20 lg:py-28">
             <SectionHead
               kicker="On site"
@@ -171,7 +171,7 @@ export function CaseStudyPage({ study: c }: { study: CaseStudy }) {
         </section>
       )}
 
-      <section className={cx("border-t border-white/10", c.network !== "msrtc" && "bg-[#170d26]")}>
+      <section className={cx("border-t border-white/10", c.network !== "msrtc" && "bg-panel")}>
         <div className="wrap grid gap-10 py-20 lg:grid-cols-12 lg:gap-16 lg:py-24">
           <h2 className="display text-h2 text-white lg:col-span-4">
             Planning <span className="text-gold-400">something similar?</span>
@@ -183,7 +183,7 @@ export function CaseStudyPage({ study: c }: { study: CaseStudy }) {
                   <Icon name="check" size={17} stroke={2.4} />
                 </span>
                 <div>
-                  <h3 className="text-title-s font-bold leading-tight text-white">{tip.title}</h3>
+                  <h3 className="text-title-s font-semibold leading-tight text-white">{tip.title}</h3>
                   <p className="mt-2 max-w-[60ch] text-copy leading-relaxed text-white/75">{tip.text}</p>
                 </div>
               </li>
@@ -211,7 +211,7 @@ export function CaseStudyPage({ study: c }: { study: CaseStudy }) {
       </section>
 
       {others.length > 0 && (
-        <section className="border-t border-white/10 bg-[#170d26]">
+        <section className="border-t border-white/10 bg-panel">
           <div className="wrap py-16 lg:py-20">
             <h2 className="display text-h3 text-white">
               More <span className="text-gold-400">case studies</span>
@@ -232,8 +232,8 @@ export function CaseStudyPage({ study: c }: { study: CaseStudy }) {
                       />
                     </span>
                     <span className="block p-6">
-                      <span className="block text-note font-semibold text-gold-400">{networkById(o.network).name}</span>
-                      <span className="mt-1.5 block text-title-s font-bold leading-tight text-white">{o.title}</span>
+                      <span className="block text-note font-medium text-gold-400">{networkById(o.network).name}</span>
+                      <span className="mt-1.5 block text-title-s font-semibold leading-tight text-white">{o.title}</span>
                     </span>
                   </a>
                 </li>

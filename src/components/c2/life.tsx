@@ -30,7 +30,7 @@ export function MediaGallery({ media }: { media: readonly LifeMedia[] }) {
                   setIndex(i);
                   dialog.current?.showModal();
                 }}
-                className="group relative block aspect-[4/3] size-full overflow-hidden rounded-3xl bg-gradient-to-br from-brand-800 to-[#170d26]"
+                className="group relative block aspect-[4/3] size-full overflow-hidden rounded-3xl bg-gradient-to-br from-brand-800 to-panel"
               >
                 {picture && (
                   <Img name={picture} alt="" className="size-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105" />

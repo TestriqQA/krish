@@ -36,10 +36,10 @@ export function Header() {
       <div
         className={cx(
           "pointer-events-auto rounded-2xl bg-white transition-shadow duration-300 lg:rounded-3xl",
-          scrolled || open ? "shadow-[0_14px_40px_-12px_rgb(18_10_28/0.7)]" : "shadow-none",
+          scrolled || open ? "shadow-[0_14px_40px_-12px_color-mix(in_srgb,var(--color-night)_70%,transparent)]" : "shadow-none",
         )}
       >
-        <div className="mx-auto flex h-[4.25rem] w-full max-w-[80rem] items-center justify-between gap-6 px-4 sm:px-7 lg:h-20">
+        <div className="mx-auto flex h-[4.25rem] w-full max-w-[calc(var(--page)+3.5rem)] items-center justify-between gap-6 px-4 sm:px-7 lg:h-20">
           <a href={home} aria-label={`${company.brand} — home`} className="shrink-0 rounded-md">
             <Logo className="h-11 w-auto lg:h-14" />
           </a>
@@ -92,17 +92,18 @@ export function Header() {
         className="pointer-events-auto fixed inset-0 -z-10 overflow-y-auto bg-night pt-24 lg:hidden"
         style={{ "--focus": "var(--color-gold-400)" } as CSSProperties}
       >
-        <nav aria-label="Mobile" className="wrap flex flex-col pb-10 pt-4">
+        {/* Below md the contact bar floats over the bottom of the screen, so the menu leaves room for it. */}
+        <nav aria-label="Mobile" className="wrap flex flex-col pb-10 pt-2 max-md:pb-28">
           {items.map((item, i) => (
             <a
               key={item.href}
               href={item.href}
               aria-current={item.active ? "page" : undefined}
               onClick={() => setOpen(false)}
-              className={cx("flex items-baseline gap-4 border-b border-white/10 py-4", item.active ? "text-gold-400" : "text-white")}
+              className={cx("flex items-baseline gap-3 border-b border-white/10 py-3.5", item.active ? "text-gold-400" : "text-white")}
             >
-              <span className="label text-gold-400">0{i + 1}</span>
-              <span className="display text-title">{item.label}</span>
+              <span className="label w-6 shrink-0 text-gold-400">0{i + 1}</span>
+              <span className="display text-lead">{item.label}</span>
             </a>
           ))}
           <div className="mt-8 grid gap-3">

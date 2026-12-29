@@ -99,6 +99,8 @@ export type HeroSlide = {
   imageAlt: string;
   /** An upright version for phones and tablets, 1080 × 1350 px. */
   imagePhone?: ImageName;
+  /** A silent video that plays over the picture on tablets and computers. */
+  video?: string;
   /** Which part of the picture to keep when it is cropped (CSS object-position). */
   focus: string;
   button: { label: string; hash: string };
@@ -114,7 +116,7 @@ export const heroSlides: readonly HeroSlide[] = cms.heroSlides ?? [
     image: "msrtc-parel-depot",
     imageAlt: "MSRTC buses at the Parel depot in Mumbai, with Krish boards along the building",
     focus: "42% 60%",
-    button: { label: "Explore our networks", hash: "network" },
+    button: { label: "See MSRTC formats", hash: "formats-msrtc" },
   },
   {
     id: "rail",
@@ -125,7 +127,7 @@ export const heroSlides: readonly HeroSlide[] = cms.heroSlides ?? [
     image: "csmt-train",
     imageAlt: "A local train at Mumbai CSMT",
     focus: "60% 45%",
-    button: { label: "See railway formats", hash: "formats" },
+    button: { label: "See railway formats", hash: "formats-railway" },
   },
   {
     id: "metro",
@@ -136,7 +138,7 @@ export const heroSlides: readonly HeroSlide[] = cms.heroSlides ?? [
     image: "nagpur-metro-platform",
     imageAlt: "An illuminated advertising board on a Nagpur Metro platform",
     focus: "55% 50%",
-    button: { label: "See where ads appear", hash: "placements" },
+    button: { label: "See metro formats", hash: "formats-nagpur-metro" },
   },
 ];
 
@@ -928,6 +930,8 @@ export const installations: readonly { image: ImageName; alt: string; city: stri
 /* ------------------------------------------------------------------ About page */
 
 const baseAboutPage = {
+  image: "key-visual" as ImageName,
+  imageAlt: "Maharashtra's buses and trains connected across the state",
   lead: "Krish Intratrade Pvt. Ltd. is a Maharashtra-based technology, infrastructure and media company. Krish Outdoor Media is its outdoor and transit advertising division.",
   story: [
     "KIPL was incorporated in 2012. For more than a decade it has delivered large-scale projects for government and public-sector organisations across Maharashtra: work that needs careful planning, reliable execution and people on the ground in every district.",

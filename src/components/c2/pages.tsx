@@ -22,9 +22,11 @@ type PageHeroProps = {
   /** Buttons under the introduction. */
   actions?: ReactNode;
   children?: ReactNode;
+  /** On phones and tablets, show the picture or animation right under the breadcrumb, above the heading. */
+  mediaFirst?: boolean;
 };
 
-export function PageHero({ parent, crumb, label, title, lead, actions, children }: PageHeroProps) {
+export function PageHero({ parent, crumb, label, title, lead, actions, children, mediaFirst = false }: PageHeroProps) {
   const slash = (
     <span aria-hidden="true" className="mx-2.5 text-white/30">
       /
@@ -36,8 +38,9 @@ export function PageHero({ parent, crumb, label, title, lead, actions, children 
         <div className="absolute -right-[18%] -top-[45%] size-[62rem] rounded-full bg-brand-600/35 blur-[140px]" />
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-night to-transparent" />
       </div>
-      <div className="wrap relative grid items-end gap-x-12 gap-y-12 pb-16 pt-6 lg:grid-cols-12 lg:pb-24 lg:pt-10">
-        <div className="lg:col-span-7">
+      <div className={cx("wrap relative grid items-end gap-x-12 gap-y-12 pb-16 pt-6 lg:grid-cols-12 lg:pb-24 lg:pt-10", mediaFirst && "max-lg:gap-y-10")}>
+        {/* With mediaFirst, below lg this column dissolves into the grid, so the breadcrumb, the picture and the text can be reordered. */}
+        <div className={cx("lg:col-span-7", mediaFirst && "max-lg:contents")}>
           <nav aria-label="Breadcrumb" className="label rise text-white/60">
             <a href={pageHref(2)} className="hover:text-gold-400">
               Home
@@ -55,12 +58,14 @@ export function PageHero({ parent, crumb, label, title, lead, actions, children 
               {crumb}
             </span>
           </nav>
-          <div className="rise mt-10">
-            <Kicker>{label}</Kicker>
+          <div className={cx(mediaFirst && "max-lg:order-last")}>
+            <div className={cx("rise", mediaFirst ? "lg:mt-10" : "mt-10")}>
+              <Kicker>{label}</Kicker>
+            </div>
+            <h1 className="display rise rise-1 mt-6 text-h1 text-white">{title}</h1>
+            <p className="rise rise-2 mt-7 max-w-[34rem] text-lead leading-relaxed text-white/75">{lead}</p>
+            {actions && <div className="rise rise-3 mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">{actions}</div>}
           </div>
-          <h1 className="display rise rise-1 mt-6 text-h1 text-white">{title}</h1>
-          <p className="rise rise-2 mt-7 max-w-[34rem] text-lead leading-relaxed text-white/75">{lead}</p>
-          {actions && <div className="rise rise-3 mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">{actions}</div>}
         </div>
         {children && <div className="rise rise-3 lg:col-span-5">{children}</div>}
       </div>
@@ -125,8 +130,8 @@ export function AboutPage() {
         }
         lead={aboutPage.lead}
       >
-        <figure className="rounded-[2rem] relative overflow-hidden bg-brand-900">
-          <Img name="key-visual" alt="Maharashtra's buses and trains connected across the state" priority className="aspect-[4/3] w-full object-cover" />
+        <figure className="rounded-4xl relative overflow-hidden bg-brand-900">
+          <Img name={aboutPage.image} alt={aboutPage.imageAlt} priority className="aspect-[4/3] w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/10 to-transparent" />
           <figcaption className="absolute inset-x-0 bottom-0 p-6">
             <p className="label text-gold-400">{company.tagline}</p>
@@ -148,7 +153,7 @@ export function AboutPage() {
             <p className="mt-5 text-copy leading-relaxed text-white/70">{aboutPage.story[1]}</p>
           </div>
           <div className="lg:col-span-5 lg:col-start-8 lg:pt-4">
-            <div className="rounded-3xl border border-white/12 bg-[#170d26] p-7 sm:p-9">
+            <div className="rounded-3xl border border-white/12 bg-panel p-7 sm:p-9">
               <p className="label text-white/60">Milestones</p>
               <div className="mt-7">
                 <Route stops={aboutPage.milestones.map((m) => ({ tag: m.when, title: m.title, text: m.text }))} />
@@ -159,7 +164,7 @@ export function AboutPage() {
       </section>
 
       {/* values */}
-      <section className="border-t border-white/10 bg-[#170d26]">
+      <section className="border-t border-white/10 bg-panel">
         <div className="wrap py-20 lg:py-28">
           <SectionHead
             kicker="What we stand for"
@@ -173,10 +178,7 @@ export function AboutPage() {
           </SectionHead>
           <ul className="mt-12 grid gap-3 lg:mt-14 lg:grid-cols-3">
             {aboutPage.values.map((v, i) => (
-              <li
-                key={v.title}
-                className={cx("rounded-3xl reveal flex flex-col p-8 lg:p-10", i === 0 ? "bg-gold-400 text-brand-950" : "bg-[#241338] text-white")}
-              >
+              <li key={v.title} className={cx("rounded-3xl reveal flex flex-col p-8 lg:p-10", i === 0 ? "bg-gold-400 text-brand-950" : "bg-raised text-white")}>
                 <span className={cx("label tabular-nums", i === 0 ? "text-brand-950/60" : "text-white/55")}>0{i + 1}</span>
                 <h3 className="display mt-10 text-title lg:text-title-s xl:text-title">{v.title}</h3>
                 <p className={cx("mt-3 text-copy leading-relaxed", i === 0 ? "text-brand-950/80" : "text-white/70")}>{v.text}</p>
@@ -292,7 +294,7 @@ export function TeamPage() {
       </section>
 
       {/* functions */}
-      <section className="border-t border-white/10 bg-[#170d26]">
+      <section className="border-t border-white/10 bg-panel">
         <div className="wrap py-20 lg:py-28">
           <SectionHead
             kicker="How the team works"
@@ -313,7 +315,7 @@ export function TeamPage() {
                 <span className="grid size-11 place-items-center rounded-full border border-gold-400/60 text-gold-400">
                   <Icon name={f.icon} size={19} stroke={1.7} />
                 </span>
-                <h3 className="text-title-s font-bold text-white">{f.title}</h3>
+                <h3 className="text-title-s font-semibold text-white">{f.title}</h3>
                 <p className="col-start-2 text-copy leading-relaxed text-white/70 lg:col-start-auto">{f.text}</p>
                 <span className="label hidden tabular-nums text-white/40 lg:block">0{i + 1}</span>
               </li>
@@ -327,7 +329,7 @@ export function TeamPage() {
       {/* careers */}
       <section className="border-t border-white/10">
         <div className="wrap py-20 lg:py-24">
-          <div className="rounded-[2rem] grid gap-x-12 gap-y-6 border border-gold-400/40 bg-[#1c1030] p-8 sm:p-12 lg:grid-cols-12">
+          <div className="rounded-4xl grid gap-x-12 gap-y-6 border border-gold-400/40 bg-card p-8 sm:p-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <Kicker>Careers</Kicker>
               <h2 className="display reveal mt-5 text-h2 text-white">
@@ -375,14 +377,14 @@ export function ContactPage() {
               <a
                 href={c.href}
                 {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="rounded-2xl group flex items-center gap-4 bg-[#1c1030] p-5 transition-colors hover:bg-brand-800"
+                className="rounded-2xl group flex items-center gap-4 bg-card p-5 transition-colors hover:bg-brand-800"
               >
                 <span className="grid size-11 shrink-0 place-items-center rounded-full bg-gold-400 text-brand-950">
                   <Icon name={c.icon} size={19} />
                 </span>
                 <span className="min-w-0">
                   <span className="label block text-white/55">{c.label}</span>
-                  <span className="mt-1 block break-all text-copy font-bold text-white xl:text-title-s group-hover:text-gold-400">{c.value}</span>
+                  <span className="mt-1 block break-all text-copy font-semibold text-white xl:text-title-s group-hover:text-gold-400">{c.value}</span>
                 </span>
               </a>
             </li>
@@ -390,7 +392,7 @@ export function ContactPage() {
         </ul>
       </PageHero>
 
-      <section className="border-t border-white/10 bg-[#170d26]">
+      <section className="border-t border-white/10 bg-panel">
         <div className="wrap grid gap-x-14 gap-y-14 py-16 lg:grid-cols-12 lg:py-24">
           <div className="rounded-3xl border border-white/12 bg-night p-6 sm:p-10 lg:col-span-7">
             <Kicker>Request a quotation</Kicker>
@@ -436,7 +438,7 @@ export function ContactPage() {
         </div>
       </section>
 
-      <section className="border-t border-white/10 bg-[#170d26]">
+      <section className="border-t border-white/10 bg-panel">
         <div className="wrap grid gap-x-16 gap-y-10 py-20 lg:grid-cols-12 lg:py-24">
           <div className="lg:col-span-4">
             <Kicker>Before you book</Kicker>

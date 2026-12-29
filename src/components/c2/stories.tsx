@@ -57,7 +57,7 @@ export function CaseGrid({ short = false }: { short?: boolean }) {
                 />
                 <span className="absolute inset-0 bg-gradient-to-t from-night from-25% via-night/85 via-52% to-transparent to-82%" />
                 <span className={cx("relative block p-7", !small && "lg:p-9")}>
-                  <span className="block text-note font-semibold text-gold-400">
+                  <span className="block text-note font-medium text-gold-400">
                     {networkById(c.network).name} · {c.kind}
                   </span>
                   <span className={cx("display mt-3 block text-white", small ? "text-title-s" : "text-h3")}>{c.title}</span>
@@ -77,7 +77,7 @@ export function CaseGrid({ short = false }: { short?: boolean }) {
             <li
               key={s.title}
               className={cx(
-                "reveal flex flex-col overflow-clip rounded-3xl border border-dashed border-white/20 bg-[#1c1030]",
+                "reveal flex flex-col overflow-clip rounded-3xl border border-dashed border-white/20 bg-card",
                 short ? "lg:col-span-3" : "lg:col-span-6",
               )}
             >
@@ -150,7 +150,7 @@ export function Testimonials() {
                 <figcaption className="mt-auto flex items-center gap-4 pt-8">
                   <Portrait person={t} className="size-16" />
                   <span>
-                    <span className="block text-copy font-bold text-white">{t.name}</span>
+                    <span className="block text-copy font-semibold text-white">{t.name}</span>
                     <span className="mt-0.5 block text-note text-gold-400">
                       {t.role}, {t.company}
                     </span>
@@ -161,7 +161,7 @@ export function Testimonials() {
           ))}
           {testimonials.length === 0 &&
             Array.from({ length: testimonialSlots }, (_, i) => (
-              <li key={i} className="reveal flex min-h-64 flex-col items-start rounded-3xl border border-dashed border-white/20 bg-[#1c1030] p-8">
+              <li key={i} className="reveal flex min-h-64 flex-col items-start rounded-3xl border border-dashed border-white/20 bg-card p-8">
                 <PlaceholderTag />
                 <p className="mt-6 text-copy leading-relaxed text-white/75">A client&rsquo;s words about working with Krish Outdoor Media will appear here.</p>
                 <p className="mt-auto pt-8 text-note text-white/60">Name, designation and company to be confirmed</p>
@@ -199,7 +199,7 @@ export function TeamLife() {
                 <LifeCover category={item} className="aspect-[4/3] sm:aspect-[3/2]" />
                 <span className="flex flex-1 items-end justify-between gap-6 p-6 sm:p-7">
                   <span>
-                    <span className="block text-title font-bold leading-tight text-white">{item.title}</span>
+                    <span className="block text-title font-semibold leading-tight text-white">{item.title}</span>
                     <span className="mt-2 block text-copy leading-relaxed text-white/75">{item.text}</span>
                     <span className="mt-4 flex items-center gap-2 text-note font-semibold text-gold-400">
                       <Icon name="camera" size={18} /> Photos and videos

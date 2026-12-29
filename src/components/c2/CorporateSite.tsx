@@ -10,12 +10,12 @@ import { PlaceholderTag } from "./PlaceholderTag";
 export function CorporateSite() {
   const button = "label inline-flex shrink-0 items-center gap-3 whitespace-nowrap rounded-full px-7 py-[1.15rem] max-sm:px-5 max-sm:tracking-[0.08em]!";
   return (
-    <div className="flex flex-col gap-7 rounded-3xl border border-white/12 bg-[#1c1030] p-7 sm:p-9 lg:flex-row lg:items-center lg:gap-10">
+    <div className="flex flex-col gap-7 rounded-3xl border border-white/12 bg-card p-7 sm:p-9 lg:flex-row lg:items-center lg:gap-10">
       <span className="self-start rounded-2xl bg-white px-5 py-3.5 lg:self-center">
         <Logo className="h-14 w-auto" />
       </span>
       <div className="lg:flex-1">
-        <h3 className="text-title font-bold leading-tight text-white">More about {company.legalName}</h3>
+        <h3 className="text-title font-semibold leading-tight text-white">More about {company.legalName}</h3>
         <p className="mt-2 max-w-[56ch] text-copy leading-relaxed text-white/70">
           See our other business verticals, company background and capabilities on the corporate website.
         </p>

@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { brandFiles } from "@/content/cms";
 import { pictureOf, type ImageName } from "@/content/media";
 import { asset } from "@/lib/site";
 
@@ -48,17 +49,17 @@ export function Img({ name, alt, className, style, priority = false, phone }: Pr
   );
 }
 
-/** The company logo, exactly as supplied (vector, original colours). */
+/** The company logo, exactly as supplied (vector, original colours), unless the team has uploaded another one in the CMS. */
 export function Logo({ className, variant = "full" }: { className?: string; variant?: "full" | "mark" }) {
   const full = variant === "full";
+  const uploaded = full ? brandFiles.logo : brandFiles.mark;
+  const { w, h, src } = uploaded
+    ? pictureOf(uploaded)
+    : full
+      ? { w: 558, h: 205, src: asset("/brand/logo.svg") }
+      : { w: 140, h: 152, src: asset("/brand/mark.svg") };
   return (
-    // eslint-disable-next-line @next/next/no-img-element -- SVG logo served as a static file
-    <img
-      src={asset(full ? "/brand/logo.svg" : "/brand/mark.svg")}
-      width={full ? 558 : 140}
-      height={full ? 205 : 152}
-      alt={full ? "Krish Intratrade Pvt. Ltd. — Outdoor Media" : "Krish"}
-      className={className}
-    />
+    // eslint-disable-next-line @next/next/no-img-element -- a small drawing, served as it is
+    <img src={src} width={w} height={h} alt={full ? "Krish Intratrade Pvt. Ltd. — Outdoor Media" : "Krish"} className={className} />
   );
 }

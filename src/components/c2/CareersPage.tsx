@@ -17,6 +17,7 @@ export function CareersPage() {
       <PageHero
         crumb="Careers"
         label="Careers"
+        mediaFirst
         title={
           <>
             Grow <span className="text-gold-400">with Krish</span>
@@ -64,7 +65,7 @@ function Culture() {
             <dl className="mt-9">
               {aboutPage.values.map((v) => (
                 <div key={v.title} className="border-t border-white/12 py-5">
-                  <dt className="text-title-s font-bold text-white">{v.title}</dt>
+                  <dt className="text-title-s font-semibold text-white">{v.title}</dt>
                   <dd className="mt-1.5 text-copy leading-relaxed text-white/70">{v.text}</dd>
                 </div>
               ))}
@@ -76,7 +77,7 @@ function Culture() {
                 <a href={lifeHref(item)} className="group relative block h-56 overflow-clip rounded-3xl sm:h-72">
                   <LifeCover category={item} className="size-full" />
                   <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night from-15% to-transparent" />
-                  <span className="absolute inset-x-5 bottom-5 text-copy font-bold leading-tight text-white transition-colors group-hover:text-gold-400 sm:text-title-s">
+                  <span className="absolute inset-x-5 bottom-5 text-copy font-semibold leading-tight text-white transition-colors group-hover:text-gold-400 sm:text-title-s">
                     {item.title}
                   </span>
                 </a>
@@ -96,7 +97,7 @@ function Culture() {
                 <figcaption className="mt-auto flex items-center gap-4 pt-7">
                   <Portrait person={s} className="size-16" />
                   <span>
-                    <span className="block font-bold text-white">{s.name}</span>
+                    <span className="block font-semibold text-white">{s.name}</span>
                     <span className="mt-0.5 block text-note text-gold-400">{s.role}</span>
                   </span>
                 </figcaption>
@@ -131,7 +132,7 @@ function Day() {
     { title: "On the ground", text: careersPage.fieldWork, href: null, icon: "pin" as const },
   ];
   return (
-    <section id="workplace" className="border-t border-white/10 bg-[#170d26]">
+    <section id="workplace" className="border-t border-white/10 bg-panel">
       <div className="wrap py-20 lg:py-28">
         <SectionHead
           kicker="Work environment"
@@ -148,7 +149,7 @@ function Day() {
           {careersPage.day.map((d, i) => (
             <li key={d.when} className="reveal group">
               <div className="mb-5 hidden items-center gap-3 lg:flex" aria-hidden="true">
-                <span className="size-3.5 shrink-0 rounded-full bg-gold-400 shadow-[0_0_14px_2px_rgb(255_201_5/0.5)]" />
+                <span className="size-3.5 shrink-0 rounded-full bg-gold-400 shadow-[0_0_14px_2px_color-mix(in_srgb,var(--color-gold-400)_50%,transparent)]" />
                 <span className={cx("h-0.5 flex-1 rounded-full", i < 3 ? "bg-gold-400/50" : "bg-gradient-to-r from-gold-400/50 to-transparent")} />
               </div>
               <div className="flex h-full flex-col overflow-clip rounded-3xl border border-white/12 bg-night lg:h-[calc(100%-2.125rem)]">
@@ -156,7 +157,7 @@ function Day() {
                   <Img name={d.image} alt="" className="size-full object-cover transition-transform duration-[1200ms] ease-out-expo group-hover:scale-105" />
                 </div>
                 <div className="p-6">
-                  <p className="text-copy font-semibold text-gold-400">{d.when}</p>
+                  <p className="text-copy font-medium text-gold-400">{d.when}</p>
                   <h3 className="display mt-2 text-title text-white">{d.title}</h3>
                   <p className="mt-2.5 text-copy leading-relaxed text-white/75">{d.text}</p>
                 </div>
@@ -173,7 +174,7 @@ function Day() {
                 <Icon name={p.icon} size={19} />
               </span>
               <div>
-                <h3 className="text-title-s font-bold text-white">{p.title}</h3>
+                <h3 className="text-title-s font-semibold text-white">{p.title}</h3>
                 <p className="mt-1.5 text-copy leading-relaxed text-white/70">{p.text}</p>
                 {p.href && (
                   <a
@@ -220,7 +221,7 @@ function Growth() {
               style={{ "--n": i } as CSSProperties}
             >
               <span className="display order-2 text-title-s text-gold-400 lg:order-none lg:text-h3">{i + 1}</span>
-              <span className="text-copy font-bold leading-tight">{level}</span>
+              <span className="text-copy font-semibold leading-tight">{level}</span>
             </li>
           ))}
         </ol>
@@ -236,9 +237,9 @@ function Growth() {
           </div>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {benefits.map((b) => (
-              <li key={b.title} className={cx("reveal rounded-3xl border border-white/20 bg-[#1c1030] p-7", !b.text && "border-dashed")}>
+              <li key={b.title} className={cx("reveal rounded-3xl border border-white/20 bg-card p-7", !b.text && "border-dashed")}>
                 <Icon name={b.icon} size={30} stroke={1.5} className="text-gold-400" />
-                <h3 className="mt-6 text-title-s font-bold text-white">{b.title}</h3>
+                <h3 className="mt-6 text-title-s font-semibold text-white">{b.title}</h3>
                 <p className="mt-2 text-copy text-white/65">{b.text ?? "To be confirmed"}</p>
               </li>
             ))}
@@ -272,7 +273,7 @@ function Hiring() {
                 <Icon name={step.icon} size={22} stroke={1.8} />
               </span>
               <div className="md:mt-6">
-                <h3 className="text-title-s font-bold text-white">
+                <h3 className="text-title-s font-semibold text-white">
                   {i + 1}. {step.title}
                 </h3>
                 <p className="mt-1.5 max-w-[26ch] text-copy leading-relaxed text-white/70">{step.text}</p>

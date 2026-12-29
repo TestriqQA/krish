@@ -3,7 +3,9 @@
 
 /* ------------------------------------------------------------------ Brand tokens
    Purple and gold are sampled from the client's own artwork and logo file:
-   purple #693391 · gold #FFC905 · wordmark grey #6D6E71.                        */
+   purple #693391 · gold #FFC905 · wordmark grey #6D6E71.
+   The team can change the look in the CMS ("Website design"); src/content/theme.ts then sets the colours,
+   corners, --text-scale, --heading-scale and --display-* anew. Keep its copy of these colours the same.  */
 @theme {
   --color-brand-50: #f8f5fb;
   --color-brand-100: #efe8f6;
@@ -40,22 +42,30 @@
   --color-ink-950: #120c1a;
 
   --color-paper: #fbf9f6;
+  /* The dark backgrounds of Concept 2, from the footer up to the lightest card. */
+  --color-deep: #0d0716;
   --color-night: #120a1c;
+  --color-panel: #170d26;
+  --color-card: #1c1030;
+  --color-raised: #241338;
 
   /* Text sizes for Concept 2. Use only these, so the same kind of text has the same size on every page.
      note: captions and details · copy: normal text · lead: introductions and questions ·
      title-s and title: cards · h3, h2, h1, hero: headings · stat: big numbers.
-     Small uppercase labels and buttons take their size from .label.                                   */
-  --text-note: 0.9375rem;
-  --text-copy: 1.0625rem;
-  --text-lead: 1.1875rem;
-  --text-title-s: 1.3125rem;
-  --text-title: 1.625rem;
-  --text-h3: clamp(1.625rem, 2.8vw, 2.375rem);
-  --text-h2: clamp(2rem, 4.2vw, 3.5rem);
-  --text-h1: clamp(2.25rem, 5.4vw, 4.75rem);
-  --text-hero: clamp(1.75rem, 9vw, 6.5rem);
-  --text-stat: clamp(2.375rem, 4.2vw, 3.75rem);
+     Small uppercase labels and buttons take their size from .label.
+     Weights, also one per kind of text: 400 reading text · 500 details such as roles, dates and tags ·
+     600 titles, names, links, buttons and labels · 700 the wide display headings (.display).          */
+  --text-note: calc(0.9375rem * var(--text-scale, 1));
+  --text-copy: calc(1.0625rem * var(--text-scale, 1));
+  --text-lead: calc(1.1875rem * var(--text-scale, 1));
+  --text-title-s: calc(1.3125rem * var(--text-scale, 1));
+  --text-title: calc(1.625rem * var(--text-scale, 1));
+  --text-h3: calc(clamp(1.625rem, 2.8vw, 2.375rem) * var(--heading-scale, 1));
+  --text-h2: calc(clamp(2rem, 4.2vw, 3.5rem) * var(--heading-scale, 1));
+  --text-h1: calc(clamp(2.25rem, 5.4vw, 4.75rem) * var(--heading-scale, 1));
+  /* the banner on phones and tablets; on wider screens it uses h2, so that the picture has the room */
+  --text-hero: calc(clamp(1.5rem, 7.4vw, 3rem) * var(--heading-scale, 1));
+  --text-stat: calc(clamp(2.375rem, 4.2vw, 3.75rem) * var(--heading-scale, 1));
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --breakpoint-3xl: 112rem;
@@ -301,7 +311,7 @@ select.field {
   color: var(--color-ink-900);
 }
 .theme-c2 {
-  --surface: #1c1030;
+  --surface: var(--color-card);
   --fg: #ffffff;
   --muted: #b9a9cc;
   --line: rgb(255 255 255 / 0.14);
@@ -316,11 +326,22 @@ select.field {
   --field-bg: rgb(255 255 255 / 0.05);
   --field-line: rgb(255 255 255 / 0.2);
   --field-line-hover: rgb(255 255 255 / 0.4);
-  --bar-bg: rgb(18 10 28 / 0.92);
+  --bar-bg: color-mix(in srgb, var(--color-night) 92%, transparent);
   --focus: var(--color-gold-400);
+  /* How wide the content is. The header, the gold panels and the photo strip follow it too. */
+  --page: 85rem;
   background: var(--color-night);
   color: #ffffff;
   color-scheme: dark;
+}
+@media (min-width: 64rem) {
+  .theme-c2 {
+    /* about 5% of the screen stays free on each side of a laptop, up to 10% on a large monitor */
+    --page: min(90.5vw, clamp(85rem, 84vw, 96rem));
+  }
+  .theme-c2 .wrap {
+    max-width: calc(var(--page) + 6rem);
+  }
 }
 .theme-c3 {
   --surface: #ffffff;
@@ -341,9 +362,9 @@ select.field {
 /* ------------------------------------------------------------------ Concept 2 — "Momentum" type and shapes */
 .theme-c2 .display {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: var(--display-weight, 700);
   font-stretch: 125%;
-  text-transform: uppercase;
+  text-transform: var(--display-case, uppercase);
   line-height: 0.9;
   letter-spacing: -0.012em;
 }
@@ -378,7 +399,7 @@ select.field {
   bottom: calc(0.75rem + env(safe-area-inset-bottom));
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 1.25rem;
+  border-radius: calc(var(--radius) * 10 / 7);
   padding-bottom: 0;
 }
 
@@ -393,7 +414,7 @@ select.field {
   mask: radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
 }
 .orbit-tail {
-  background: conic-gradient(transparent 55%, rgb(134 88 174 / 0.7) 78%, var(--color-gold-400));
+  background: conic-gradient(transparent 55%, color-mix(in srgb, var(--color-brand-500) 70%, transparent) 78%, var(--color-gold-400));
   mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
 }
 /* Without motion every stage is lit, so the picture is complete when it stands still. */
@@ -504,7 +525,13 @@ select.field {
 .person-card {
   position: relative;
   border: 1px solid rgb(255 255 255 / 0.13);
-  background: radial-gradient(22rem circle at var(--x, 50%) var(--y, 0%), rgb(134 88 174 / var(--light, 0)), transparent 70%), #1c1030;
+  background:
+    radial-gradient(
+      22rem circle at var(--x, 50%) var(--y, 0%),
+      color-mix(in srgb, var(--color-brand-500) calc(var(--light, 0) * 100%), transparent),
+      transparent 70%
+    ),
+    var(--color-card);
   transition:
     --light 0.4s,
     border-color 0.3s,
@@ -523,8 +550,8 @@ select.field {
 @media (hover: hover) {
   .person-card:hover {
     --light: 0.42;
-    border-color: rgb(255 201 5 / 0.65);
-    box-shadow: 0 24px 60px -20px rgb(134 88 174 / 0.75);
+    border-color: color-mix(in srgb, var(--color-gold-400) 65%, transparent);
+    box-shadow: 0 24px 60px -20px color-mix(in srgb, var(--color-brand-500) 75%, transparent);
   }
   .person-card:hover .person-ring {
     transform: rotate(200deg);
@@ -572,12 +599,25 @@ select.field {
    dragging or using the keyboard inside the banner stops the line, and so the slider. Without motion nothing moves by itself. */
 /* The picture fades out where the text stands: downwards on phones, to the left on wide screens. */
 .slide-frame {
-  mask: linear-gradient(#000 45%, transparent);
+  mask: linear-gradient(#000 55%, transparent);
 }
 @media (min-width: 64rem) {
+  /* The picture comes out of the dark where the text ends, whatever the width of the screen. */
   .slide-frame {
-    mask: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.55) 30%, #000 62%);
+    --start: 18vw;
+    --text: calc((100vw - var(--page)) / 2 - var(--start));
+    left: var(--start);
+    mask: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.33) calc(var(--text) + 26rem), #000 calc(var(--text) + 46rem));
   }
+}
+/* keeps the words clear of a bright picture without hiding it */
+.hero-slider .hero-hold {
+  text-shadow:
+    0 0 0.35em color-mix(in srgb, var(--color-night) 65%, transparent),
+    0 0 1.4em var(--color-night);
+}
+.hero-slider .hero-hold button {
+  text-shadow: none;
 }
 .slide-line {
   transform: scaleX(1);
@@ -588,6 +628,7 @@ select.field {
     animation: slide-line 4.5s linear both;
   }
   .hero-dragging .slide-line,
+  .hero-paused .slide-line,
   .hero-slider:has(:focus-visible) .slide-line {
     animation-play-state: paused;
   }
@@ -614,12 +655,12 @@ select.field {
   --pl-line: #7a6594;
   --pl-glass: #2b1941;
   --pl-ink: #0b0512;
-  --pl-paper: #1c1030;
+  --pl-paper: var(--color-card);
   --pl-active: var(--color-gold-400);
   --pl-wave: var(--color-brand-500);
   --pl-zone: #4b2d6a;
   --pl-zone-line: #a481c6;
-  --pl-marker-line: #120a1c;
+  --pl-marker-line: var(--color-night);
   --pl-roof: #5b3f7a;
   --pl-counter: #35204e;
   --pl-font: inherit;
