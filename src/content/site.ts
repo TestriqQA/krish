@@ -1,5 +1,5 @@
 /**
- * All copy and data for the design concepts, in one typed file.
+ * All copy and data of the website, in one typed file.
  *
  * Every fact here comes from the client's questionnaire, company deck and 2026–27 rate card.
  * Deliberately left out until the client confirms them: prices (never shown publicly),
@@ -8,7 +8,7 @@
  * This is the text the website starts with. Whatever the client's team publishes in the CMS replaces it: see
  * `cms.ts` next to this file. To change something on the website, change it in the CMS, not here.
  */
-import type { ConceptId, SubPage } from "@/lib/site";
+import type { SubPage } from "@/lib/site";
 import type { IconChoice } from "@/components/shared/Icon";
 import * as cms from "./cms";
 import type { ImageName } from "./media";
@@ -56,34 +56,18 @@ export const whatsappLink = (text = "Hello Krish Outdoor Media, I would like to 
 
 export type NavItem = { label: string; page?: SubPage; hash?: string };
 
-/** Each concept's homepage sections. The inner pages follow in navFor. */
-const homeSections: Record<ConceptId, NavItem[]> = {
-  1: [
-    { label: "Media network", hash: "network" },
-    { label: "Formats", hash: "formats" },
-    { label: "Coverage", hash: "coverage" },
-  ],
-  2: [
-    { label: "Media network", hash: "network" },
-    { label: "Formats", hash: "formats" },
-    { label: "Case studies", page: "case-studies" },
-  ],
-  3: [
-    { label: "Plan a campaign", hash: "top" },
-    { label: "Media catalogue", hash: "formats" },
-    { label: "Placement guide", hash: "placements" },
-  ],
-};
-
-export const navFor = (id: ConceptId): NavItem[] => [
-  ...homeSections[id],
+/** The menu, in order. An entry with `hash` jumps to a section of the homepage. */
+export const navItems: readonly NavItem[] = [
+  { label: "Media network", hash: "network" },
+  { label: "Formats", hash: "formats" },
+  { label: "Case studies", page: "case-studies" },
   { label: "About", page: "about" },
   { label: "Team", page: "team" },
-  ...(id === 2 ? [{ label: "Careers", page: "careers" } as const] : []),
+  { label: "Careers", page: "careers" },
   { label: "Contact", page: "contact" },
 ];
 
-/* ------------------------------------------------------------------ Hero slides (Concept 2)
+/* ------------------------------------------------------------------ Hero slides
    The homepage banner. Each entry is one slide and will be one document in the CMS, so the client's team can
    add, reorder and replace them. Pictures: 2560 × 1440 px, without text on them. */
 
@@ -1017,7 +1001,7 @@ export const workflowIcons: readonly IconChoice[] = [
   cms.workflowIcons.maintenance ?? "shield",
 ];
 
-/* ------------------------------------------------------------------ People (Concept 2)
+/* ------------------------------------------------------------------ People
    The client has not sent names, photographs or profiles yet. Roles and descriptions below are drafts.
    Fill in `name`, `photo`, `experience` and `linkedin` as they arrive: each one replaces its own placeholder. */
 
@@ -1807,7 +1791,7 @@ export const caseSlots: readonly { title: string; image: ImageName; imageAlt: st
 /** What each campaign needs before it can be published. */
 export const caseNeeds = "Brand name with permission, campaign dates, locations, photographs and results";
 
-/* ------------------------------------------------------------------ Careers page (Concept 2)
+/* ------------------------------------------------------------------ Careers page
    The client has not sent vacancies, staff photographs, quotes, benefits, job levels or hiring steps yet.
    Everything marked "sample" or "placeholder" below is also marked on the page. Replace it, never just unmark it. */
 

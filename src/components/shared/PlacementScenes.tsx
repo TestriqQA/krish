@@ -3,7 +3,7 @@ import { cx } from "@/lib/site";
 import type { IconName } from "./Icon";
 
 /* Drawings of a bus, a train and a station with every advertising placement numbered.
-   The colours are CSS variables (--pl-…), so a concept can recolour them; the defaults suit a white page. */
+   The colours are CSS variables (--pl-…), so a theme can recolour them; the defaults suit a white page. */
 
 /* ------------------------------------------------------------------ Drawing kit */
 

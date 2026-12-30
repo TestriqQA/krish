@@ -1,5 +1,5 @@
 /**
- * Turns the form "Website design" in the CMS into CSS. The page of Concept 2 puts it after its own stylesheet,
+ * Turns the form "Website design" in the CMS into CSS. The layout puts it after its own stylesheet,
  * so an empty form changes nothing.
  *
  * The team picks three colours; every other shade keeps its distance to them, as in the original design.

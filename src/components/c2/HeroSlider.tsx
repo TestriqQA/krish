@@ -169,7 +169,7 @@ export function HeroSlider() {
                     <QuoteButton className={primaryBtn}>
                       Get a quote <Icon name="arrow-right" size={17} stroke={2.2} />
                     </QuoteButton>
-                    <a href={pageHref(2, "", s.button.hash)} className="label group inline-flex items-center gap-2.5 py-3 text-white">
+                    <a href={pageHref("", s.button.hash)} className="label group inline-flex items-center gap-2.5 py-3 text-white">
                       <span className="border-b-2 border-white/35 pb-1 transition-colors group-hover:border-gold-400">{s.button.label}</span>
                       <Icon name="arrow-down" size={16} stroke={2.2} className="text-gold-400" />
                     </a>

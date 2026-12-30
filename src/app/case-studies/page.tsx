@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/c2/Header";
-import { TeamPage } from "@/components/c2/pages";
+import { CaseStudiesPage } from "@/components/c2/morePages";
 import { Footer } from "@/components/c2/sections";
 
-export const metadata: Metadata = { title: "Team · Concept 2 · Momentum" };
+export const metadata: Metadata = { title: "Case studies" };
 
 export default function Page() {
   return (
     <>
       <Header />
       <main id="main">
-        <TeamPage />
+        <CaseStudiesPage />
       </main>
       <Footer />
     </>

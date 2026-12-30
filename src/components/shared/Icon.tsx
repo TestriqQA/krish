@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode, SVGProps } from "react";
 import { iconPicture } from "./ownIcon";
 
 /**
- * A small hand-picked icon set (24px grid, stroke-based) so each concept can tune the
+ * A small hand-picked icon set (24px grid, stroke-based) so each place can tune the
  * stroke weight to its typography instead of inheriting a library default.
  * The ones that the client's team can choose in the CMS are listed in studio/schemas/icons.ts.
  */

@@ -10,7 +10,7 @@ import { SectionHead } from "./sections";
 
 /**
  * "Where will my ad be?", answered with a drawing. Pick a bus, a train or a station, then a number on the
- * drawing or in the list to light up that placement. The drawings are shared with Concept 3.
+ * drawing or in the list to light up that placement.
  */
 export function PlacementGuide() {
   const { open } = useQuote();

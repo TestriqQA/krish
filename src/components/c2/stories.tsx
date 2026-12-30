@@ -21,8 +21,8 @@ import { SectionHead } from "./sections";
 
 /* ------------------------------------------------------------------ Case studies */
 
-export const lifeHref = (c: LifeCategory) => asset(`/concept-2/life/${c.slug}/`);
-export const caseHref = (c: CaseStudy) => asset(`/concept-2/case-studies/${c.slug}/`);
+export const lifeHref = (c: LifeCategory) => asset(`/life/${c.slug}/`);
+export const caseHref = (c: CaseStudy) => asset(`/case-studies/${c.slug}/`);
 
 /**
  * The case studies as picture cards. On the homepage (`short`): the first one large and two smaller ones.
@@ -117,7 +117,7 @@ export function CaseStudies() {
         <div className="mt-12 lg:mt-14">
           <CaseGrid short />
         </div>
-        <a href={pageHref(2, "case-studies")} className="label mt-8 inline-flex items-center gap-2.5 text-gold-400 transition-colors hover:text-gold-300">
+        <a href={pageHref("case-studies")} className="label mt-8 inline-flex items-center gap-2.5 text-gold-400 transition-colors hover:text-gold-300">
           All case studies <Icon name="arrow-right" size={16} stroke={2.2} />
         </a>
       </div>

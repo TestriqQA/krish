@@ -42,7 +42,7 @@ export function PageHero({ parent, crumb, label, title, lead, actions, children,
         {/* With mediaFirst, below lg this column dissolves into the grid, so the breadcrumb, the picture and the text can be reordered. */}
         <div className={cx("lg:col-span-7", mediaFirst && "max-lg:contents")}>
           <nav aria-label="Breadcrumb" className="label rise text-white/60">
-            <a href={pageHref(2)} className="hover:text-gold-400">
+            <a href={pageHref()} className="hover:text-gold-400">
               Home
             </a>
             {slash}
@@ -337,7 +337,7 @@ export function TeamPage() {
             </div>
             <div className="self-end lg:col-span-6 lg:col-start-7">
               <p className="text-copy leading-relaxed text-white/75">{teamPage.careers}</p>
-              <a href={pageHref(2, "careers")} className={cx(goldLink, "mt-6")}>
+              <a href={pageHref("careers")} className={cx(goldLink, "mt-6")}>
                 See careers <Icon name="arrow-right" size={16} stroke={2.2} />
               </a>
             </div>
@@ -444,7 +444,7 @@ export function ContactPage() {
             <h2 className="display reveal mt-5 text-h2 text-white">
               Good <span className="text-gold-400">to know</span>
             </h2>
-            <a href={pageHref(2, "", "faq")} className={cx(goldLink, "mt-6")}>
+            <a href={pageHref("", "faq")} className={cx(goldLink, "mt-6")}>
               All questions <Icon name="arrow-right" size={15} stroke={2.2} />
             </a>
           </div>

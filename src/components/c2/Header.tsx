@@ -9,7 +9,7 @@ import { useNav } from "@/components/shared/useNav";
 import { QuoteButton } from "@/components/shared/Quote";
 
 export function Header() {
-  const { items, home } = useNav(2);
+  const { items, home } = useNav();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 

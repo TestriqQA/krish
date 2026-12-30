@@ -4,14 +4,14 @@ A record of what was researched, discussed, decided and built for the new Krish 
 
 ## 1. At a glance
 
-|                    |                                                                                                     |
-| ------------------ | --------------------------------------------------------------------------------------------------- |
-| Client             | Krish Intratrade Pvt. Ltd. (KIPL), advertising division: Krish Outdoor Media                        |
-| Deliverable so far | Three design concepts as working, coded pages; Concept 2 is being refined into the final design     |
-| Live demo          | <https://krish.cinuteinfomedia.com/>                                                                |
-| Code               | <https://github.com/TestriqQA/krish>, branch `main`                                                 |
-| Stack              | Next.js 16.5.1 (static export), React 19.3.1, Tailwind CSS 4, TypeScript; Sanity planned as the CMS |
-| Status             | Client chose Concept 2 (Momentum) on 18 December 2026; first round of refinements in progress       |
+|                    |                                                                                                          |
+| ------------------ | -------------------------------------------------------------------------------------------------------- |
+| Client             | Krish Intratrade Pvt. Ltd. (KIPL), advertising division: Krish Outdoor Media                             |
+| Deliverable so far | The website with six pages in its final design, plus one page per case study and part of "Life at Krish" |
+| Live demo          | <https://krish.cinuteinfomedia.com/>                                                                     |
+| Code               | <https://github.com/TestriqQA/krish>, branch `main`                                                      |
+| Stack              | Next.js 16.5.1 (static export), React 19.3.1, Tailwind CSS 4, TypeScript; Sanity planned as the CMS      |
+| Status             | Client chose Concept 2 (Momentum) on 18 December 2026; first round of refinements in progress            |
 
 ## 2. Timeline
 
@@ -71,7 +71,9 @@ The client refers to a signed scope of work (SOW). It is not in this repository;
 
 **Careers page (30 December 2026):** "A day at Krish" and the office boxes below it were removed at the client's request. Its fields are hidden in the CMS, not deleted. "Why Krish" was removed from the About page the same day, because it repeated the homepage's cards.
 
-**CMS forms (30 December 2026):** the Studio shows only what Concept 2 uses. Fields that only Concepts 1 and 3 read (a network's full name, heading and extra pictures, a format's placement and regions, and so on) are marked `unused()` in `studio/schemas`: hidden, not deleted. A network has one picture, the one on the homepage.
+**CMS forms (30 December 2026):** the Studio shows only what Concept 2 uses. Fields that only the removed Concepts 1 and 3 read (a network's full name, heading and extra pictures, a format's placement and regions, and so on) are marked `unused()` in `studio/schemas`: hidden, not deleted. A network has one picture, the one on the homepage.
+
+**One website instead of three concepts (30 December 2026):** Concept 2 moved from `/concept-2/` to `/`, the entry page with three buttons and Concepts 1 and 3 were removed, and the page titles no longer name a concept. The old code is in the Git history up to commit `c7f25cb`. Links to `/concept-2/…` do not work in this version.
 
 ## 3. What the client sells
 
@@ -100,7 +102,7 @@ The site lists 12 formats as available. Six more are marked "Coming soon", all M
 | WhatsApp                | A simple click-to-chat link on the booking number                                        |
 | Language                | English first, with Marathi possible later                                               |
 | Enquiries (planned)     | Google Sheet plus email                                                                  |
-| Home page of the demo   | Logo and three buttons only, no concept switcher inside the concepts                     |
+| Home page of the demo   | Logo and three buttons only, until the concepts were removed on 30 December 2026         |
 
 ## 5. The three concepts
 
@@ -160,7 +162,7 @@ The site lists 12 formats as available. Six more are marked "Coming soon", all M
 
 **Build steps**
 
-1. Remove the other two concepts and put the chosen homepage at `/`.
+1. Done on 30 December 2026: the other two concepts removed, the chosen homepage at `/`.
 2. Build the network and format pages, the campaign gallery and news.
 3. Connect Sanity, with no price fields in the schema.
 4. Connect the enquiry form with spam protection, and add analytics and enquiry tracking.
@@ -181,7 +183,7 @@ The site lists 12 formats as available. Six more are marked "Coming soon", all M
 - To see drafts on your own computer before publishing: `npm run preview:drafts` inside `studio/`, then `npm run content` in the website to go back. Never commit `cms.json` from a drafts run.
 - Hero slides can have a second, upright picture for phones (1080 × 1350).
 - The second button of a hero slide can open the media catalogue on one network: #formats-msrtc, #formats-railway (both railways), #formats-nmmt, #formats-nagpur-metro. These addresses also work in e-mails and on other pages.
-- The width of the content on every page of Concept 2 is one value, --page in globals.css. Use .wrap or var(--page) in new sections.
+- The width of the content on every page is one value, --page in globals.css. Use .wrap or var(--page) in new sections.
 - `studio/scripts/seed.ts` copied the starting texts into the CMS. It creates only what is missing and never overwrites.
 - Every photograph, the logo, the browser tab icon and the moving wall on the careers page can be changed in the CMS. Until a field is filled, the website shows the file from `public/`.
 - Videos: a hero slide can have a silent video (MP4, up to 15 MB; tablets and computers only, phones keep the picture). Events take a YouTube link or an uploaded video (up to 60 MB).

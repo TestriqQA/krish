@@ -42,7 +42,7 @@ export function CaseStudyPage({ study: c }: { study: CaseStudy }) {
   return (
     <>
       <PageHero
-        parent={{ label: "Case studies", href: pageHref(2, "case-studies") }}
+        parent={{ label: "Case studies", href: pageHref("case-studies") }}
         crumb={c.title}
         label={`${network.name} · ${c.kind}`}
         title={c.title}

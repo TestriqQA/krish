@@ -19,7 +19,7 @@ export function useQuote() {
 }
 
 /**
- * Wraps a concept page and owns the single "Request a quotation" dialog.
+ * Wraps the pages and owns the single "Request a quotation" dialog.
  * Any button on the page opens it through useQuote().open(), optionally pre-selecting networks or formats.
  * The dialog is a native <dialog>: focus trapping, Esc to close and the backdrop come from the browser.
  */
@@ -70,7 +70,7 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/** A button that opens the quote dialog. Styling is left to each concept. */
+/** A button that opens the quote dialog. Styling is left to the place that uses it. */
 export function QuoteButton({ children, className, preset }: { children: ReactNode; className?: string; preset?: Preset }) {
   const { open } = useQuote();
   return (

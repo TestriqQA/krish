@@ -14,7 +14,7 @@ export function LifePage({ category: c }: { category: LifeCategory }) {
   const others = teamLife.items.filter((x) => x.slug !== c.slug);
   return (
     <>
-      <PageHero parent={{ label: "Team", href: pageHref(2, "team") }} crumb={c.title} label="Life at Krish" title={c.title} lead={c.text} />
+      <PageHero parent={{ label: "Team", href: pageHref("team") }} crumb={c.title} label="Life at Krish" title={c.title} lead={c.text} />
 
       <section>
         <div className="wrap grid gap-20 pb-20 lg:gap-28 lg:pb-28">

@@ -12,20 +12,18 @@ For a developer picking this project up on another computer. Written on 18 Decem
 ## Where the project stands
 
 - We are building a website for **Krish Outdoor Media**, the outdoor and transit advertising division of Krish Intratrade Pvt. Ltd. The user is the developer; Krish is their client.
-- **Done:** three design concepts as working pages, each with a homepage and About, Team and Contact pages. Concept 2 has three more kinds of page: Careers, Case studies and one page per case study.
-- **Chosen:** the client approved **Concept 2 (Momentum)** on 18 December 2026. Build on Concept 2 only. Their feedback and its status are in section 2 of [PROJECT-NOTES.md](PROJECT-NOTES.md).
-- **Being refined:** Concept 2 now also has Careers and Case studies pages, testimonials and team activities. Anything marked "Placeholder" waits for client content.
-- **Not built yet:** Sanity CMS, sending the enquiry form, network and format pages, campaign gallery, news, analytics, privacy policy.
-- **Live demo:** <https://krish.cinuteinfomedia.com/>, hosted on Vercel and deployed from `main`.
+- **Done:** the homepage and the About, Team, Careers, Case studies and Contact pages, one page per case study and per part of "Life at Krish", and the Sanity CMS.
+- **Design:** the client approved Concept 2 (Momentum) of three on 18 December 2026. Since 30 December it is the website itself, at `/`; Concepts 1 and 3 were removed and are in the Git history up to commit `c7f25cb`. The client's feedback and its status are in section 2 of [PROJECT-NOTES.md](PROJECT-NOTES.md).
+- **Waiting for the client:** anything marked "Placeholder" or shown as a sample.
+- **Not built yet:** sending the enquiry form, network and format pages, campaign gallery, news, analytics, privacy policy and terms.
+- **Online demo:** <https://krish.cinuteinfomedia.com/> still shows the version of 29 December 2026, with the three concepts. It no longer updates; the website moves to a new host.
 
-| Page          | Concept                               |
-| ------------- | ------------------------------------- |
-| `/`           | Logo and three buttons only           |
-| `/concept-1/` | Prestige: light, editorial, corporate |
-| `/concept-2/` | Momentum: dark, bold, high-impact     |
-| `/concept-3/` | Navigator: interactive media planner  |
-
-Each concept also has `about/`, `team/` and `contact/`. Concept 2 also has `careers/`, `case-studies/` and `case-studies/<slug>/`.
+| Page                                          | What it is                          |
+| --------------------------------------------- | ----------------------------------- |
+| `/`                                           | Homepage                            |
+| `/about/`, `/team/`, `/careers/`, `/contact/` | Inner pages                         |
+| `/case-studies/`, `/case-studies/<slug>/`     | All case studies, and one page each |
+| `/life/<slug>/`                               | The parts of "Life at Krish"        |
 
 ## Setting up a new computer
 
@@ -67,39 +65,36 @@ Each concept also has `about/`, `team/` and `contact/`. Concept 2 also has `care
 
 ## Where to change things
 
-| To change                                               | Edit                                                                                                                                                                                                                |
-| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Any text, number, format, FAQ or office address         | `src/content/site.ts`                                                                                                                                                                                               |
-| The MSRTC bus-stand and district counts                 | `msrtcReach` in `src/content/site.ts`                                                                                                                                                                               |
-| Menu items                                              | `navFor` in `src/content/site.ts`                                                                                                                                                                                   |
-| Team page roles, Concepts 1 and 3                       | `teamPage` in `src/content/site.ts`                                                                                                                                                                                 |
-| Concept 2 leaders and team members (placeholders)       | `leadership` and `teamMembers` in `src/content/site.ts`; cards in `src/components/c2/people.tsx`                                                                                                                    |
-| Animated campaign ring on Concept 2 Team page           | `src/components/c2/CampaignOrbit.tsx`; its movement and the card hover effects are at the end of `src/app/globals.css`                                                                                              |
-| Text sizes in Concept 2                                 | the `--text-*` tokens in `src/app/globals.css`, used as `text-note`, `text-copy`, `text-lead`, `text-title-s`, `text-title`, `text-h3`, `text-h2`, `text-h1`, `text-hero` and `text-stat`. Do not add one-off sizes |
-| Sample people, testimonials and staff stories           | **`showSamples` in `src/content/site.ts` must be `false` before launch**; portraits in `src/components/c2/Avatar.tsx`                                                                                               |
-| Homepage banner slides                                  | `heroSlides` in `src/content/site.ts`; `src/components/c2/HeroSlider.tsx`                                                                                                                                           |
-| Network panels and media catalogue                      | `networks` and `formats` in `src/content/site.ts`; `src/components/c2/Networks.tsx`                                                                                                                                 |
-| Placement guide                                         | drawings and texts in `src/components/shared/PlacementScenes.tsx` (used by Concepts 2 and 3); `src/components/c2/PlacementGuide.tsx`                                                                                |
-| Life at Krish                                           | drawings in `src/components/c2/LifeArt.tsx` until there is content; `teamLife.items[].events` in `src/content/site.ts`: heading, date, text, photographs and videos; pages in `LifePage.tsx`, viewer in `life.tsx`  |
-| Case studies, testimonials, team activities             | `cases`, `testimonials` and `teamLife` in `src/content/site.ts`; sections in `src/components/c2/stories.tsx`, pages in `morePages.tsx`                                                                              |
-| Careers page                                            | `jobs`, `employeeStories` and `careersPage` in `src/content/site.ts`; page in `src/components/c2/CareersPage.tsx`; moving wall, openings and form in `careers.tsx`                                                  |
-| The three-button home page                              | `src/app/page.tsx`                                                                                                                                                                                                  |
-| A concept's homepage sections                           | `src/components/c1`, `c2` or `c3`, file `sections.tsx`                                                                                                                                                              |
-| A concept's About, Team and Contact pages               | the same folder, file `pages.tsx`                                                                                                                                                                                   |
-| A concept's header                                      | the same folder, file `Header.tsx`                                                                                                                                                                                  |
-| Concept 3's planner, catalogue, drawings and media plan | `HeroPlanner.tsx`, `Catalogue.tsx`, `Placement.tsx`, `PlanFlow.tsx`, `Planner.tsx` in `src/components/c3`                                                                                                           |
-| The quote form, including where it will send            | `src/components/shared/Quote.tsx`                                                                                                                                                                                   |
-| The coverage map                                        | `src/components/shared/MaharashtraMap.tsx`; towns are in `site.ts`                                                                                                                                                  |
-| Colours and each concept's theme                        | `src/app/globals.css` (`.theme-c1`, `.theme-c2`, `.theme-c3`)                                                                                                                                                       |
-| Fonts                                                   | each concept's `src/app/concept-N/layout.tsx`                                                                                                                                                                       |
-| Real MSRTC photos                                       | `scripts/build-photos.mjs`, then `npm run photos`                                                                                                                                                                   |
-| Logo and other images                                   | `scripts/build-assets.mjs`, then `npm run assets` (needs `docs/`)                                                                                                                                                   |
+| To change                                       | Edit                                                                                                                                                                                                                |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Any text, number, format, FAQ or office address | `src/content/site.ts`                                                                                                                                                                                               |
+| The MSRTC bus-stand and district counts         | `msrtcReach` in `src/content/site.ts`                                                                                                                                                                               |
+| Menu items                                      | `navItems` in `src/content/site.ts`                                                                                                                                                                                 |
+| Leaders and team members (placeholders)         | `leadership` and `teamMembers` in `src/content/site.ts`; cards in `src/components/c2/people.tsx`                                                                                                                    |
+| Animated campaign ring on the Team page         | `src/components/c2/CampaignOrbit.tsx`; its movement and the card hover effects are at the end of `src/app/globals.css`                                                                                              |
+| Text sizes                                      | the `--text-*` tokens in `src/app/globals.css`, used as `text-note`, `text-copy`, `text-lead`, `text-title-s`, `text-title`, `text-h3`, `text-h2`, `text-h1`, `text-hero` and `text-stat`. Do not add one-off sizes |
+| Sample people, testimonials and staff stories   | **`showSamples` in `src/content/site.ts` must be `false` before launch**; portraits in `src/components/c2/Avatar.tsx`                                                                                               |
+| Homepage banner slides                          | `heroSlides` in `src/content/site.ts`; `src/components/c2/HeroSlider.tsx`                                                                                                                                           |
+| Network panels and media catalogue              | `networks` and `formats` in `src/content/site.ts`; `src/components/c2/Networks.tsx`                                                                                                                                 |
+| Placement guide                                 | drawings and texts in `src/components/shared/PlacementScenes.tsx` ; `src/components/c2/PlacementGuide.tsx`                                                                                                          |
+| Life at Krish                                   | drawings in `src/components/c2/LifeArt.tsx` until there is content; `teamLife.items[].events` in `src/content/site.ts`: heading, date, text, photographs and videos; pages in `LifePage.tsx`, viewer in `life.tsx`  |
+| Case studies, testimonials, team activities     | `cases`, `testimonials` and `teamLife` in `src/content/site.ts`; sections in `src/components/c2/stories.tsx`, pages in `morePages.tsx`                                                                              |
+| Careers page                                    | `jobs`, `employeeStories` and `careersPage` in `src/content/site.ts`; page in `src/components/c2/CareersPage.tsx`; moving wall, openings and form in `careers.tsx`                                                  |
+| The order of the homepage                       | `src/app/page.tsx`; the sections are in `src/components/c2/sections.tsx`                                                                                                                                            |
+| The About, Team and Contact pages               | `src/components/c2/pages.tsx`                                                                                                                                                                                       |
+| The header                                      | `src/components/c2/Header.tsx`                                                                                                                                                                                      |
+| The quote form, including where it will send    | `src/components/shared/Quote.tsx`                                                                                                                                                                                   |
+| The coverage map                                | `src/components/shared/MaharashtraMap.tsx`; towns are in `site.ts`                                                                                                                                                  |
+| Colours and the theme                           | `src/app/globals.css` (`.theme-c2`)                                                                                                                                                                                 |
+| Font and page titles                            | `src/app/layout.tsx`                                                                                                                                                                                                |
+| Real MSRTC photos                               | `scripts/build-photos.mjs`, then `npm run photos`                                                                                                                                                                   |
+| Logo and other images                           | `scripts/build-assets.mjs`, then `npm run assets` (needs `docs/`)                                                                                                                                                   |
 
 ## Things that will trip you up
 
 - **Links:** use plain `<a>` tags with `pageHref()` or `asset()` from `src/lib/site.ts`, not `next/link`. The static export's prefetch files return 404 on plain hosts.
 - **Static export:** `output: "export"` is on, so server features such as API routes that read the request, redirects and image optimisation are not available. Sending the enquiry form needs an outside service, or a move to a Node host.
-- **Concept 2's typeface is very wide.** Long words such as "COLLABORATION" push the page past the edge of a phone. Check at 360 px after changing a heading.
+- **The typeface is very wide.** Long words such as "COLLABORATION" push the page past the edge of a phone. Check at 360 px after changing a heading.
 - **Screen-reader-only text inside a sideways-scrolling box** widens the whole page unless the box is `position: relative`.
 - **Sub-folder builds on Windows:** set `NEXT_PUBLIC_BASE_PATH` in PowerShell. Git Bash rewrites a value that starts with `/`.
 - **Generated files:** do not edit `src/content/images.gen.ts` or `photos.gen.ts` by hand.
@@ -108,13 +103,13 @@ Each concept also has `about/`, `team/` and `contact/`. Concept 2 also has `care
 
 1. Run `npx tsc --noEmit`, `npm run lint` and `npm run build`.
 2. Look at the changed pages at 360, 768 and 1440 px, and check that nothing scrolls sideways.
-3. Try the quote form, the filters, the media plan and the phone menu if the change could affect them.
+3. Try the quote form, the media catalogue and the phone menu if the change could affect them.
 4. After a push, check the Vercel status on the commit in GitHub. If it says "blocked", the demo still shows the old version: redeploy that commit from Vercel as the project owner.
 
 The browser test scripts used earlier were temporary and are not in the repository. They drove the installed Chrome in headless mode. If you write new ones, use real device emulation for phone widths, because a narrow browser window alone does not give a true phone layout.
 
 ## What comes next
 
-The full list is in section 8 of [PROJECT-NOTES.md](PROJECT-NOTES.md). In short: settle the open points with the client and get their missing material, remove the other two concepts, build the remaining pages, connect Sanity and the enquiry form, then test and launch.
+The full list is in section 8 of [PROJECT-NOTES.md](PROJECT-NOTES.md). In short: settle the open points with the client and get their missing material, build the remaining pages, connect the enquiry form, then test and launch.
 
 When something important changes, update this file and `PROJECT-NOTES.md`, so the next handoff starts from the truth.

@@ -19,7 +19,7 @@ export function SkipLink() {
 
 /**
  * Phone-only action bar pinned to the bottom of the screen: quote, WhatsApp and call are
- * always one thumb-tap away. Colours come from the concept's CSS variables.
+ * always one thumb-tap away. Colours come from the theme's CSS variables.
  */
 export function MobileActionBar() {
   const { open } = useQuote();

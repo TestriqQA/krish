@@ -42,14 +42,14 @@
   --color-ink-950: #120c1a;
 
   --color-paper: #fbf9f6;
-  /* The dark backgrounds of Concept 2, from the footer up to the lightest card. */
+  /* The dark backgrounds, from the page up to the lightest card. */
   --color-deep: #0d0716;
   --color-night: #120a1c;
   --color-panel: #170d26;
   --color-card: #1c1030;
   --color-raised: #241338;
 
-  /* Text sizes for Concept 2. Use only these, so the same kind of text has the same size on every page.
+  /* Text sizes. Use only these, so the same kind of text has the same size on every page.
      note: captions and details · copy: normal text · lead: introductions and questions ·
      title-s and title: cards · h3, h2, h1, hero: headings · stat: big numbers.
      Small uppercase labels and buttons take their size from .label.
@@ -71,7 +71,7 @@
   --breakpoint-3xl: 112rem;
 }
 
-/* Fonts are set per concept (see each concept's layout.tsx), so resolve them where they are used. */
+/* The font is set in layout.tsx, so resolve it where it is used. */
 @theme inline {
   --font-display: var(--ff-display), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--ff-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -193,7 +193,7 @@
 
 /* ------------------------------------------------------------------ Shared pieces */
 
-/* Quote dialog — themed by the CSS variables each concept defines on its root element. */
+/* Quote dialog — themed by the CSS variables of .theme-c2. */
 .quote-dialog {
   margin: auto;
   width: min(100% - 1.5rem, 46rem);
@@ -292,24 +292,9 @@ select.field {
   }
 }
 
-/* ------------------------------------------------------------------ Concept themes
+/* ------------------------------------------------------------------ Theme
    Shared components (quote dialog, form fields, mobile action bar) read these variables,
-   so each concept restyles them without duplicating any markup.                        */
-.theme-c1 {
-  --surface: #ffffff;
-  --fg: var(--color-ink-900);
-  --muted: var(--color-ink-600);
-  --line: var(--color-ink-200);
-  --accent: var(--color-brand-600);
-  --accent-fg: #ffffff;
-  --accent-text: var(--color-brand-600);
-  --radius: 4px;
-  --field-bg: var(--color-paper);
-  --bar-bg: rgb(255 255 255 / 0.94);
-  --focus: var(--color-brand-600);
-  background: var(--color-paper);
-  color: var(--color-ink-900);
-}
+   so they match the pages around them. ("c2": this design was Concept 2 of three.)       */
 .theme-c2 {
   --surface: var(--color-card);
   --fg: #ffffff;
@@ -343,23 +328,7 @@ select.field {
     max-width: calc(var(--page) + 6rem);
   }
 }
-.theme-c3 {
-  --surface: #ffffff;
-  --fg: var(--color-ink-900);
-  --muted: var(--color-ink-600);
-  --line: var(--color-ink-200);
-  --accent: var(--color-brand-600);
-  --accent-fg: #ffffff;
-  --accent-text: var(--color-brand-600);
-  --radius: 12px;
-  --field-bg: var(--color-ink-50);
-  --bar-bg: rgb(255 255 255 / 0.94);
-  --focus: var(--color-brand-600);
-  background: #fafafc;
-  color: var(--color-ink-900);
-}
-
-/* ------------------------------------------------------------------ Concept 2 — "Momentum" type and shapes */
+/* ------------------------------------------------------------------ Type and shapes */
 .theme-c2 .display {
   font-family: var(--font-display);
   font-weight: var(--display-weight, 700);
@@ -380,7 +349,7 @@ select.field {
   font-size: 0.8125rem;
   line-height: 1.2;
 }
-/* The quote form and the phone bar are shared with the other concepts; here they follow this concept's sizes. */
+/* The quote form and the phone bar follow the text sizes of the pages. */
 .theme-c2 :is(.quote-dialog, .quote-form) :is(label, legend, button[aria-pressed], p:not(:has(+ h2))) {
   font-size: var(--text-note);
 }
@@ -393,7 +362,7 @@ select.field {
   scrollbar-width: thin;
   scrollbar-color: rgb(255 255 255 / 0.3) transparent;
 }
-/* On phones the contact bar floats as a rounded panel, like every other surface in this concept. */
+/* On phones the contact bar floats as a rounded panel, like every other surface. */
 .theme-c2 .action-bar {
   inset-inline: 0.75rem;
   bottom: calc(0.75rem + env(safe-area-inset-bottom));
@@ -403,7 +372,7 @@ select.field {
   padding-bottom: 0;
 }
 
-/* ------------------------------------------------------------------ Campaign orbit (Concept 2, Team page)
+/* ------------------------------------------------------------------ Campaign orbit (Team page)
    One turn takes --turn. The light slows down at each of the four stages, and each stage's glow runs on
    the same clock a quarter of a turn later, so the two always meet.                                      */
 .orbit {
@@ -520,7 +489,7 @@ select.field {
   }
 }
 
-/* ------------------------------------------------------------------ People cards (Concept 2, Team page)
+/* ------------------------------------------------------------------ People cards (Team page)
    On hover the border turns gold, a soft light follows the pointer and the portrait ring turns. */
 .person-card {
   position: relative;
@@ -571,7 +540,7 @@ select.field {
   }
 }
 
-/* ------------------------------------------------------------------ Careers wall (Concept 2)
+/* ------------------------------------------------------------------ Careers wall
    Two columns of photographs and numbers drift in opposite directions. Each list is drawn twice, so
    moving it by half its height brings it back to where it started.                                  */
 .wall {
@@ -603,7 +572,7 @@ select.field {
   mask: var(--drawing) center / contain no-repeat;
 }
 
-/* ------------------------------------------------------------------ Hero slider (Concept 2)
+/* ------------------------------------------------------------------ Hero slider
    The line under the chosen slide fills up; when it is full, the next slide comes in. Pointing at the text,
    dragging or using the keyboard inside the banner stops the line, and so the slider. Without motion nothing moves by itself. */
 /* The picture steps back where the text stands: it fades downwards on phones, and is dimmed on the left on wide screens. */
@@ -664,7 +633,7 @@ select.field {
   }
 }
 
-/* ------------------------------------------------------------------ Placement drawings on dark (Concept 2) */
+/* ------------------------------------------------------------------ Placement drawings on dark */
 .placement-dark {
   --pl-line: #7a6594;
   --pl-glass: #2b1941;
@@ -680,7 +649,7 @@ select.field {
   --pl-font: inherit;
 }
 
-/* ------------------------------------------------------------------ Flip cards (Concept 2, Team page) */
+/* ------------------------------------------------------------------ Flip cards (Team page) */
 .flip {
   perspective: 1400px;
 }

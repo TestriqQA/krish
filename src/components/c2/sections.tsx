@@ -259,10 +259,10 @@ export function About() {
             ))}
           </dl>
           <p className="mt-8 flex flex-wrap gap-x-7 gap-y-3">
-            <a href={pageHref(2, "about")} className="label inline-flex items-center gap-2 text-gold-400 hover:text-gold-300">
+            <a href={pageHref("about")} className="label inline-flex items-center gap-2 text-gold-400 hover:text-gold-300">
               More about us <Icon name="arrow-right" size={15} stroke={2.2} />
             </a>
-            <a href={pageHref(2, "team")} className="label inline-flex items-center gap-2 text-gold-400 hover:text-gold-300">
+            <a href={pageHref("team")} className="label inline-flex items-center gap-2 text-gold-400 hover:text-gold-300">
               Meet the team <Icon name="arrow-right" size={15} stroke={2.2} />
             </a>
           </p>
@@ -427,7 +427,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-copy">
               {networks.map((n) => (
                 <li key={n.id}>
-                  <a href={pageHref(2, "", "network")} className="transition-colors hover:text-brand-600 hover:underline">
+                  <a href={pageHref("", "network")} className="transition-colors hover:text-brand-600 hover:underline">
                     {n.name}
                   </a>
                 </li>
@@ -439,15 +439,15 @@ export function Footer() {
             <p className="label text-brand-600">Company</p>
             <ul className="mt-4 space-y-2.5 text-copy">
               {[
-                ["About KIPL", pageHref(2, "about")],
-                ["Our team", pageHref(2, "team")],
-                ["Careers", pageHref(2, "careers")],
-                ["Business divisions", pageHref(2, "about", "divisions")],
-                ["What's available", pageHref(2, "", "formats")],
-                ["Coverage", pageHref(2, "", "coverage")],
-                ["Case studies", pageHref(2, "case-studies")],
-                ["FAQ", pageHref(2, "", "faq")],
-                ["Contact us", pageHref(2, "contact")],
+                ["About KIPL", pageHref("about")],
+                ["Our team", pageHref("team")],
+                ["Careers", pageHref("careers")],
+                ["Business divisions", pageHref("about", "divisions")],
+                ["What's available", pageHref("", "formats")],
+                ["Coverage", pageHref("", "coverage")],
+                ["Case studies", pageHref("case-studies")],
+                ["FAQ", pageHref("", "faq")],
+                ["Contact us", pageHref("contact")],
               ].map(([label, href]) => (
                 <li key={label}>
                   <a href={href} className="transition-colors hover:text-brand-600 hover:underline">

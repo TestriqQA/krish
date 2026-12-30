@@ -1,34 +1,34 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/c2/Header";
-import { LifePage } from "@/components/c2/LifePage";
+import { CaseStudyPage } from "@/components/c2/morePages";
 import { Footer } from "@/components/c2/sections";
-import { teamLife } from "@/content/site";
+import { cases } from "@/content/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
-// Static export: every page is built ahead of time and unknown addresses are a 404.
+// Static export: every case study is built ahead of time and unknown addresses are a 404.
 export const dynamicParams = false;
-export const generateStaticParams = () => teamLife.items.map(({ slug }) => ({ slug }));
+export const generateStaticParams = () => cases.map(({ slug }) => ({ slug }));
 
 const find = async (params: Props["params"]) => {
   const { slug } = await params;
-  return teamLife.items.find((c) => c.slug === slug);
+  return cases.find((c) => c.slug === slug);
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const category = await find(params);
-  return { title: `${category?.title ?? "Life at Krish"} · Concept 2 · Momentum`, description: category?.text };
+  const study = await find(params);
+  return { title: study?.title ?? "Case study", description: study?.summary };
 }
 
 export default async function Page({ params }: Props) {
-  const category = await find(params);
-  if (!category) notFound();
+  const study = await find(params);
+  if (!study) notFound();
   return (
     <>
       <Header />
       <main id="main">
-        <LifePage category={category} />
+        <CaseStudyPage study={study} />
       </main>
       <Footer />
     </>

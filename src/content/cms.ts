@@ -252,8 +252,8 @@ export const heroSlides = filled(data.heroSlide, (s): HeroSlide => ({
   button: { label: s.buttonLabel, hash: s.buttonTarget },
 }));
 
-/* A network's page address is its ID everywhere on the website. The CMS form shows only what Concept 2 uses; the
-   other fields can be missing on new entries, so they have a stand-in here for Concepts 1 and 3. */
+/* A network's page address is its ID everywhere on the website. The CMS form shows only what the pages
+   use today; the other fields can be missing on new entries, so they have a stand-in here. */
 export const networks = filled(data.network, (n): Network => ({
   id: n.slug as NetworkId,
   name: n.name,
