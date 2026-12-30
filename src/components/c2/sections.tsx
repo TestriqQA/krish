@@ -1,25 +1,8 @@
 import type { ComponentProps, CSSProperties, ReactNode } from "react";
-import {
-  about,
-  company,
-  coverage,
-  divisions,
-  faqs,
-  gallery,
-  installations,
-  journey,
-  msrtcReach,
-  networkById,
-  networks,
-  process,
-  sectors,
-  stats,
-  strengths,
-  whatsappLink,
-} from "@/content/site";
+import { about, company, coverage, divisions, faqs, journey, networkById, networks, process, sectors, stats, strengths, whatsappLink } from "@/content/site";
 import { cx, pageHref } from "@/lib/site";
-import { Icon, type IconName } from "@/components/shared/Icon";
-import { Img, Logo } from "@/components/shared/Img";
+import { Icon } from "@/components/shared/Icon";
+import { Logo } from "@/components/shared/Img";
 import { MaharashtraMap } from "@/components/shared/MaharashtraMap";
 import { QuoteButton } from "@/components/shared/Quote";
 import { Board } from "./Board";
@@ -59,32 +42,7 @@ export function GoldPanel({ className, children, ...rest }: ComponentProps<"sect
   );
 }
 
-const MODE_ICON = { Bus: "bus", Train: "train", Metro: "metro" } as const;
 export const primaryBtn = "label rounded-full inline-flex items-center gap-3 bg-gold-400 px-7 py-[1.15rem] text-brand-950 transition-colors hover:bg-gold-300";
-
-/* ------------------------------------------------------------------ Network strip */
-
-export function NetworkStrip() {
-  return (
-    <section aria-label="Our media networks" className="border-y border-white/10 bg-white/[0.02]">
-      <div className="wrap">
-        <ul className="no-scrollbar -mx-5 flex overflow-x-auto px-5 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-5">
-          {networks.map((n, i) => (
-            <li key={n.id} className={cx("flex min-w-[13rem] shrink-0 items-center gap-4 py-5 pr-6 lg:min-w-0", i > 0 && "border-l border-white/10 pl-6")}>
-              <span className="grid size-10 shrink-0 place-items-center rounded-full border border-gold-400/50 text-gold-400">
-                <Icon name={MODE_ICON[n.mode]} size={18} stroke={1.7} />
-              </span>
-              <div>
-                <p className="text-copy font-semibold leading-tight text-white">{n.name}</p>
-                <p className="mt-0.5 text-note text-white/60">{n.region}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ Availability board */
 
@@ -112,10 +70,13 @@ export function BoardSection() {
 
 /* ------------------------------------------------------------------ Numbers (gold band) */
 
+/** The team can add and remove numbers in the CMS, so the row is as wide as there are numbers. */
+const STATS_ROW: Record<number, string> = { 3: "md:grid-cols-3", 4: "lg:grid-cols-4", 5: "md:grid-cols-3 xl:grid-cols-5" };
+
 export function StatsBand() {
   return (
     <GoldPanel aria-label="Our network in numbers" className="py-14 lg:py-20">
-      <dl className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3 xl:grid-cols-6 xl:gap-x-10">
+      <dl className={cx("grid grid-cols-2 gap-x-8 gap-y-10 xl:gap-x-10", STATS_ROW[stats.length] ?? "md:grid-cols-3 xl:grid-cols-6")}>
         {stats.map((s) => (
           <div key={s.label} className="reveal flex flex-col-reverse justify-end">
             <dt className="mt-3">
@@ -134,7 +95,7 @@ export function StatsBand() {
 
 export function Journey() {
   return (
-    <section className="border-y border-white/10 bg-panel">
+    <section className="border-t border-white/10">
       <div className="wrap py-20 lg:py-24">
         <div className="grid gap-x-12 gap-y-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -155,7 +116,7 @@ export function Journey() {
           />
           {journey.map((step, i) => (
             <li key={step.title} className="reveal relative pl-12 md:pl-0 md:pr-8 md:pt-12">
-              <span aria-hidden="true" className="absolute left-0 top-0 grid size-[1.45rem] place-items-center rounded-full border-2 border-gold-400 bg-panel">
+              <span aria-hidden="true" className="absolute left-0 top-0 grid size-[1.45rem] place-items-center rounded-full border-2 border-gold-400 bg-night">
                 <span className="size-1.5 rounded-full bg-gold-400" />
               </span>
               <p className="label text-white/60">Stop 0{i + 1}</p>
@@ -173,7 +134,7 @@ export function Journey() {
 
 export function Coverage() {
   return (
-    <section id="coverage" className="relative overflow-hidden">
+    <section id="coverage" className="relative overflow-hidden border-t border-white/10">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute right-[-10%] top-1/2 size-[52rem] -translate-y-1/2 rounded-full bg-brand-600/25 blur-[130px]"
@@ -204,8 +165,6 @@ export function Coverage() {
 
 /* ------------------------------------------------------------------ Why Krish (bento) */
 
-const WHY_ICONS: IconName[] = ["shield", "route", "layers", "pin", "users"];
-
 export function Why() {
   return (
     <section className="border-t border-white/10">
@@ -235,7 +194,7 @@ export function Why() {
                 )}
               >
                 <div className="flex items-start justify-between">
-                  <Icon name={WHY_ICONS[i]} size={34} stroke={1.5} className={lead ? "text-brand-950" : "text-gold-400"} />
+                  <Icon name={s.icon} size={34} stroke={1.5} className={lead ? "text-brand-950" : "text-gold-400"} />
                   <span className={cx("label tabular-nums", lead ? "text-brand-950/60" : "text-white/60")}>0{i + 1}</span>
                 </div>
                 <h3 className={cx("display mt-10 text-title", i < 2 && "lg:text-h3")}>{s.title}</h3>
@@ -273,46 +232,6 @@ export function Process() {
             </li>
           ))}
         </ol>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ Filmstrip gallery */
-
-export function Filmstrip() {
-  return (
-    <section id="work" className="overflow-hidden">
-      <div className="wrap pt-20 lg:pt-28">
-        <SectionHead
-          kicker="On the ground"
-          title={
-            <>
-              Seen <span className="text-gold-400">in transit</span>
-            </>
-          }
-        >
-          Our boards are up at {msrtcReach.stands} MSRTC bus stands in {msrtcReach.districts} districts — these photos are from them. Other networks are shown
-          with representative visuals.
-        </SectionHead>
-      </div>
-      <div className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-20 sm:scroll-px-8 sm:px-8 lg:mt-14 lg:scroll-px-[max(3rem,calc((100%-var(--page))/2))] lg:px-[max(3rem,calc((100%-var(--page))/2))] lg:pb-28">
-        {[...gallery, ...installations.map((p) => ({ image: p.image, alt: p.alt, format: p.city, network: `MSRTC · ${p.stand}` }))].map((g, i) => (
-          <figure key={g.image} className="rounded-3xl group relative w-[76vw] shrink-0 snap-start overflow-hidden bg-brand-900 sm:w-[23rem]">
-            <Img
-              name={g.image}
-              alt={g.alt}
-              className="aspect-[4/5] w-full object-cover transition-transform duration-[1200ms] ease-out-expo group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-night/95 via-night/5 to-transparent" />
-            <figcaption className="absolute inset-x-0 bottom-0 p-6">
-              <p className="label text-gold-400">
-                <span className="tabular-nums">{String(i + 1).padStart(2, "0")}</span> · {g.network}
-              </p>
-              <p className="display mt-2 text-title text-white">{g.format}</p>
-            </figcaption>
-          </figure>
-        ))}
       </div>
     </section>
   );

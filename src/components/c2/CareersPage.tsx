@@ -1,14 +1,13 @@
 import type { CSSProperties } from "react";
-import { aboutPage, careersPage, company, directionsLink, employeeStories, storiesAreSamples, storySlots, teamLife } from "@/content/site";
+import { aboutPage, careersPage, employeeStories, storiesAreSamples, storySlots, teamLife } from "@/content/site";
 import { cx } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
-import { Img } from "@/components/shared/Img";
 import { ApplySection, CareersProvider, CareersWall, Openings, Teams } from "./careers";
 import { LifeCover } from "./LifePage";
 import { goldLink, PageHero } from "./pages";
 import { Portrait } from "./people";
 import { PlaceholderTag } from "./PlaceholderTag";
-import { GoldPanel, Kicker, primaryBtn, SectionHead } from "./sections";
+import { GoldPanel, Kicker, primaryBtn } from "./sections";
 import { lifeHref } from "./stories";
 
 export function CareersPage() {
@@ -41,7 +40,6 @@ export function CareersPage() {
       <Teams />
       <Openings />
       <Culture />
-      <Day />
       <Growth />
       <Hiring />
       <ApplySection />
@@ -119,77 +117,6 @@ function Culture() {
             ))}
         </ul>
         {storiesAreSamples && <p className="mt-6 text-center text-note text-white/60">Sample stories, for design review. Real ones will come from the team.</p>}
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ Work environment */
-
-function Day() {
-  const places = [
-    ...company.offices.map((o) => ({ title: o.city, text: o.lines.join(", "), href: directionsLink(o.lines), icon: "building" as const })),
-    { title: "On the ground", text: careersPage.fieldWork, href: null, icon: "pin" as const },
-  ];
-  return (
-    <section id="workplace" className="border-t border-white/10 bg-panel">
-      <div className="wrap py-20 lg:py-28">
-        <SectionHead
-          kicker="Work environment"
-          title={
-            <>
-              A day <span className="text-gold-400">at Krish</span>
-            </>
-          }
-        >
-          Some of us work at a desk and some at a depot. This is how one campaign passes through the day.
-        </SectionHead>
-
-        <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
-          {careersPage.day.map((d, i) => (
-            <li key={d.when} className="reveal group">
-              <div className="mb-5 hidden items-center gap-3 lg:flex" aria-hidden="true">
-                <span className="size-3.5 shrink-0 rounded-full bg-gold-400 shadow-[0_0_14px_2px_color-mix(in_srgb,var(--color-gold-400)_50%,transparent)]" />
-                <span className={cx("h-0.5 flex-1 rounded-full", i < 3 ? "bg-gold-400/50" : "bg-gradient-to-r from-gold-400/50 to-transparent")} />
-              </div>
-              <div className="flex h-full flex-col overflow-clip rounded-3xl border border-white/12 bg-night lg:h-[calc(100%-2.125rem)]">
-                <div className="h-52 overflow-hidden bg-brand-900">
-                  <Img name={d.image} alt="" className="size-full object-cover transition-transform duration-[1200ms] ease-out-expo group-hover:scale-105" />
-                </div>
-                <div className="p-6">
-                  <p className="text-copy font-medium text-gold-400">{d.when}</p>
-                  <h3 className="display mt-2 text-title text-white">{d.title}</h3>
-                  <p className="mt-2.5 text-copy leading-relaxed text-white/75">{d.text}</p>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-5 text-note text-white/65">{careersPage.dayNote}</p>
-
-        <ul className="mt-14 grid gap-4 lg:grid-cols-3">
-          {places.map((p) => (
-            <li key={p.title} className="flex gap-5 rounded-3xl border border-white/12 bg-night p-6 sm:p-7">
-              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-gold-400 text-brand-950">
-                <Icon name={p.icon} size={19} />
-              </span>
-              <div>
-                <h3 className="text-title-s font-semibold text-white">{p.title}</h3>
-                <p className="mt-1.5 text-copy leading-relaxed text-white/70">{p.text}</p>
-                {p.href && (
-                  <a
-                    href={p.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-3 inline-flex items-center gap-1.5 font-semibold text-gold-400 hover:text-gold-300"
-                  >
-                    Get directions <Icon name="arrow-up-right" size={15} stroke={2.2} />
-                  </a>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

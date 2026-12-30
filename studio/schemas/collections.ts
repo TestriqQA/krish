@@ -84,6 +84,7 @@ export const network = defineType({
     slug("name"),
     line("fullName", "Full name", { required: true }),
     choice("mode", "Kind of transport", ["Bus", "Train", "Metro"]),
+    ...icon(),
     line("region", "Region"),
     line("headline", "Heading", { required: true }),
     paragraph("blurb", "Text", { required: true }),
@@ -157,10 +158,11 @@ export const groundPhoto = defineType({
     networkReference(),
     defineField({
       name: "featured",
-      title: "Show first in the homepage gallery",
+      title: "Keep off the MSRTC case study",
       type: "boolean",
       initialValue: false,
-      description: "Other bus-stand photos come after these, and are also shown on the MSRTC case study.",
+      // It chose the photos of "Seen in transit", a homepage section that the client removed on 30 December 2026.
+      hidden: true,
     }),
   ],
   preview: {
@@ -306,7 +308,7 @@ export const lifeCategory = defineType({
     line("title", "Title", { required: true, max: 26 }),
     slug(),
     line("text", "Short text", { required: true, max: 60 }),
-    icon(),
+    ...icon(),
     picture("cover", "Cover picture", { description: "Leave empty to use the first photograph of the newest event." }),
   ],
   preview: { select: { title: "title", subtitle: "text", media: "cover" } },

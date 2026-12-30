@@ -155,7 +155,7 @@ export function HeroSlider() {
                   />
                 )}
                 <div className="absolute -inset-px bg-gradient-to-t from-night from-5% via-night/55 via-36% to-transparent to-66% lg:hidden" />
-                <div className="absolute inset-x-0 bottom-0 hidden h-1/2 bg-gradient-to-t from-night to-transparent lg:block" />
+                <div className="absolute inset-x-0 bottom-0 hidden h-[36%] bg-gradient-to-t from-night to-transparent lg:block" />
               </div>
 
               <div className="wrap relative flex flex-col justify-end pb-32 pt-64 sm:pt-80 lg:justify-center lg:pb-32 lg:pt-36">

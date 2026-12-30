@@ -46,6 +46,8 @@ const QUERY = `{
 
 const images = {};
 const WIDTHS = [480, 800, 1200, 1600, 2000, 2560];
+/** Icons are small drawings; the Studio refuses larger ones as well (studio/components/OwnIcon.tsx). */
+const MOST_DRAWING = 12_000;
 const percent = (n) => `${Math.round(Math.min(1, Math.max(0, n)) * 1000) / 10}%`;
 
 /** Turns a picture from the CMS into a name that <Img> understands, and keeps its address and size in `images`. */
@@ -85,6 +87,35 @@ function picture({ asset, alt, crop, hotspot }) {
   return { image: name, alt: alt ?? "", ...(focus ? { focus } : {}) };
 }
 
+/** Uploaded icons: the fields that wait for the drawing, by its address. */
+const drawings = new Map();
+function drawing(ref) {
+  const [, hash, size, ext] = /^image-([a-f0-9]+)-(\d+x\d+)-(\w+)$/.exec(ref) ?? [];
+  if (ext === "svg") return `${CDN}/${hash}-${size}.svg`;
+  console.warn(`CMS: an icon is not an SVG file (${ref}); the website shows its usual icon there.`);
+}
+
+/** Reads the uploaded icons. They become part of the pages, so the text of the file is kept without what nobody sees. */
+async function readDrawings() {
+  await Promise.all(
+    [...drawings].map(async ([address, places]) => {
+      const file = await fetch(address, { signal: AbortSignal.timeout(30_000) });
+      if (!file.ok) throw new Error(`The icon ${address} answered ${file.status}`);
+      const text = (await file.text())
+        .replace(/<\?[\s\S]*?\?>|<!--[\s\S]*?-->|<!DOCTYPE[^>]*>|<(title|desc|metadata)\b[\s\S]*?<\/\1>/g, "")
+        .replace(/\s+/g, " ")
+        .replace(/> </g, "><")
+        .trim();
+      const usable = text.startsWith("<svg") && text.length <= MOST_DRAWING;
+      if (!usable) console.warn(`CMS: the icon ${address} cannot be used; the website shows its usual icon there.`);
+      for (const place of places) {
+        if (usable) place.iconFile = text;
+        else delete place.iconFile;
+      }
+    }),
+  );
+}
+
 /** The address of an uploaded file, such as a video. */
 function fileAddress(ref) {
   const [, hash, ext] = /^file-([a-f0-9]+)-(\w+)$/.exec(ref) ?? [];
@@ -106,6 +137,12 @@ function clean(value) {
   if (value._id) out.id = value._id;
   for (const [key, v] of Object.entries(value)) {
     if (key.startsWith("_") || key === "orderRank") continue;
+    if (key === "iconFile") {
+      const address = v?.asset?._ref && drawing(v.asset._ref);
+      if (address) drawings.set(address, [...(drawings.get(address) ?? []), out]);
+      if (address) out.iconFile = ""; // keeps its place in the file; readDrawings puts the drawing in
+      continue;
+    }
     const cleaned = clean(v);
     if (cleaned !== undefined) out[key] = cleaned;
   }
@@ -120,6 +157,7 @@ try {
   if (!response.ok) throw new Error(`Sanity answered ${response.status}: ${(await response.text()).slice(0, 300)}`);
   const { result } = await response.json();
   const content = clean(result);
+  await readDrawings();
   const text = `${JSON.stringify({ ...content, images }, null, 1)}\n`;
   const before = await readFile(FILE, "utf8").catch(() => "");
   if (before.replace(/\r\n/g, "\n") !== text) await writeFile(FILE, text);

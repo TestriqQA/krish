@@ -4,13 +4,15 @@
  * `cms.json` is written by scripts/pull-content.mjs before every build. Everything here is optional: a list or
  * page that is still empty in the CMS is `undefined`, and site.ts then keeps its own text.
  */
-import type { IconName } from "@/components/shared/Icon";
+import type { IconChoice, IconName } from "@/components/shared/Icon";
 import type { ImageName } from "./media";
 import type { CaseStudy, City, EmployeeStory, HeroSlide, Job, LifeEvent, LifeMedia, MediaFormat, Network, NetworkId, Person, Testimonial } from "./site";
 import snapshot from "./cms.json";
 
 type Pic = { image: ImageName; alt: string; focus?: string };
-type Card = { title: string; text?: string; icon?: IconName };
+/** An icon from the list, or the text of an uploaded SVG file. */
+type IconFields = { icon?: IconName; iconFile?: string };
+type Card = { title: string; text?: string } & IconFields;
 type Fact = { value: string; label: string };
 
 type Snapshot = {
@@ -32,7 +34,15 @@ type Snapshot = {
     social?: { name: string; url: string }[];
     disclaimer?: string;
   };
-  homePage?: { stats?: (Fact & { detail?: string })[]; strengths?: Card[]; process?: Card[]; sectors?: string[]; aboutLead?: string; aboutBody?: string };
+  homePage?: {
+    stats?: (Fact & { detail?: string })[];
+    strengths?: Card[];
+    process?: Card[];
+    sectors?: string[];
+    aboutLead?: string;
+    aboutBody?: string;
+    placementIcons?: Record<string, IconFields>;
+  };
   aboutPage?: {
     lead: string;
     image?: Pic;
@@ -43,12 +53,10 @@ type Snapshot = {
     divisions?: { title: string; items?: string[]; current?: boolean }[];
     publicWork?: Fact[];
   };
-  teamPage?: { lead: string; facts?: Fact[]; functions?: Card[]; lifeLead?: string };
+  teamPage?: { lead: string; facts?: Fact[]; functions?: Card[]; lifeLead?: string; workflowIcons?: Record<string, IconFields> };
   careersPage?: {
     lead: string;
     wall?: ({ type: "photo"; image: ImageName } | { value: string; label: string })[];
-    day?: { when: string; title: string; text?: string; image?: Pic }[];
-    fieldWork?: string;
     levels?: string[];
     benefits?: Card[];
     hiring?: Card[];
@@ -81,7 +89,7 @@ type Snapshot = {
     buttonTarget: string;
   }[];
   testimonial?: { quote: string; name: string; role?: string; company: string; photo?: Pic }[];
-  network?: {
+  network?: ({
     slug: string;
     name: string;
     fullName: string;
@@ -96,7 +104,7 @@ type Snapshot = {
     image: Pic;
     panel?: Pic;
     gallery?: Pic[];
-  }[];
+  } & IconFields)[];
   mediaFormat?: {
     slug: string;
     network: string;
@@ -134,7 +142,7 @@ type Snapshot = {
     draftNote?: string;
   }[];
   person?: { name: string; role: string; level: "leadership" | "team"; photo?: Pic; bio: string; experience?: string; linkedin?: string; points?: string[] }[];
-  lifeCategory?: { slug: string; title: string; text: string; icon?: IconName; cover?: Pic }[];
+  lifeCategory?: ({ slug: string; title: string; text: string; cover?: Pic } & IconFields)[];
   lifeEvent?: {
     title: string;
     category: string;
@@ -161,7 +169,11 @@ function filled<T, R>(list: readonly T[] | undefined, map: (item: T) => R): R[] 
 const pair = (f: Fact) => [f.value, f.label] as const;
 const labelled = (f: Fact) => [f.label, f.value] as const;
 const card = (c: Card) => ({ title: c.title, text: c.text ?? "" });
-const iconCard = (c: Card) => ({ ...card(c), icon: c.icon ?? ("check" as const) });
+/** An uploaded icon goes before one from the list. */
+const iconOf = (x: IconFields | undefined): IconChoice | undefined => (x?.iconFile ? { svg: x.iconFile } : x?.icon);
+const iconCard = (c: Card) => ({ ...card(c), icon: iconOf(c) ?? "check" });
+const iconsOf = (all: Record<string, IconFields> | undefined): Record<string, IconChoice | undefined> =>
+  Object.fromEntries(Object.entries(all ?? {}).map(([place, x]) => [place, iconOf(x)]));
 
 /** Drops the fields that have no value, so that spreading does not remove the text in the code. */
 function only<T extends object>(value: T) {
@@ -191,7 +203,8 @@ export const reach = c?.busStands && c.districts ? { stands: c.busStands, distri
 
 const home = data.homePage;
 export const stats = filled(home?.stats, (s) => ({ value: s.value, label: s.label, detail: s.detail ?? "" }));
-export const strengths = filled(home?.strengths, card);
+export const strengths = filled(home?.strengths, (s) => ({ ...card(s), icon: iconOf(s) }));
+export const placementIcons = iconsOf(home?.placementIcons);
 export const process = filled(home?.process, card);
 export const sectors = filled(home?.sectors, (s) => s);
 
@@ -210,6 +223,7 @@ export const publicWork = filled(a?.publicWork, (w) => w);
 
 const t = data.teamPage;
 export const teamPage = only({ lead: t?.lead, facts: filled(t?.facts, pair), functions: filled(t?.functions, iconCard) });
+export const workflowIcons = iconsOf(t?.workflowIcons);
 export const lifeLead = t?.lifeLead;
 
 const w = data.careersPage;
@@ -217,13 +231,8 @@ export const careersPage = only({
   lead: w?.lead,
   // one list in the CMS, two columns on the page
   wall: w?.wall && w.wall.length > 1 ? [0, 1].map((side) => w.wall!.filter((_, i) => i % 2 === side)) : undefined,
-  day: filled(
-    w?.day?.filter((d) => d.image),
-    (d) => ({ when: d.when, ...card(d), image: d.image!.image }),
-  ),
-  fieldWork: w?.fieldWork,
   levels: filled(w?.levels, (l) => l),
-  benefits: filled(w?.benefits, (b) => ({ title: b.title, text: b.text, icon: b.icon ?? ("check" as const) })),
+  benefits: filled(w?.benefits, (b) => ({ title: b.title, text: b.text, icon: iconOf(b) ?? "check" })),
   hiring: filled(w?.hiring, iconCard),
   confirmed: w?.confirmed,
 });
@@ -250,6 +259,7 @@ export const networks = filled(data.network, (n): Network => ({
   name: n.name,
   fullName: n.fullName,
   mode: n.mode,
+  icon: iconOf(n),
   region: n.region ?? "",
   headline: n.headline,
   blurb: n.blurb,
@@ -377,7 +387,7 @@ export const lifeCategories = filled(data.lifeCategory, (x) => ({
   slug: x.slug,
   title: x.title,
   text: x.text,
-  icon: x.icon ?? ("camera" as const),
+  icon: iconOf(x) ?? "camera",
   cover: x.cover?.image,
 }));
 

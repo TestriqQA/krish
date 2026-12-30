@@ -9,7 +9,7 @@
  * `cms.ts` next to this file. To change something on the website, change it in the CMS, not here.
  */
 import type { ConceptId, SubPage } from "@/lib/site";
-import type { IconName } from "@/components/shared/Icon";
+import type { IconChoice } from "@/components/shared/Icon";
 import * as cms from "./cms";
 import type { ImageName } from "./media";
 
@@ -158,6 +158,8 @@ export type Network = {
   name: string;
   fullName: string;
   mode: Mode;
+  /** Chosen in the CMS. Without one, the icon follows `mode`. */
+  icon?: IconChoice;
   region: string;
   headline: string;
   blurb: string;
@@ -665,30 +667,41 @@ export const stats: readonly { value: string; label: string; detail: string }[] 
 
 /* ------------------------------------------------------------------ Why Krish */
 
-export const strengths: readonly Card[] =
-  cms.strengths ??
-  ([
-    {
-      title: "Authorised media access",
-      text: "Advertising media across major transit networks, handled by one team from the first call to the last day of the campaign.*",
-    },
-    {
-      title: "Road + rail",
-      text: "Bus stations, buses, local trains and metro stations planned together, so your budget follows the commuter rather than the contract.",
-    },
-    {
-      title: "Traditional + digital",
-      text: "Static boards, full wraps and digital screens in one media ecosystem — mix formats without juggling suppliers.",
-    },
-    {
-      title: "Statewide execution",
-      text: `Boards already installed at ${msrtcReach.stands} bus stands in ${msrtcReach.districts} districts, backed by KIPL's 90+ professionals on the ground.`,
-    },
-    {
-      title: "End-to-end capability",
-      text: "Planning, execution, monitoring and maintenance all sit with us, so one partner is accountable for the result.",
-    },
-  ] as const);
+type IconCard = Card & { icon: IconChoice };
+const baseStrengths: readonly IconCard[] = [
+  {
+    icon: "shield",
+    title: "Authorised media access",
+    text: "Advertising media across major transit networks, handled by one team from the first call to the last day of the campaign.*",
+  },
+  {
+    icon: "route",
+    title: "Road + rail",
+    text: "Bus stations, buses, local trains and metro stations planned together, so your budget follows the commuter rather than the contract.",
+  },
+  {
+    icon: "layers",
+    title: "Traditional + digital",
+    text: "Static boards, full wraps and digital screens in one media ecosystem — mix formats without juggling suppliers.",
+  },
+  {
+    icon: "pin",
+    title: "Statewide execution",
+    text: `Boards already installed at ${msrtcReach.stands} bus stands in ${msrtcReach.districts} districts, backed by KIPL's 90+ professionals on the ground.`,
+  },
+  {
+    icon: "users",
+    title: "End-to-end capability",
+    text: "Planning, execution, monitoring and maintenance all sit with us, so one partner is accountable for the result.",
+  },
+];
+/** A card whose icon is empty in the CMS keeps the one it was designed with, also after it has moved to another place. */
+export const strengths: readonly IconCard[] =
+  cms.strengths?.map((s, i) => ({ ...s, icon: s.icon ?? (baseStrengths.find((b) => b.title === s.title) ?? baseStrengths[i])?.icon ?? "check" })) ??
+  baseStrengths;
+
+/** Icons of the placement guide that were chosen in the CMS, by the scene's id: bus, train or station. */
+export const placementIcons = cms.placementIcons;
 
 export const journey = [
   { title: "Awareness", text: "at transit points" },
@@ -995,12 +1008,19 @@ const baseTeamPage = {
     },
     { title: "Monitoring and maintenance", text: "Keeps every display in place and in good condition until the last day of the campaign.", icon: "eye" },
     { title: "Statewide field support", text: "A support team of 35+ people on the ground, so campaigns run the same way in every district.", icon: "pin" },
-  ] satisfies { title: string; text: string; icon: IconName }[],
+  ] satisfies { title: string; text: string; icon: IconChoice }[],
   workflow: ["Planning", "Execution", "Monitoring", "Maintenance"],
   careers: "We are growing with Maharashtra's transit networks. If you would like to work with us, write to us with a little about yourself.",
   note: "Leadership profiles are placeholders. Names, photographs and designations will come from Krish Intratrade.",
 } as const;
 export const teamPage = { ...baseTeamPage, ...cms.teamPage };
+/** One for each word of `workflow`. */
+export const workflowIcons: readonly IconChoice[] = [
+  cms.workflowIcons.planning ?? "route",
+  cms.workflowIcons.execution ?? "layers",
+  cms.workflowIcons.monitoring ?? "eye",
+  cms.workflowIcons.maintenance ?? "shield",
+];
 
 /* ------------------------------------------------------------------ People (Concept 2)
    The client has not sent names, photographs or profiles yet. Roles and descriptions below are drafts.
@@ -1177,7 +1197,7 @@ export type LifeCategory = {
   slug: string;
   title: string;
   text: string;
-  icon: IconName;
+  icon: IconChoice;
   /** Without one, the first photograph of the first event is used. */
   cover?: ImageName;
   events: readonly LifeEvent[];
@@ -1867,24 +1887,6 @@ const baseCareersPage = {
       { image: "msrtc-nanded-bus" },
     ],
   ] as WallTile[][],
-  day: [
-    {
-      when: "Morning",
-      title: "Plan",
-      text: "Sales and planning go through new briefs and match them to networks, formats and dates.",
-      image: "msrtc-mumbai-central",
-    },
-    { when: "Midday", title: "Prepare", text: "Production checks the artwork and gets it ready for printing.", image: "msrtc-wardha" },
-    { when: "Afternoon", title: "Put it up", text: "The installation crew mounts the boards at the bus stand, depot or station.", image: "msrtc-thane-khopat" },
-    {
-      when: "Evening",
-      title: "Check it",
-      text: "Field support makes sure every display is in place and in good condition.",
-      image: "msrtc-chandrapur-platform",
-    },
-  ] satisfies { when: string; title: string; text: string; image: ImageName }[],
-  dayNote: "An example, based on how our five teams share a campaign. Every role and every day is different.",
-  fieldWork: "Our support team works at bus stands, depots and stations across Maharashtra.",
   levels: ["Trainee", "Executive", "Senior executive", "Team lead", "Manager"],
   levelsNote: "Example levels. Krish Intratrade will confirm the real ones.",
   benefits: [
@@ -1892,13 +1894,13 @@ const baseCareersPage = {
     { title: "Pay and leave", icon: "calendar" },
     { title: "Health and safety", icon: "shield" },
     { title: "Recognition", icon: "users" },
-  ] as { title: string; text?: string; icon: IconName }[],
+  ] as { title: string; text?: string; icon: IconChoice }[],
   hiring: [
     { title: "Apply", text: "Send the form on this page with your CV.", icon: "send" },
     { title: "First call", text: "A short talk about you and the role.", icon: "phone" },
     { title: "Interview", text: "Meet the team you would work with.", icon: "users" },
     { title: "Offer", text: "We agree the details and a start date.", icon: "check" },
-  ] satisfies { title: string; text: string; icon: IconName }[],
+  ] satisfies { title: string; text: string; icon: IconChoice }[],
   /** A question without an answer is shown as waiting for the client. */
   faqs: [
     {

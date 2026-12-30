@@ -594,20 +594,34 @@ select.field {
   }
 }
 
+/* ------------------------------------------------------------------ Icons uploaded in the CMS
+   Only the shape of the drawing is used, in the colour of the text around it, see components/shared/ownIcon.ts. */
+.own-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  background: currentColor;
+  mask: var(--drawing) center / contain no-repeat;
+}
+
 /* ------------------------------------------------------------------ Hero slider (Concept 2)
    The line under the chosen slide fills up; when it is full, the next slide comes in. Pointing at the text,
    dragging or using the keyboard inside the banner stops the line, and so the slider. Without motion nothing moves by itself. */
-/* The picture fades out where the text stands: downwards on phones, to the left on wide screens. */
+/* The picture steps back where the text stands: it fades downwards on phones, and is dimmed on the left on wide screens. */
 .slide-frame {
   mask: linear-gradient(#000 55%, transparent);
 }
 @media (min-width: 64rem) {
-  /* The picture comes out of the dark where the text ends, whatever the width of the screen. */
+  /* The picture fills the banner. On the left it is dimmed to a third, and a little more right behind the words, so that they
+     can be read even on a white board. It is at full strength soon after the text ends, whatever the width of the screen. */
   .slide-frame {
-    --start: 18vw;
-    --text: calc((100vw - var(--page)) / 2 - var(--start));
-    left: var(--start);
-    mask: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.33) calc(var(--text) + 26rem), #000 calc(var(--text) + 46rem));
+    --text: calc((100vw - var(--page)) / 2);
+    mask: linear-gradient(90deg, rgb(0 0 0 / 0.34) calc(var(--text) + 27rem), rgb(0 0 0 / 0.52) calc(var(--text) + 35.5rem), #000 calc(var(--text) + 43rem));
+  }
+  .slide-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(33rem 17rem at calc(var(--text) + 12rem) 51%, color-mix(in srgb, var(--color-night) 68%, transparent) 35%, transparent);
   }
 }
 /* keeps the words clear of a bright picture without hiding it */

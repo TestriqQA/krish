@@ -7,7 +7,7 @@ import { QuoteForm } from "@/components/shared/Quote";
 import { CampaignOrbit } from "./CampaignOrbit";
 import { CorporateSite } from "./CorporateSite";
 import { LeadershipCarousel, TeamCards } from "./people";
-import { Cta, GoldPanel, Kicker, SectionHead, Why } from "./sections";
+import { Cta, GoldPanel, Kicker, SectionHead } from "./sections";
 import { TeamLife } from "./stories";
 
 /* ------------------------------------------------------------------ Shared pieces */
@@ -241,7 +241,6 @@ export function AboutPage() {
         </div>
       </section>
 
-      <Why />
       <Cta />
     </>
   );

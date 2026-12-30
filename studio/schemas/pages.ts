@@ -1,6 +1,6 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { websiteDesign } from "./design";
-import { cards, line, lines, logo, pairs, paragraph, paragraphs, photo, picture } from "./helpers";
+import { cards, icons, line, lines, logo, pairs, paragraph, paragraphs, photo, picture } from "./helpers";
 
 /* One form per page. There is exactly one of each, see `singletons` in sanity.config.ts. */
 
@@ -91,9 +91,14 @@ export const homePage = defineType({
       ],
       validation: (rule) => rule.max(6),
     }),
-    cards("strengths", "Why Krish"),
+    cards("strengths", "Why Krish", { icon: true, max: 5, description: "Five cards fit best. Without an icon, a card keeps the usual one." }),
     cards("process", "How it works", { max: 4 }),
     lines("sectors", "Industries we work for"),
+    icons("placementIcons", "Placement guide: icons", [
+      ["bus", "On a bus"],
+      ["train", "On a local train"],
+      ["station", "At a station"],
+    ]),
     paragraph("aboutLead", "About Krish, first paragraph"),
     paragraph("aboutBody", "About Krish, second paragraph"),
   ],
@@ -141,6 +146,12 @@ export const teamPage = defineType({
   fields: [
     paragraph("lead", "Opening text", { required: true }),
     pairs("facts", "Facts", ["value", "Number or word"], ["label", "What it means"], { max: 4 }),
+    icons("workflowIcons", "How every campaign runs: icons", [
+      ["planning", "Planning"],
+      ["execution", "Execution"],
+      ["monitoring", "Monitoring"],
+      ["maintenance", "Maintenance"],
+    ]),
     cards("functions", "Our teams", { icon: true }),
     paragraph("lifeLead", "Opening text of Life at Krish"),
   ],
@@ -174,6 +185,8 @@ export const careersPage = defineType({
       name: "day",
       title: "A day at Krish",
       type: "array",
+      // "A day at Krish" left the website on 30 December 2026. Hidden, not deleted, so that the CMS keeps its content.
+      hidden: true,
       of: [
         defineArrayMember({
           type: "object",
@@ -189,7 +202,7 @@ export const careersPage = defineType({
       ],
       validation: (rule) => rule.max(4),
     }),
-    paragraph("fieldWork", "Text about work in the field"),
+    { ...paragraph("fieldWork", "Text about work in the field"), hidden: true },
     lines("levels", "Career levels", { description: "From the first job upwards.", max: 5 }),
     cards("benefits", "Benefits", { icon: true }),
     cards("hiring", "How we hire", { icon: true, max: 4 }),

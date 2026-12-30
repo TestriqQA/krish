@@ -14,7 +14,7 @@ export const structure: StructureResolver = (S, context) => {
       group("Media", [
         sorted("network", "Networks"),
         sorted("mediaFormat", "Formats"),
-        sorted("groundPhoto", "Photos on the ground"),
+        sorted("groundPhoto", "Bus stand photos (MSRTC case study)"),
         S.documentTypeListItem("town").title("Towns on the map"),
       ]),
       sorted("caseStudy", "Case studies"),

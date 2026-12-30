@@ -65,8 +65,15 @@ const pairs = (list: readonly (readonly [string, string])[], first: string, seco
   list.map(([a, b]) => ({ _key: key(), _type: "pair", [first]: a, [second]: b }));
 const facts = (list: readonly (readonly [string, string])[]) => pairs(list, "value", "label");
 const specs = (list: readonly (readonly [string, string])[]) => pairs(list, "label", "value");
-const cards = (list: readonly { title: string; text?: string; icon?: string; when?: string }[]) =>
-  list.map(({ title, text, icon, when }) => ({ _key: key(), _type: "card", title, ...(when && { when }), ...(text && { text }), ...(icon && { icon }) }));
+const cards = (list: readonly { title: string; text?: string; icon?: unknown; when?: string }[]) =>
+  list.map(({ title, text, icon, when }) => ({
+    _key: key(),
+    _type: "card",
+    title,
+    ...(when && { when }),
+    ...(text && { text }),
+    ...(typeof icon === "string" && { icon }),
+  }));
 
 /** Adds a list of documents in this order; the team can sort them by dragging. */
 function sorted(list: Doc[]) {
@@ -130,17 +137,6 @@ async function collect() {
       _id: "careersPage",
       _type: "careersPage",
       lead: careersPage.lead,
-      day: await Promise.all(
-        careersPage.day.map(async (d) => ({
-          _key: key(),
-          _type: "dayPart",
-          when: d.when,
-          title: d.title,
-          text: d.text,
-          image: await picture(d.image, altOf(d.image)),
-        })),
-      ),
-      fieldWork: careersPage.fieldWork,
       levels: [...careersPage.levels],
       benefits: cards(careersPage.benefits),
       hiring: cards(careersPage.hiring),

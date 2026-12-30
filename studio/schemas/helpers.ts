@@ -1,4 +1,7 @@
 import { defineArrayMember, defineField, type ConditionalProperty, type StringRule, type TextRule } from "sanity";
+import { checkIcon, iconAddress, readIcon, type Verdict } from "../components/checkIcon";
+import { IconPicker, OwnIconInput } from "../components/IconInputs";
+import { ICONS } from "./icons";
 
 /** The website never shows a price: every path leads to "Request a quotation". This warns when one slips in. */
 const PRICE = /(₹|\bRs\.?|\bINR)\s*\d/i;
@@ -135,27 +138,55 @@ export const pairs = (
     validation: (rule) => (extra.max ? rule.max(extra.max) : rule),
   });
 
-/** The icons that exist on the website. */
-export const icon = () =>
+/** What the check of an uploaded icon needs to know: where the file is. */
+type IconContext = { getClient: (options: { apiVersion: string }) => { config: () => { projectId?: string; dataset?: string } } };
+async function verdict(value: unknown, context: IconContext): Promise<Verdict> {
+  const file = iconAddress((value as { asset?: { _ref?: string } } | undefined)?.asset?._ref, context.getClient({ apiVersion: "2025-02-19" }).config());
+  if (!file) return {};
+  if (!file.svg) return { problem: "Please upload an SVG file. A JPG or PNG would show as a filled square." };
+  try {
+    return await checkIcon(await readIcon(file.url));
+  } catch {
+    return { problem: "This file could not be read as a drawing. Please upload another one." };
+  }
+}
+
+/** An icon: one from the website's list, or the team's own drawing, which then replaces the list. */
+export const icon = (group?: string) => [
   defineField({
     name: "icon",
     title: "Icon",
     type: "string",
-    options: {
-      list: [
-        { title: "People", value: "users" },
-        { title: "Route", value: "route" },
-        { title: "Layers", value: "layers" },
-        { title: "Eye", value: "eye" },
-        { title: "Map pin", value: "pin" },
-        { title: "Calendar", value: "calendar" },
-        { title: "Shield", value: "shield" },
-        { title: "Megaphone", value: "megaphone" },
-        { title: "Paper plane", value: "send" },
-        { title: "Phone", value: "phone" },
-        { title: "Tick", value: "check" },
-      ],
-    },
+    group,
+    components: { input: IconPicker },
+    options: { list: ICONS.flatMap((g) => g.icons.map(([value, title]) => ({ value, title }))) },
+    hidden: ({ parent }) => Boolean((parent as { iconFile?: { asset?: unknown } } | undefined)?.iconFile?.asset),
+  }),
+  defineField({
+    name: "iconFile",
+    title: "Your own icon",
+    type: "image",
+    group,
+    description:
+      "Optional, instead of an icon from the list. A simple line icon as SVG, in one colour and without a background, for example from lucide.dev. The website sets the colour, the size and the thickness of the lines. Do not use the logo of a transport authority. Remove the file to go back to the list.",
+    options: { accept: "image/svg+xml" },
+    components: { input: OwnIconInput },
+    validation: (rule) => [
+      rule.custom(async (value, context) => (await verdict(value, context)).problem ?? true),
+      rule.custom(async (value, context) => (await verdict(value, context)).advice ?? true).warning(),
+    ],
+  }),
+];
+
+/** Several icons that belong together, each with a name. */
+export const icons = (name: string, title: string, places: [name: string, title: string][], description?: string) =>
+  defineField({
+    name,
+    title,
+    type: "object",
+    description,
+    options: { collapsible: true, collapsed: true },
+    fields: places.map(([place, label]) => defineField({ name: place, title: label, type: "object", fields: icon() })),
   });
 
 /** A list of cards with a heading and a text, and an icon or a date where the design has one. */
@@ -174,7 +205,7 @@ export const cards = (name: string, title: string, extra: { description?: string
           ...(extra.when ? [line("when", extra.when, { required: true })] : []),
           line("title", "Heading", { required: true }),
           paragraph("text", "Text"),
-          ...(extra.icon ? [icon()] : []),
+          ...(extra.icon ? icon() : []),
         ],
         preview: { select: { title: "title", subtitle: "text" } },
       }),

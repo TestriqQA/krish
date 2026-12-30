@@ -57,6 +57,10 @@
     "value": "Statewide"
    }
   ],
+  "image": {
+   "image": "cms-3a51980ee5e7f1d9",
+   "alt": "Maharashtra's buses and trains connected across the state"
+  },
   "lead": "Krish Intratrade Pvt. Ltd. is a Maharashtra-based technology, infrastructure and media company. Krish Outdoor Media is its outdoor and transit advertising division.",
   "milestones": [
    {
@@ -197,6 +201,44 @@
    "Senior executive",
    "Team lead",
    "Manager"
+  ],
+  "wall": [
+   {
+    "type": "photo",
+    "image": "cms-ce508cdcf086ddb0",
+    "alt": "MSRTC buses at the Parel depot in Mumbai, with Krish boards along the building"
+   },
+   {
+    "label": "transit networks",
+    "value": "5"
+   },
+   {
+    "label": "colleagues",
+    "value": "90+"
+   },
+   {
+    "type": "photo",
+    "image": "cms-7f7eb08f717ec2ae",
+    "alt": "A large Krish advertising board at Swargate bus stand in Pune"
+   },
+   {
+    "type": "photo",
+    "image": "cms-8007ac3fb4537179",
+    "alt": "A Krish advertising board above the passenger seating at Kolhapur central bus stand"
+   },
+   {
+    "label": "in the statewide support team",
+    "value": "35+"
+   },
+   {
+    "label": "offices",
+    "value": "2"
+   },
+   {
+    "type": "photo",
+    "image": "cms-43bae2e4b836e6b1",
+    "alt": "An MSRTC bus pulling in below a Krish board at Nanded bus stand"
+   }
   ]
  },
  "caseStudy": [
@@ -350,6 +392,14 @@
   "districts": "35",
   "email": "contactus@kiploutdoormedia.com",
   "legalName": "Krish Intratrade Pvt. Ltd.",
+  "logo": {
+   "image": "cms-a95dea5f1abe2a50",
+   "alt": ""
+  },
+  "logoMark": {
+   "image": "cms-ffb955496ae675d1",
+   "alt": ""
+  },
   "offices": [
    {
     "address": [
@@ -371,6 +421,16 @@
    }
   ],
   "phone": "+91 98500 99958",
+  "social": [
+   {
+    "name": "Instagram",
+    "url": "https://www.instagram.com/accounts/login/?hl=en"
+   }
+  ],
+  "tabIcon": {
+   "image": "cms-51d83a128a128584",
+   "alt": ""
+  },
   "tagline": "People. Places. Possibilities.",
   "whatsapp": "919850099958"
  },
@@ -555,8 +615,8 @@
  "heroSlide": [
   {
    "id": "slide-road",
-   "buttonLabel": "Explore our networks",
-   "buttonTarget": "network",
+   "buttonLabel": "See MSRTC formats",
+   "buttonTarget": "formats-msrtc",
    "image": {
     "image": "cms-19d672e6768a2ef3",
     "alt": "Krish advertising boards across an MSRTC bus stand, with passengers and a red MSRTC bus"
@@ -574,7 +634,7 @@
   {
    "id": "slide-rail",
    "buttonLabel": "See railway formats",
-   "buttonTarget": "formats",
+   "buttonTarget": "formats-railway",
    "image": {
     "image": "cms-fca1a88f4c881577",
     "alt": "Two Krish-branded local trains on the tracks, with the city skyline behind"
@@ -592,7 +652,7 @@
   {
    "id": "slide-nmmt",
    "buttonLabel": "See bus formats",
-   "buttonTarget": "formats",
+   "buttonTarget": "formats-nmmt",
    "image": {
     "image": "cms-a284b562a48bad25",
     "alt": "A Krish-wrapped N.M.M.T. bus on a city road in Navi Mumbai"
@@ -609,8 +669,8 @@
   },
   {
    "id": "slide-metro",
-   "buttonLabel": "See where ads appear",
-   "buttonTarget": "placements",
+   "buttonLabel": "See metro formats",
+   "buttonTarget": "formats-nagpur-metro",
    "image": {
     "image": "cms-56d46e2153d996f1",
     "alt": "Illuminated Krish boards on a Nagpur Metro platform, with passengers walking by"
@@ -666,17 +726,7 @@
    {
     "detail": "Central and Western lines",
     "label": "local trains to brand",
-    "value": "21"
-   },
-   {
-    "detail": "Western Railway locals",
-    "label": "screens inside trains",
-    "value": "960"
-   },
-   {
-    "detail": "Mumbai to Surat",
-    "label": "stations with digital displays",
-    "value": "77"
+    "value": "63"
    },
    {
     "detail": "36 Nagpur Metro stations",
@@ -2212,6 +2262,12 @@
   }
  ],
  "images": {
+  "cms-3a51980ee5e7f1d9": {
+   "w": 1191,
+   "h": 680,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/3a51980ee5e7f1d944490457f5cc7bd07117567f-1191x680.webp?auto=format&q=80&w=1191",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/3a51980ee5e7f1d944490457f5cc7bd07117567f-1191x680.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/3a51980ee5e7f1d944490457f5cc7bd07117567f-1191x680.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/3a51980ee5e7f1d944490457f5cc7bd07117567f-1191x680.webp?auto=format&q=80&w=1191 1191w"
+  },
   "cms-5447e4ca735de288": {
    "w": 1400,
    "h": 630,
@@ -2236,6 +2292,30 @@
    "src": "https://cdn.sanity.io/images/j55ydkls/production/0b73605b9d642b8cfb14a3d62d2da22c8dcf51a2-1200x944.webp?auto=format&q=80&w=1200",
    "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/0b73605b9d642b8cfb14a3d62d2da22c8dcf51a2-1200x944.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/0b73605b9d642b8cfb14a3d62d2da22c8dcf51a2-1200x944.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/0b73605b9d642b8cfb14a3d62d2da22c8dcf51a2-1200x944.webp?auto=format&q=80&w=1200 1200w"
   },
+  "cms-ce508cdcf086ddb0": {
+   "w": 1400,
+   "h": 725,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/ce508cdcf086ddb0f7eba4b1b387ac85d62548c4-1400x725.webp?auto=format&q=80&w=1400",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/ce508cdcf086ddb0f7eba4b1b387ac85d62548c4-1400x725.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/ce508cdcf086ddb0f7eba4b1b387ac85d62548c4-1400x725.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/ce508cdcf086ddb0f7eba4b1b387ac85d62548c4-1400x725.webp?auto=format&q=80&w=1200 1200w, https://cdn.sanity.io/images/j55ydkls/production/ce508cdcf086ddb0f7eba4b1b387ac85d62548c4-1400x725.webp?auto=format&q=80&w=1400 1400w"
+  },
+  "cms-7f7eb08f717ec2ae": {
+   "w": 1400,
+   "h": 455,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/7f7eb08f717ec2ae71c2675f267f9d80b79741ad-1400x455.webp?auto=format&q=80&w=1400",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/7f7eb08f717ec2ae71c2675f267f9d80b79741ad-1400x455.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/7f7eb08f717ec2ae71c2675f267f9d80b79741ad-1400x455.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/7f7eb08f717ec2ae71c2675f267f9d80b79741ad-1400x455.webp?auto=format&q=80&w=1200 1200w, https://cdn.sanity.io/images/j55ydkls/production/7f7eb08f717ec2ae71c2675f267f9d80b79741ad-1400x455.webp?auto=format&q=80&w=1400 1400w"
+  },
+  "cms-8007ac3fb4537179": {
+   "w": 1400,
+   "h": 672,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/8007ac3fb45371796ffb5173fd16759e6ed2366d-1400x672.webp?auto=format&q=80&w=1400",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/8007ac3fb45371796ffb5173fd16759e6ed2366d-1400x672.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/8007ac3fb45371796ffb5173fd16759e6ed2366d-1400x672.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/8007ac3fb45371796ffb5173fd16759e6ed2366d-1400x672.webp?auto=format&q=80&w=1200 1200w, https://cdn.sanity.io/images/j55ydkls/production/8007ac3fb45371796ffb5173fd16759e6ed2366d-1400x672.webp?auto=format&q=80&w=1400 1400w"
+  },
+  "cms-43bae2e4b836e6b1": {
+   "w": 825,
+   "h": 1040,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/43bae2e4b836e6b1c2a9e0b6b21c73c2c8c8d3c0-825x1040.webp?auto=format&q=80&w=825",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/43bae2e4b836e6b1c2a9e0b6b21c73c2c8c8d3c0-825x1040.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/43bae2e4b836e6b1c2a9e0b6b21c73c2c8c8d3c0-825x1040.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/43bae2e4b836e6b1c2a9e0b6b21c73c2c8c8d3c0-825x1040.webp?auto=format&q=80&w=825 825w"
+  },
   "cms-4b2effd5ae22883d": {
    "w": 1400,
    "h": 693,
@@ -2254,11 +2334,23 @@
    "src": "https://cdn.sanity.io/images/j55ydkls/production/359952def551d8c43f78b3db97b111679c598535-1200x1184.webp?auto=format&q=80&w=1200",
    "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/359952def551d8c43f78b3db97b111679c598535-1200x1184.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/359952def551d8c43f78b3db97b111679c598535-1200x1184.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/359952def551d8c43f78b3db97b111679c598535-1200x1184.webp?auto=format&q=80&w=1200 1200w"
   },
-  "cms-8007ac3fb4537179": {
-   "w": 1400,
-   "h": 672,
-   "src": "https://cdn.sanity.io/images/j55ydkls/production/8007ac3fb45371796ffb5173fd16759e6ed2366d-1400x672.webp?auto=format&q=80&w=1400",
-   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/8007ac3fb45371796ffb5173fd16759e6ed2366d-1400x672.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/8007ac3fb45371796ffb5173fd16759e6ed2366d-1400x672.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/8007ac3fb45371796ffb5173fd16759e6ed2366d-1400x672.webp?auto=format&q=80&w=1200 1200w, https://cdn.sanity.io/images/j55ydkls/production/8007ac3fb45371796ffb5173fd16759e6ed2366d-1400x672.webp?auto=format&q=80&w=1400 1400w"
+  "cms-a95dea5f1abe2a50": {
+   "w": 559,
+   "h": 205,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/a95dea5f1abe2a50c1174fa77205dcfead5330b7-559x205.svg",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/a95dea5f1abe2a50c1174fa77205dcfead5330b7-559x205.svg 559w"
+  },
+  "cms-ffb955496ae675d1": {
+   "w": 140,
+   "h": 152,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/ffb955496ae675d113f058d0b1c6cc04076f34b9-140x152.svg",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/ffb955496ae675d113f058d0b1c6cc04076f34b9-140x152.svg 140w"
+  },
+  "cms-51d83a128a128584": {
+   "w": 192,
+   "h": 192,
+   "src": "https://cdn.sanity.io/images/j55ydkls/production/51d83a128a12858406098b1b1957168ddab1a78f-192x192.svg",
+   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/51d83a128a12858406098b1b1957168ddab1a78f-192x192.svg 192w"
   },
   "cms-5eb8d1cabf1f9b9e": {
    "w": 1400,
@@ -2296,12 +2388,6 @@
    "src": "https://cdn.sanity.io/images/j55ydkls/production/3bca1c7aa9e886fb904fc34830c4ab30dd975aa1-1007x425.webp?auto=format&q=80&w=1007",
    "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/3bca1c7aa9e886fb904fc34830c4ab30dd975aa1-1007x425.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/3bca1c7aa9e886fb904fc34830c4ab30dd975aa1-1007x425.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/3bca1c7aa9e886fb904fc34830c4ab30dd975aa1-1007x425.webp?auto=format&q=80&w=1007 1007w"
   },
-  "cms-7f7eb08f717ec2ae": {
-   "w": 1400,
-   "h": 455,
-   "src": "https://cdn.sanity.io/images/j55ydkls/production/7f7eb08f717ec2ae71c2675f267f9d80b79741ad-1400x455.webp?auto=format&q=80&w=1400",
-   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/7f7eb08f717ec2ae71c2675f267f9d80b79741ad-1400x455.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/7f7eb08f717ec2ae71c2675f267f9d80b79741ad-1400x455.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/7f7eb08f717ec2ae71c2675f267f9d80b79741ad-1400x455.webp?auto=format&q=80&w=1200 1200w, https://cdn.sanity.io/images/j55ydkls/production/7f7eb08f717ec2ae71c2675f267f9d80b79741ad-1400x455.webp?auto=format&q=80&w=1400 1400w"
-  },
   "cms-520f245efa066319": {
    "w": 825,
    "h": 1040,
@@ -2313,12 +2399,6 @@
    "h": 1136,
    "src": "https://cdn.sanity.io/images/j55ydkls/production/bbbaae9e5f6cd19adabbb654b90b4d76d444dc76-1200x1136.webp?auto=format&q=80&w=1200",
    "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/bbbaae9e5f6cd19adabbb654b90b4d76d444dc76-1200x1136.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/bbbaae9e5f6cd19adabbb654b90b4d76d444dc76-1200x1136.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/bbbaae9e5f6cd19adabbb654b90b4d76d444dc76-1200x1136.webp?auto=format&q=80&w=1200 1200w"
-  },
-  "cms-43bae2e4b836e6b1": {
-   "w": 825,
-   "h": 1040,
-   "src": "https://cdn.sanity.io/images/j55ydkls/production/43bae2e4b836e6b1c2a9e0b6b21c73c2c8c8d3c0-825x1040.webp?auto=format&q=80&w=825",
-   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/43bae2e4b836e6b1c2a9e0b6b21c73c2c8c8d3c0-825x1040.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/43bae2e4b836e6b1c2a9e0b6b21c73c2c8c8d3c0-825x1040.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/43bae2e4b836e6b1c2a9e0b6b21c73c2c8c8d3c0-825x1040.webp?auto=format&q=80&w=825 825w"
   },
   "cms-19d672e6768a2ef3": {
    "w": 1920,
@@ -2571,12 +2651,6 @@
    "h": 420,
    "src": "https://cdn.sanity.io/images/j55ydkls/production/29287e8357764a297a84599c1231ac1f5d762414-986x420.webp?auto=format&q=80&w=986",
    "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/29287e8357764a297a84599c1231ac1f5d762414-986x420.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/29287e8357764a297a84599c1231ac1f5d762414-986x420.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/29287e8357764a297a84599c1231ac1f5d762414-986x420.webp?auto=format&q=80&w=986 986w"
-  },
-  "cms-ce508cdcf086ddb0": {
-   "w": 1400,
-   "h": 725,
-   "src": "https://cdn.sanity.io/images/j55ydkls/production/ce508cdcf086ddb0f7eba4b1b387ac85d62548c4-1400x725.webp?auto=format&q=80&w=1400",
-   "srcSet": "https://cdn.sanity.io/images/j55ydkls/production/ce508cdcf086ddb0f7eba4b1b387ac85d62548c4-1400x725.webp?auto=format&q=80&w=480 480w, https://cdn.sanity.io/images/j55ydkls/production/ce508cdcf086ddb0f7eba4b1b387ac85d62548c4-1400x725.webp?auto=format&q=80&w=800 800w, https://cdn.sanity.io/images/j55ydkls/production/ce508cdcf086ddb0f7eba4b1b387ac85d62548c4-1400x725.webp?auto=format&q=80&w=1200 1200w, https://cdn.sanity.io/images/j55ydkls/production/ce508cdcf086ddb0f7eba4b1b387ac85d62548c4-1400x725.webp?auto=format&q=80&w=1400 1400w"
   },
   "cms-d967f5715e63b073": {
    "w": 1040,

@@ -5,8 +5,7 @@ import { formats, liveFormats, networkById, networks, upcomingFormats, type Netw
 import { cx } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
 import { useQuote } from "@/components/shared/Quote";
-
-const MODE_ICON = { Bus: "bus", Train: "train", Metro: "metro" } as const;
+import { networkIcon } from "./networkIcon";
 
 /**
  * "What's available" as a station departure board: one row per format, filtered by network.
@@ -79,7 +78,7 @@ export function Board() {
                   <p className={cx("text-copy font-semibold leading-snug", live ? "text-white" : "text-white/55")}>{f.name}</p>
 
                   <p className="col-start-1 flex items-center gap-2.5 text-note text-white/65 lg:col-start-auto">
-                    <Icon name={MODE_ICON[n.mode]} size={16} className="shrink-0 text-brand-300" />
+                    <Icon name={networkIcon(n)} size={16} className="shrink-0 text-brand-300" />
                     {n.name}
                     <span className="text-white/55 lg:hidden">· {f.kind}</span>
                   </p>

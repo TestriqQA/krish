@@ -6,10 +6,9 @@ import { cx } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
 import { Img } from "@/components/shared/Img";
 import { QuoteButton, useQuote } from "@/components/shared/Quote";
+import { networkIcon } from "./networkIcon";
 import { followPointer } from "./people";
 import { SectionHead } from "./sections";
-
-const MODE_ICON = { Bus: "bus", Train: "train", Metro: "metro" } as const;
 
 /* The network chosen in the catalogue is part of the address, for example #formats-nmmt. So any button or link can
    open the catalogue on one network. "railway" stands for both railways, and #formats for all networks. */
@@ -108,7 +107,7 @@ function Panels() {
                 )}
               >
                 <span className="grid size-16 place-items-center rounded-full border border-gold-400/70 bg-night/60 text-gold-400 transition-colors duration-300 group-hover:bg-gold-400 group-hover:text-brand-950">
-                  <Icon name={MODE_ICON[n.mode]} size={28} stroke={1.6} />
+                  <Icon name={networkIcon(n)} size={28} stroke={1.6} />
                 </span>
                 <span className="flex min-h-[2.5em] items-start text-copy font-semibold leading-tight">{n.name}</span>
               </button>
@@ -124,7 +123,7 @@ function Panels() {
               >
                 <div className="w-[40rem] max-w-full">
                   <p className="label flex items-center gap-3 text-gold-400">
-                    <Icon name={MODE_ICON[n.mode]} size={20} stroke={1.8} />
+                    <Icon name={networkIcon(n)} size={20} stroke={1.8} />
                     {n.mode} · {n.region}
                   </p>
                   <h3 className="display mt-4 text-h2 text-white">{n.name}</h3>
@@ -161,7 +160,7 @@ function Panels() {
             <div className="relative">
               <Img name={n.face ?? n.image} alt="" className="aspect-[16/10] w-full object-cover" />
               <span className="absolute bottom-0 left-6 grid size-14 translate-y-1/2 place-items-center rounded-full bg-gold-400 text-brand-950">
-                <Icon name={MODE_ICON[n.mode]} size={25} stroke={1.7} />
+                <Icon name={networkIcon(n)} size={25} stroke={1.7} />
               </span>
             </div>
             <div className="flex flex-1 flex-col p-6 pt-11">
@@ -244,7 +243,7 @@ function Catalogue() {
                 on ? "border-gold-400 bg-gold-400 text-brand-950" : "border-white/20 text-white/80 hover:border-white/50 hover:text-white",
               )}
             >
-              {n.mode && <Icon name={MODE_ICON[n.mode]} size={17} />}
+              {n.mode && <Icon name={networkIcon(n)} size={17} />}
               {n.name}
             </button>
           );
@@ -303,7 +302,7 @@ function FormatCard({ format: f }: { format: MediaFormat }) {
 
         <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
           <p className="flex items-center gap-2 text-note font-medium text-gold-400">
-            <Icon name={MODE_ICON[network.mode]} size={17} />
+            <Icon name={networkIcon(network)} size={17} />
             {network.name} · {f.kind}
           </p>
           <h4 className="mt-2 text-title-s font-semibold leading-tight text-white">{f.name}</h4>

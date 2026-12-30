@@ -1,9 +1,7 @@
 import type { CSSProperties } from "react";
-import { teamPage } from "@/content/site";
-import { Icon, type IconName } from "@/components/shared/Icon";
+import { teamPage, workflowIcons } from "@/content/site";
+import { Icon } from "@/components/shared/Icon";
 import { Logo } from "@/components/shared/Img";
-
-const ICONS: IconName[] = ["route", "layers", "eye", "shield"];
 
 /** Twelve, three, six and nine o'clock on the track, which sits 15% in from the edge. */
 const SPOTS: CSSProperties[] = [
@@ -51,7 +49,7 @@ export function CampaignOrbit() {
                 />
                 <span className="relative mx-auto grid size-9 place-items-center rounded-full bg-white/10 text-white sm:size-11">
                   <span aria-hidden="true" className="orbit-glow absolute inset-0 rounded-full bg-gold-400" />
-                  <Icon name={ICONS[i]} size={20} stroke={1.8} className="orbit-icon relative" />
+                  <Icon name={workflowIcons[i]} size={20} stroke={1.8} className="orbit-icon relative" />
                 </span>
                 <span className="relative mt-2 block text-note font-semibold tabular-nums leading-none text-gold-400">0{i + 1}</span>
                 <span className="relative mt-1.5 block text-[0.8125rem] font-semibold leading-none text-white sm:text-copy">{step}</span>

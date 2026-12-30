@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { placementIcons } from "@/content/site";
 import { cx } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
 import { Leader, Marker, SCENES } from "@/components/shared/PlacementScenes";
@@ -48,7 +49,7 @@ export function PlacementGuide() {
                   on ? "border-gold-400 bg-gold-400 text-brand-950" : "border-white/20 text-white/80 hover:border-white/50 hover:text-white",
                 )}
               >
-                <Icon name={s.icon} size={19} />
+                <Icon name={placementIcons[s.id] ?? s.icon} size={19} />
                 {s.label}
               </button>
             );
