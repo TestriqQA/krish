@@ -8,14 +8,18 @@
  * - New pictures and scripts go first and the pages after them, so no visitor gets a page whose files are still missing.
  * - After a failure, simply run it again: published.json is written last.
  *
- * Settings: FTP_HOST, FTP_USER and FTP_PASSWORD (GitHub secrets). Optional: FTP_FOLDER (the folder of the website, seen
- * from where the FTP account starts), SITE_URL (to check the result), VERSION (kept in published.json) and
- * EVERYTHING=true (send all files again).
+ * Settings: FTP_HOST, FTP_USER and FTP_PASSWORD (GitHub secrets). Optional:
+ *   FTP_FOLDER       the folder of the website, seen from where the FTP account starts
+ *   FTP_CERTIFICATE  the name in the certificate of the server, when FTP_HOST is an IP address
+ *   SITE_URL         to check the result
+ *   VERSION          kept in published.json
+ *   EVERYTHING=true  send all files again
  */
 import { createHash } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
 import { join, posix, relative } from "node:path";
 import { Readable, Writable } from "node:stream";
+import { checkServerIdentity } from "node:tls";
 import { fileURLToPath } from "node:url";
 import { Client, FTPError } from "basic-ftp";
 
@@ -24,16 +28,25 @@ const LIST = "published.json";
 const CONNECTIONS = 3;
 const TRIES = 4;
 
-const { FTP_HOST, FTP_USER, FTP_PASSWORD, FTP_FOLDER = "", FTP_PORT = "21", SITE_URL, VERSION = "", EVERYTHING } = process.env;
+const { FTP_HOST, FTP_USER, FTP_PASSWORD, FTP_FOLDER = "", FTP_PORT = "21", FTP_CERTIFICATE, SITE_URL, VERSION = "", EVERYTHING } = process.env;
 if (!FTP_HOST || !FTP_USER || !FTP_PASSWORD) throw new Error("FTP_HOST, FTP_USER and FTP_PASSWORD are needed");
 
 const isPage = (file) => /\.(html|txt)$/.test(file);
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
+// With an IP address as FTP_HOST, the certificate of the server has to be for the name in FTP_CERTIFICATE instead.
+const secureOptions = FTP_CERTIFICATE ? { checkServerIdentity: (_, certificate) => checkServerIdentity(FTP_CERTIFICATE, certificate) } : undefined;
+
+// only the reason in the log, not the whole connection
+process.on("uncaughtException", (error) => {
+  console.error(`Not published: ${error.message}`);
+  process.exit(1);
+});
+
 async function connect() {
   const client = new Client(60_000);
   try {
-    await client.access({ host: FTP_HOST, port: Number(FTP_PORT), user: FTP_USER, password: FTP_PASSWORD, secure: true });
+    await client.access({ host: FTP_HOST, port: Number(FTP_PORT), user: FTP_USER, password: FTP_PASSWORD, secure: true, secureOptions });
     if (FTP_FOLDER) await client.cd(FTP_FOLDER);
     return client;
   } catch (error) {

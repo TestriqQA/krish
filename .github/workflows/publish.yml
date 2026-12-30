@@ -69,5 +69,6 @@ jobs:
           FTP_USER: ${{ secrets.FTP_USER }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_FOLDER: ${{ vars.FTP_FOLDER }}
+          FTP_CERTIFICATE: ftp.hstgr.io # the servers of Hostinger have a certificate for *.hstgr.io, not for their IP address
           VERSION: ${{ steps.look.outputs.version }}
           EVERYTHING: ${{ inputs.everything }}
