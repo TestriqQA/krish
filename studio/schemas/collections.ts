@@ -1,6 +1,6 @@
 import { orderRankField, orderRankOrdering } from "@sanity/orderable-document-list";
 import { defineArrayMember, defineField, defineType } from "sanity";
-import { cards, choice, consent, icon, line, lines, networkReference, pairs, paragraph, paragraphs, photo, picture, slug, videoFile } from "./helpers";
+import { cards, choice, consent, icon, line, lines, networkReference, pairs, paragraph, paragraphs, photo, picture, slug, unused, videoFile } from "./helpers";
 
 /* Lists that the team can add to, sort by dragging, and remove from. */
 
@@ -82,21 +82,20 @@ export const network = defineType({
     orderRankField({ type: "network" }),
     line("name", "Short name", { required: true, description: "Name the transport authority in text only. Do not use its logo in pictures." }),
     slug("name"),
-    line("fullName", "Full name", { required: true }),
+    unused(line("fullName", "Full name")),
     choice("mode", "Kind of transport", ["Bus", "Train", "Metro"]),
     ...icon(),
     line("region", "Region"),
-    line("headline", "Heading", { required: true }),
+    unused(line("headline", "Heading")),
     paragraph("blurb", "Text", { required: true }),
     line("scaleValue", "Main number", { required: true, description: 'For example "960".' }),
     line("scaleUnit", "What the main number counts", { required: true, description: 'For example "in-train screens".' }),
     pairs("facts", "Facts", ["label", "Label"], ["value", "Value"], { max: 4 }),
     line("coverage", "Where it runs", { description: "One line for the coverage list." }),
-    picture("image", "Main picture", { required: true }),
-    picture("panel", "Picture on the homepage", { description: "Leave empty to use the main picture." }),
-    defineField({ name: "gallery", title: "More pictures", type: "array", of: [photo()], options: { layout: "grid" }, validation: (rule) => rule.max(6) }),
+    picture("image", "Picture", { required: true, description: "In the panel of this network on the homepage. At least 1600 × 1200 px." }),
+    unused(defineField({ name: "gallery", title: "More pictures", type: "array", of: [photo()] })),
   ],
-  preview: { select: { title: "name", subtitle: "headline", media: "image" } },
+  preview: { select: { title: "name", subtitle: "region", media: "image" } },
 });
 
 export const mediaFormat = defineType({
@@ -120,22 +119,8 @@ export const mediaFormat = defineType({
       { initialValue: "available" },
     ),
     choice("kind", "Kind", ["Static", "Digital", "Wrap"]),
-    choice("placement", "Placement", ["Station", "Exterior", "Interior"]),
-    defineField({
-      name: "regions",
-      title: "Regions",
-      type: "array",
-      of: [defineArrayMember({ type: "string" })],
-      options: {
-        list: [
-          { title: "Statewide", value: "statewide" },
-          { title: "Mumbai", value: "mumbai" },
-          { title: "Navi Mumbai", value: "navi-mumbai" },
-          { title: "Nagpur", value: "nagpur" },
-          { title: "Mumbai to Surat", value: "surat-corridor" },
-        ],
-      },
-    }),
+    unused(choice("placement", "Placement", ["Station", "Exterior", "Interior"])),
+    unused(defineField({ name: "regions", title: "Regions", type: "array", of: [defineArrayMember({ type: "string" })] })),
     paragraph("summary", "Text", { required: true }),
     line("scale", "Main number", { description: 'For example "960 screens".' }),
     pairs("specs", "Specifications", ["label", "Label"], ["value", "Value"], { description: "Sizes, quantities, minimum booking. No rates." }),
@@ -146,28 +131,21 @@ export const mediaFormat = defineType({
 
 export const groundPhoto = defineType({
   name: "groundPhoto",
-  title: "Photo on the ground",
+  title: "Bus stand photo",
   type: "document",
   orderings: [orderRankOrdering],
   fields: [
     orderRankField({ type: "groundPhoto" }),
     picture("image", "Photograph", { required: true }),
     line("city", "City"),
-    line("place", "Bus stand, station or depot"),
-    line("format", "Media format", { description: 'For example "Bus-stand boards".' }),
-    networkReference(),
-    defineField({
-      name: "featured",
-      title: "Keep off the MSRTC case study",
-      type: "boolean",
-      initialValue: false,
-      // It chose the photos of "Seen in transit", a homepage section that the client removed on 30 December 2026.
-      hidden: true,
-    }),
+    line("place", "Bus stand"),
+    // These chose the photos of "Seen in transit", a homepage section that the client removed on 30 December 2026.
+    unused(line("format", "Media format")),
+    unused(networkReference()),
+    unused(defineField({ name: "featured", title: "Keep off the MSRTC case study", type: "boolean", initialValue: false })),
   ],
   preview: {
-    select: { city: "city", place: "place", network: "network.name", media: "image" },
-    prepare: ({ city, place, network, media }) => ({ title: [city, place].filter(Boolean).join(", ") || network, subtitle: network, media }),
+    select: { title: "city", subtitle: "place", media: "image" },
   },
 });
 

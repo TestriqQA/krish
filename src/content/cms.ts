@@ -92,17 +92,16 @@ type Snapshot = {
   network?: ({
     slug: string;
     name: string;
-    fullName: string;
+    fullName?: string;
     mode: Network["mode"];
     region?: string;
-    headline: string;
+    headline?: string;
     blurb: string;
     scaleValue: string;
     scaleUnit: string;
     facts?: Fact[];
     coverage?: string;
     image: Pic;
-    panel?: Pic;
     gallery?: Pic[];
   } & IconFields)[];
   mediaFormat?: {
@@ -112,14 +111,14 @@ type Snapshot = {
     short: string;
     status: MediaFormat["status"];
     kind: MediaFormat["kind"];
-    placement: MediaFormat["placement"];
+    placement?: MediaFormat["placement"];
     regions?: MediaFormat["regions"];
     summary: string;
     scale?: string;
     specs?: Fact[];
     image: Pic;
   }[];
-  groundPhoto?: { image: Pic; city?: string; place?: string; format?: string; network: string; featured?: boolean }[];
+  groundPhoto?: { image: Pic; city?: string; place?: string; format?: string; network?: string; featured?: boolean }[];
   town?: { id: string; name: string; location: { lat: number; lng: number }; networks: string[]; major?: boolean; label?: City["label"] }[];
   caseStudy?: {
     slug: string;
@@ -253,21 +252,21 @@ export const heroSlides = filled(data.heroSlide, (s): HeroSlide => ({
   button: { label: s.buttonLabel, hash: s.buttonTarget },
 }));
 
-/* A network's page address is its ID everywhere on the website. */
+/* A network's page address is its ID everywhere on the website. The CMS form shows only what Concept 2 uses; the
+   other fields can be missing on new entries, so they have a stand-in here for Concepts 1 and 3. */
 export const networks = filled(data.network, (n): Network => ({
   id: n.slug as NetworkId,
   name: n.name,
-  fullName: n.fullName,
+  fullName: n.fullName ?? n.name,
   mode: n.mode,
   icon: iconOf(n),
   region: n.region ?? "",
-  headline: n.headline,
+  headline: n.headline ?? n.name,
   blurb: n.blurb,
   scale: [n.scaleValue, n.scaleUnit],
   facts: (n.facts ?? []).map(labelled),
   image: n.image.image,
   imageAlt: n.image.alt,
-  face: n.panel?.image,
   gallery: (n.gallery ?? []).map((g) => [g.image, g.alt] as const),
 }));
 export const coverage = filled(
@@ -281,7 +280,7 @@ export const formats = filled(data.mediaFormat, (f): MediaFormat => ({
   name: f.name,
   short: f.short,
   kind: f.kind,
-  placement: f.placement,
+  placement: f.placement ?? "Station",
   regions: f.regions ?? [],
   summary: f.summary,
   scale: f.status === "coming-soon" ? "Coming soon" : (f.scale ?? ""),
@@ -292,10 +291,15 @@ export const formats = filled(data.mediaFormat, (f): MediaFormat => ({
 }));
 
 const networkName = (id: string) => data.network?.find((n) => n.slug === id)?.name ?? "";
-const isStrip = (p: { featured?: boolean; network: string }) => !p.featured && p.network === "msrtc";
+const isStrip = (p: { featured?: boolean; network?: string }) => !p.featured && (p.network ?? "msrtc") === "msrtc";
 export const gallery = filled(
   data.groundPhoto?.filter((p) => !isStrip(p)),
-  (p) => ({ image: p.image.image, alt: p.image.alt, format: p.format ?? p.place ?? "", network: [networkName(p.network), p.city].filter(Boolean).join(" · ") }),
+  (p) => ({
+    image: p.image.image,
+    alt: p.image.alt,
+    format: p.format ?? p.place ?? "",
+    network: [networkName(p.network ?? "msrtc"), p.city].filter(Boolean).join(" · "),
+  }),
 );
 export const installations = filled(data.groundPhoto?.filter(isStrip), (p) => ({
   image: p.image.image,

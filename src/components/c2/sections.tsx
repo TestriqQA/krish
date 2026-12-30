@@ -394,102 +394,101 @@ export function Cta() {
 
 export function Footer() {
   return (
-    <footer className="bg-deep pb-24 md:pb-0">
-      <div className="wrap grid gap-x-12 gap-y-12 py-16 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <span className="rounded-xl inline-block bg-white px-4 py-2.5">
-            <Logo className="h-12 w-auto" />
-          </span>
-          <p className="display mt-7 text-title-s text-gold-400">{company.tagline}</p>
-          <p className="mt-3 max-w-[34ch] text-copy leading-relaxed text-white/55">
-            Outdoor and transit advertising across Maharashtra, from {company.legalName}
-          </p>
-          <ul className="mt-6 flex gap-2.5">
-            {(["linkedin", "instagram", "facebook"] as const).map((s) => {
-              const link = company.socialLinks?.find((l) => l.name.toLowerCase() === s)?.url;
-              // once the CMS has links, only the ones that exist are shown
-              if (company.socialLinks?.length && !link) return null;
-              return (
-                <li key={s}>
-                  <a
-                    href={link ?? "#top"}
-                    aria-label={s}
-                    className="grid size-10 place-items-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-gold-400 hover:bg-gold-400 hover:text-brand-950"
-                  >
-                    <Icon name={s} size={17} />
+    // A white card like the header. On phones the space below keeps it clear of the quick contact bar.
+    <footer className="px-3 pb-24 text-brand-950/80 sm:px-5 md:pb-5" style={{ "--focus": "var(--color-brand-600)" } as CSSProperties}>
+      <div className="rounded-4xl bg-white lg:rounded-[calc(var(--radius-4xl)*1.25)]">
+        <div className="mx-auto grid w-full max-w-[calc(var(--page)+3.5rem)] gap-x-12 gap-y-12 px-6 py-14 sm:px-7 lg:grid-cols-12 lg:py-16">
+          <div className="lg:col-span-4">
+            <Logo className="h-14 w-auto" />
+            <p className="display mt-7 text-title-s text-brand-600">{company.tagline}</p>
+            <p className="mt-3 max-w-[34ch] text-copy leading-relaxed">Outdoor and transit advertising across Maharashtra, from {company.legalName}</p>
+            <ul className="mt-6 flex gap-2.5">
+              {(["linkedin", "instagram", "facebook"] as const).map((s) => {
+                const link = company.socialLinks?.find((l) => l.name.toLowerCase() === s)?.url;
+                // once the CMS has links, only the ones that exist are shown
+                if (company.socialLinks?.length && !link) return null;
+                return (
+                  <li key={s}>
+                    <a
+                      href={link ?? "#top"}
+                      aria-label={s}
+                      className="grid size-10 place-items-center rounded-full border border-brand-600/30 text-brand-600 transition-colors hover:border-brand-600 hover:bg-brand-600 hover:text-white"
+                    >
+                      <Icon name={s} size={17} />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          <nav aria-label="Media network" className="lg:col-span-2">
+            <p className="label text-brand-600">Media network</p>
+            <ul className="mt-4 space-y-2.5 text-copy">
+              {networks.map((n) => (
+                <li key={n.id}>
+                  <a href={pageHref(2, "", "network")} className="transition-colors hover:text-brand-600 hover:underline">
+                    {n.name}
                   </a>
                 </li>
-              );
-            })}
-          </ul>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Company" className="lg:col-span-2">
+            <p className="label text-brand-600">Company</p>
+            <ul className="mt-4 space-y-2.5 text-copy">
+              {[
+                ["About KIPL", pageHref(2, "about")],
+                ["Our team", pageHref(2, "team")],
+                ["Careers", pageHref(2, "careers")],
+                ["Business divisions", pageHref(2, "about", "divisions")],
+                ["What's available", pageHref(2, "", "formats")],
+                ["Coverage", pageHref(2, "", "coverage")],
+                ["Case studies", pageHref(2, "case-studies")],
+                ["FAQ", pageHref(2, "", "faq")],
+                ["Contact us", pageHref(2, "contact")],
+              ].map(([label, href]) => (
+                <li key={label}>
+                  <a href={href} className="transition-colors hover:text-brand-600 hover:underline">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="grid gap-8 sm:grid-cols-2 lg:col-span-4">
+            {company.offices.map((o) => (
+              <address key={o.label} className="not-italic">
+                <p className="label text-brand-600">{o.label}</p>
+                <p className="mt-4 text-copy leading-relaxed">
+                  {o.lines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </p>
+              </address>
+            ))}
+          </div>
         </div>
 
-        <nav aria-label="Media network" className="lg:col-span-2">
-          <p className="label text-white/60">Media network</p>
-          <ul className="mt-4 space-y-2.5 text-copy text-white/80">
-            {networks.map((n) => (
-              <li key={n.id}>
-                <a href={pageHref(2, "", "network")} className="hover:text-gold-400">
-                  {n.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <nav aria-label="Company" className="lg:col-span-2">
-          <p className="label text-white/60">Company</p>
-          <ul className="mt-4 space-y-2.5 text-copy text-white/80">
-            {[
-              ["About KIPL", pageHref(2, "about")],
-              ["Our team", pageHref(2, "team")],
-              ["Careers", pageHref(2, "careers")],
-              ["Business divisions", pageHref(2, "about", "divisions")],
-              ["What's available", pageHref(2, "", "formats")],
-              ["Coverage", pageHref(2, "", "coverage")],
-              ["Case studies", pageHref(2, "case-studies")],
-              ["FAQ", pageHref(2, "", "faq")],
-              ["Contact us", pageHref(2, "contact")],
-            ].map(([label, href]) => (
-              <li key={label}>
-                <a href={href} className="hover:text-gold-400">
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className="grid gap-8 sm:grid-cols-2 lg:col-span-4">
-          {company.offices.map((o) => (
-            <address key={o.label} className="not-italic">
-              <p className="label text-white/60">{o.label}</p>
-              <p className="mt-4 text-copy leading-relaxed text-white/80">
-                {o.lines.map((line) => (
-                  <span key={line} className="block">
-                    {line}
-                  </span>
-                ))}
-              </p>
-            </address>
-          ))}
-        </div>
-      </div>
-
-      <div className="border-t border-white/10">
-        <div className="wrap flex flex-col gap-3 py-6 text-note text-white/60 lg:flex-row lg:items-center lg:justify-between">
-          <p>
-            © {new Date().getFullYear()} {company.legalName} All rights reserved.
-          </p>
-          <p className="max-w-[60ch] lg:text-center">{company.disclaimer}</p>
-          <p className="flex gap-5">
-            <a href="#top" className="hover:text-white">
-              Privacy policy
-            </a>
-            <a href="#top" className="hover:text-white">
-              Terms of use
-            </a>
-          </p>
+        <div className="border-t border-brand-950/10">
+          <div className="mx-auto flex w-full max-w-[calc(var(--page)+3.5rem)] flex-col gap-3 px-6 py-6 text-note sm:px-7 lg:flex-row lg:items-center lg:justify-between">
+            <p>
+              © {new Date().getFullYear()} {company.legalName} All rights reserved.
+            </p>
+            <p className="max-w-[60ch] lg:text-center">{company.disclaimer}</p>
+            <p className="flex gap-5">
+              <a href="#top" className="transition-colors hover:text-brand-600 hover:underline">
+                Privacy policy
+              </a>
+              <a href="#top" className="transition-colors hover:text-brand-600 hover:underline">
+                Terms of use
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </footer>

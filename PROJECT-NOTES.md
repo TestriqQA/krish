@@ -71,6 +71,8 @@ The client refers to a signed scope of work (SOW). It is not in this repository;
 
 **Careers page (30 December 2026):** "A day at Krish" and the office boxes below it were removed at the client's request. Its fields are hidden in the CMS, not deleted. "Why Krish" was removed from the About page the same day, because it repeated the homepage's cards.
 
+**CMS forms (30 December 2026):** the Studio shows only what Concept 2 uses. Fields that only Concepts 1 and 3 read (a network's full name, heading and extra pictures, a format's placement and regions, and so on) are marked `unused()` in `studio/schemas`: hidden, not deleted. A network has one picture, the one on the homepage.
+
 ## 3. What the client sells
 
 | Network                      | Available now                                                           | Scale                                                                      |

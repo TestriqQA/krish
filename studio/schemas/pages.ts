@@ -1,6 +1,6 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { websiteDesign } from "./design";
-import { cards, icons, line, lines, logo, pairs, paragraph, paragraphs, photo, picture } from "./helpers";
+import { cards, icons, line, lines, logo, pairs, paragraph, paragraphs, photo, picture, unused } from "./helpers";
 
 /* One form per page. There is exactly one of each, see `singletons` in sanity.config.ts. */
 
@@ -35,10 +35,10 @@ export const companyDetails = defineType({
           name: "office",
           fields: [
             line("label", "Name", { required: true }),
-            line("city", "City", { required: true }),
+            unused(line("city", "City")),
             lines("address", "Address", { description: "One entry per line of the address." }),
           ],
-          preview: { select: { title: "label", subtitle: "city" } },
+          preview: { select: { title: "label", subtitle: "address.0" } },
         }),
       ],
     }),
@@ -112,7 +112,7 @@ export const aboutPage = defineType({
   fields: [
     paragraph("lead", "Opening text", { required: true }),
     picture("image", "Picture at the top", { description: "Landscape, at least 1600 × 1200 px." }),
-    paragraphs("story", "Our story"),
+    paragraphs("story", "Our story", { max: 2, description: "Two paragraphs. The first one is shown in larger letters." }),
     pairs("facts", "Facts", ["value", "Number or word"], ["label", "What it means"], { max: 4 }),
     cards("milestones", "Milestones", { when: "Year or period" }),
     cards("values", "Values"),

@@ -79,8 +79,8 @@ function Panels() {
               )}
             >
               <Img
-                name={n.face ?? n.image}
-                alt=""
+                name={n.image}
+                alt={n.imageAlt}
                 className={cx(
                   "absolute inset-0 size-full object-cover transition-[opacity,transform] duration-700",
                   on ? "scale-100 opacity-100" : "scale-110 opacity-40 group-hover:opacity-60",
@@ -158,7 +158,7 @@ function Panels() {
         {networks.map((n) => (
           <li key={n.id} className="flex flex-col overflow-clip rounded-3xl border border-white/12 bg-card">
             <div className="relative">
-              <Img name={n.face ?? n.image} alt="" className="aspect-[16/10] w-full object-cover" />
+              <Img name={n.image} alt={n.imageAlt} className="aspect-[16/10] w-full object-cover" />
               <span className="absolute bottom-0 left-6 grid size-14 translate-y-1/2 place-items-center rounded-full bg-gold-400 text-brand-950">
                 <Icon name={networkIcon(n)} size={25} stroke={1.7} />
               </span>

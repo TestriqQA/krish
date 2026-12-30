@@ -19,6 +19,12 @@ const checks = (rule: StringRule | TextRule, { required, max, allowPrice }: Extr
   ];
 };
 
+/**
+ * A field that the website (Concept 2) does not show. It is hidden, not deleted, so the CMS keeps what was entered,
+ * and it is never required, because nobody can fill it in.
+ */
+export const unused = <T extends object>(field: T) => ({ ...field, hidden: true, validation: undefined });
+
 /** One line of text. */
 export const line = (name: string, title: string, extra: Extra = {}) =>
   defineField({ name, title, type: "string", description: extra.description, group: extra.group, validation: (rule) => checks(rule, extra) });
@@ -107,8 +113,16 @@ export const lines = (name: string, title: string, extra: { description?: string
   });
 
 /** A list of paragraphs. */
-export const paragraphs = (name: string, title: string, extra: { description?: string; group?: string } = {}) =>
-  defineField({ name, title, type: "array", group: extra.group, description: extra.description, of: [defineArrayMember({ type: "text", rows: 3 })] });
+export const paragraphs = (name: string, title: string, extra: { description?: string; max?: number; group?: string } = {}) =>
+  defineField({
+    name,
+    title,
+    type: "array",
+    group: extra.group,
+    description: extra.description,
+    of: [defineArrayMember({ type: "text", rows: 3 })],
+    validation: (rule) => (extra.max ? rule.max(extra.max) : rule),
+  });
 
 /** A list of pairs, for example "960" and "screens inside trains". */
 export const pairs = (

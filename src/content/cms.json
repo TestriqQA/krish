@@ -1452,15 +1452,11 @@
    ],
    "headline": "Advertising boards at 420+ bus stands",
    "image": {
-    "image": "cms-4b2effd5ae22883d",
-    "alt": "Krish advertising boards across the bus shelter at Kolhapur central bus stand"
-   },
-   "mode": "Bus",
-   "name": "MSRTC",
-   "panel": {
     "image": "cms-ce508cdcf086ddb0",
     "alt": "MSRTC buses at the Parel depot in Mumbai, with Krish boards along the building"
    },
+   "mode": "Bus",
+   "name": "MSRTC",
    "region": "Statewide · 35 districts",
    "scaleUnit": "bus stands",
    "scaleValue": "420+",
@@ -1504,15 +1500,11 @@
    ],
    "headline": "AC and non-AC local train branding",
    "image": {
-    "image": "cms-305a7d5b54b949b9",
-    "alt": "A Central Railway local train at a Mumbai platform"
-   },
-   "mode": "Train",
-   "name": "Central Railway",
-   "panel": {
     "image": "cms-d967f5715e63b073",
     "alt": "A local train at Mumbai CSMT"
    },
+   "mode": "Train",
+   "name": "Central Railway",
    "region": "Mumbai suburban",
    "scaleUnit": "local trains",
    "scaleValue": "6",
@@ -1556,15 +1548,11 @@
    ],
    "headline": "Train wraps, in-train screens and station displays",
    "image": {
-    "image": "cms-6296cb216f03b17b",
-    "alt": "Digital advertising screens above Western Railway ticket counters"
-   },
-   "mode": "Train",
-   "name": "Western Railway",
-   "panel": {
     "image": "cms-0794b8204b01c332",
     "alt": "A Western Railway local train at a platform"
    },
+   "mode": "Train",
+   "name": "Western Railway",
    "region": "Mumbai – Surat",
    "scaleUnit": "in-train screens",
    "scaleValue": "960",

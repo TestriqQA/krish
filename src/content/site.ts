@@ -170,8 +170,6 @@ export type Network = {
   imageAlt: string;
   /** One lead picture and two supporting ones, for richer network panels. */
   gallery: readonly (readonly [image: ImageName, alt: string])[];
-  /** The picture behind its panel on Concept 2's homepage, when it is not `image`. */
-  face?: ImageName;
 };
 
 export const networks: readonly Network[] =
@@ -191,9 +189,8 @@ export const networks: readonly Network[] =
         ["On board", "Grab handles on all routes"],
         ["Formats", "3 available · 6 coming soon"],
       ],
-      image: "msrtc-kolhapur-cbs",
-      imageAlt: "Krish advertising boards across the bus shelter at Kolhapur central bus stand",
-      face: "msrtc-parel-depot",
+      image: "msrtc-parel-depot",
+      imageAlt: "MSRTC buses at the Parel depot in Mumbai, with Krish boards along the building",
       gallery: [
         ["msrtc-parel-depot", "MSRTC buses at the Parel depot in Mumbai, with Krish boards along the building"],
         ["msrtc-nagpur-ganeshpeth", "A Krish advertising board over the platform at Nagpur's Ganeshpeth bus stand"],
@@ -214,9 +211,8 @@ export const networks: readonly Network[] =
         ["Corridor", "CSMT–Kalyan, Kasara and Karjat (≈ 121 km)"],
         ["AC local", "14–15 runs every day"],
       ],
-      image: "cr-local-train",
-      imageAlt: "A Central Railway local train at a Mumbai platform",
-      face: "csmt-train",
+      image: "csmt-train",
+      imageAlt: "A local train at Mumbai CSMT",
       gallery: [
         ["csmt-train", "A local train at Mumbai CSMT"],
         ["cr-below-window-wrap", "Below-window advertising wrap on a local train"],
@@ -237,9 +233,8 @@ export const networks: readonly Network[] =
         ["In-train screens", "960 (20 trains × 48 screens)"],
         ["Station displays", "77 stations, Mumbai to Surat"],
       ],
-      image: "ddis-ticket-counters",
-      imageAlt: "Digital advertising screens above Western Railway ticket counters",
-      face: "wr-ac-local",
+      image: "wr-ac-local",
+      imageAlt: "A Western Railway local train at a platform",
       gallery: [
         ["wr-ac-local", "A Western Railway local train at a platform"],
         ["real-in-train-lcd", "A 27-inch advertising screen inside a local train"],

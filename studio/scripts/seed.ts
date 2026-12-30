@@ -179,7 +179,6 @@ async function collect() {
         facts: specs(n.facts),
         coverage: site.coverage.find((c) => c.network === n.id)?.where,
         image: await picture(n.image, n.imageAlt),
-        ...(n.face && { panel: await picture(n.face, altOf(n.face)) }),
         gallery: await Promise.all(n.gallery.map(async ([image, alt]) => ({ _key: key(), ...(await picture(image, alt, undefined, "photo")) }))),
       })),
     ),

@@ -3,7 +3,7 @@ import type { StructureResolver } from "sanity/structure";
 
 /** The menu on the left, in the order of the website. */
 export const structure: StructureResolver = (S, context) => {
-  const sorted = (type: string, title: string) => orderableDocumentListDeskItem({ type, title, S, context });
+  const sorted = (type: string, title: string, filter?: string) => orderableDocumentListDeskItem({ type, title, filter, S, context });
   const group = (title: string, items: Parameters<ReturnType<typeof S.list>["items"]>[0]) =>
     S.listItem().title(title).id(title.toLowerCase().replace(/\W+/g, "-")).child(S.list().title(title).items(items));
 
@@ -14,7 +14,8 @@ export const structure: StructureResolver = (S, context) => {
       group("Media", [
         sorted("network", "Networks"),
         sorted("mediaFormat", "Formats"),
-        sorted("groundPhoto", "Bus stand photos (MSRTC case study)"),
+        // only the photos that the website shows; the ones of the removed section "Seen in transit" stay in the CMS
+        sorted("groundPhoto", "Bus stand photos (MSRTC case study)", 'featured != true && (!defined(network) || network->slug.current == "msrtc")'),
         S.documentTypeListItem("town").title("Towns on the map"),
       ]),
       sorted("caseStudy", "Case studies"),
