@@ -2,7 +2,7 @@
  * Copies everything that is published in the CMS (Sanity) into src/content/cms.json.
  * Runs by itself before `npm run dev` and `npm run build`; the website is then built from that file.
  *
- * On Vercel a failure stops the build, so the website that is already online stays as it is.
+ * On a build server (GitHub Actions) a failure stops the build, so the website that is already online stays as it is.
  * On a developer's computer the file from the last run is used instead.
  *
  * To see unpublished drafts on your own computer: `npm run preview:drafts` inside studio/ (after `npx sanity login`).
@@ -167,6 +167,6 @@ try {
   );
 } catch (error) {
   console.error(`CMS: could not read the content. ${error instanceof Error ? error.message : error}`);
-  if (process.env.VERCEL || process.env.CI) process.exit(1);
+  if (process.env.CI) process.exit(1);
   console.error("CMS: using the content from the last run.");
 }

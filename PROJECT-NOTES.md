@@ -145,9 +145,10 @@ The site lists 12 formats as available. Six more are marked "Coming soon", all M
 
 ## 7. Deployment
 
-- The demo runs on Vercel and deploys from `main`.
-- On 8 December Vercel blocked the deployment of `82bf2c6`. The likely cause is that the commit's author was not a member of the Vercel team; this was not confirmed. The next commit, on 9 December, deployed normally and brought the blocked changes live with it.
-- If the demo looks out of date after a push, check the Vercel status on the latest commit in GitHub first.
+- Until 29 December 2026 the demo ran on Vercel. The company then disconnected Vercel from its GitHub organisation, so the old demo stays as it was on that day.
+- Since 30 December 2026 the website is on the client's own Hostinger plan ("Single": plain web hosting, FTP but no SSH), on a test address for now. GitHub Actions builds and uploads it; see "Publish it" in the [README](README.md).
+- The CMS could also start the upload at once instead of within 15 minutes: a Sanity webhook that calls GitHub's "create a workflow dispatch event" for `publish.yml` with the body `{"ref": "main"}`. That needs a GitHub token limited to this repository, and only a member of the organisation can make one; outside collaborators cannot.
+- Before the final domain is connected: `showSamples` off, the search engine block in `layout.tsx` and `public/robots.txt` removed, then `SITE_URL` changed to the new address.
 
 ## 8. What is left
 
@@ -171,13 +172,13 @@ The site lists 12 formats as available. Six more are marked "Coming soon", all M
 
 ## CMS (Sanity)
 
-- The CMS lives in `studio/`, a project of its own with its own `package.json`. Vercel does not build it; the website's TypeScript and ESLint skip it.
+- The CMS lives in `studio/`, a project of its own with its own `package.json`. The website's build does not include it; the website's TypeScript and ESLint skip it.
 - Sanity project `j55ydkls`, dataset `production`. The dataset is public: anyone can read what is published, so no rates, CVs or private contact details, and no fields for them.
 - Run it with `npm install` and `npm run dev` inside `studio/`, then open http://localhost:3333. Check the forms with `npm run check`.
 - The team uses it at https://krish-outdoor-media.sanity.studio. After changing a form, publish it with `npm run deploy` inside `studio/` (needs `npx sanity login`).
 - Forms: `schemas/pages.ts` (one form per page) and `schemas/collections.ts` (lists). The menu is in `structure.ts`.
 - How the website reads it: `scripts/pull-content.mjs` runs before every `npm run dev` and `npm run build` and writes everything published to `src/content/cms.json`. `src/content/cms.ts` brings it into the shapes the pages use, and `site.ts` uses it instead of its own text. A list or page that is empty in the CMS keeps the text from `site.ts`.
-- If Sanity cannot be reached, the build on Vercel stops and the website that is online stays as it is. On a developer's computer the last `cms.json` is used.
+- If Sanity cannot be reached, the build on GitHub stops and the website that is online stays as it is. On a developer's computer the last `cms.json` is used.
 - Pictures from the CMS come from Sanity's image server, in several sizes, with the crop and focus point set in the form.
 - Sample people, testimonials, stories and jobs disappear by themselves as soon as the CMS has a real one of their kind; the sample case studies leave when there is a second real one.
 - To see drafts on your own computer before publishing: `npm run preview:drafts` inside `studio/`, then `npm run content` in the website to go back. Never commit `cms.json` from a drafts run.

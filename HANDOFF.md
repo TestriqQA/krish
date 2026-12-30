@@ -40,7 +40,7 @@ For a developer picking this project up on another computer. Written on 18 Decem
    The site opens at <http://localhost:3000>.
 
 3. The `docs/` folder comes with the clone: the client's rate card, questionnaire, deck and logo, and the full project notes. Nothing in it is published on the website.
-4. Sign in to GitHub, and commit with the same GitHub account as before. Vercel has blocked a deployment once, probably because it did not recognise the commit's author.
+4. Sign in to GitHub, and commit with the same GitHub account as before.
 
 ## Rules to follow
 
@@ -104,7 +104,7 @@ For a developer picking this project up on another computer. Written on 18 Decem
 1. Run `npx tsc --noEmit`, `npm run lint` and `npm run build`.
 2. Look at the changed pages at 360, 768 and 1440 px, and check that nothing scrolls sideways.
 3. Try the quote form, the media catalogue and the phone menu if the change could affect them.
-4. After a push, check the Vercel status on the commit in GitHub. If it says "blocked", the demo still shows the old version: redeploy that commit from Vercel as the project owner.
+4. After a push to `main`, look at **Actions > Publish website** on GitHub. A red run means that the website still shows the old version; the reason is in the run. See "Publish it" in the [README](README.md).
 
 The browser test scripts used earlier were temporary and are not in the repository. They drove the installed Chrome in headless mode. If you write new ones, use real device emulation for phone widths, because a narrow browser window alone does not give a true phone layout.
 

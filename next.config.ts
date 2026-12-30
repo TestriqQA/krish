@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   basePath: basePath || undefined,
   images: { unoptimized: true },
+  // The same code gets the same number, so after a change in the CMS only the changed pages have to be uploaded.
+  generateBuildId: () => process.env.GITHUB_SHA ?? null,
   turbopack: {
     rules: {
       "*.css": {

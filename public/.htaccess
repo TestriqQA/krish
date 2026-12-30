@@ -1,0 +1,11 @@
+# Settings for the web server (Hostinger)
+
+# Our own page for addresses that do not exist
+ErrorDocument 404 /404.html
+
+# Browsers ask for the pages again on every visit, so a change is seen at once
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|txt|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

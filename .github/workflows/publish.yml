@@ -1,0 +1,73 @@
+name: Publish website
+
+# Builds the website and puts it on the web hosting (Hostinger):
+#   - after every push to main
+#   - when something new was published in the CMS (Sanity); it looks every 15 minutes from about 8:30 to 20:30 in India
+#   - by hand: Actions > Publish website > Run workflow
+#
+# Settings > Secrets and variables > Actions
+#   Secrets:   FTP_HOST, FTP_USER, FTP_PASSWORD
+#   Variables: SITE_URL (for example https://www.example.com), FTP_FOLDER (only if the FTP account does not start in the website's folder)
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "7,22,37,52 3-14 * * *" # UTC
+  workflow_dispatch:
+    inputs:
+      everything:
+        description: Send all files again, also those that did not change
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# One at a time. An upload that has started is always finished.
+concurrency:
+  group: publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Read the CMS
+        run: npm run content
+
+      - name: Is there anything new?
+        id: look
+        run: |
+          version="$GITHUB_SHA-$(sha256sum src/content/cms.json | cut -c1-16)"
+          online=$(curl -fsS -m 30 "$SITE_URL/published.json?check=$(date +%s)" | jq -r .version || true)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$version" = "$online" ]; then
+            echo "The website is up to date."
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build
+        if: steps.look.outputs.publish
+        run: |
+          npm ci
+          npm run build
+
+      - name: Upload
+        if: steps.look.outputs.publish
+        run: npm run upload
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_FOLDER: ${{ vars.FTP_FOLDER }}
+          VERSION: ${{ steps.look.outputs.version }}
+          EVERYTHING: ${{ inputs.everything }}

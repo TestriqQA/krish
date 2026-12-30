@@ -25,7 +25,31 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-## Put it on a server
+## Publish it
+
+The website is on the client's Hostinger plan (plain web hosting, no Node.js). [.github/workflows/publish.yml](.github/workflows/publish.yml) builds it on GitHub and uploads it by encrypted FTP (`scripts/upload.mjs`):
+
+- after every push to `main`,
+- when something new was published in the CMS: it looks every 15 minutes from about 8:30 to 20:30 in India,
+- by hand: on GitHub, **Actions > Publish website > Run workflow**. Tick "Send all files again" if files were changed or deleted on the server.
+
+Only changed files are sent, and only files from the last upload are ever deleted. If the build or the CMS fails, the website that is online stays as it is.
+
+Settings on GitHub, under **Settings > Secrets and variables > Actions**:
+
+| Name           | Kind     | Value                                                                         |
+| -------------- | -------- | ----------------------------------------------------------------------------- |
+| `FTP_HOST`     | Secret   | The FTP host from Hostinger (Files > FTP Accounts)                            |
+| `FTP_USER`     | Secret   | The FTP user name                                                             |
+| `FTP_PASSWORD` | Secret   | The FTP password                                                              |
+| `SITE_URL`     | Variable | The address of the website, for example `https://www.example.com`             |
+| `FTP_FOLDER`   | Variable | Only if the FTP account does not start in the website's folder: `public_html` |
+
+GitHub stops the 15-minute check after 60 days without any change in the repository. Switch it on again under **Actions**.
+
+`public/.htaccess` tells the web server to show our own 404 page and to let browsers ask for the pages again on every visit.
+
+### By hand, or on another server
 
 ```bash
 npm run build      # writes plain HTML / CSS / JS to ./out
