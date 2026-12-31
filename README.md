@@ -111,7 +111,7 @@ The website shows nothing invented (since 31 December 2026). Leadership and team
 - **MSRTC images are real**: photos of Krish boards installed at bus stands, from the client's "Fabric Installation" Drive folder (`npm run photos`, list in `scripts/build-photos.mjs`). The boards still carry Krish's own "advertise here" artwork; swap in photos with brand campaigns when they exist.
 - **Other networks' images** (railway, N.M.M.T., Nagpur Metro) are still crops from the client's deck and rate card ("representative visuals"). Replace the files in `public/images/` with real photography, keeping the same file names.
 - **The coverage map** is illustrative: cities are placed by real coordinates, the state outline is simplified.
-- **A page for every media format** is not built yet. The Media menu has one page per section, and the catalogue has one address per network.
+- **A page for every media format** is not built yet. The media sections have one page each, and the catalogue has one address per network. "Media" is hidden in the menu since 31 December 2026: set `SHOW_MEDIA_MENU` in `src/content/site.ts` to `true` to bring it back.
 
 ## The forms
 

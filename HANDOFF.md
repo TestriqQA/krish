@@ -22,7 +22,7 @@ For a developer picking this project up on another computer. Written on 18 Decem
 | ----------------------------------------------------------------------------- | ------------------------------------ |
 | `/`                                                                           | Homepage                             |
 | `/about/`, `/team/`, `/careers/`, `/contact/`                                 | Inner pages                          |
-| `/media-network/`, `/media-catalogue/`, `/placement-guide/`, `/coverage-map/` | The Media menu                       |
+| `/media-network/`, `/media-catalogue/`, `/placement-guide/`, `/coverage-map/` | The media sections, a page for each  |
 | `/media-catalogue/<network>/`                                                 | The catalogue with that network open |
 | `/faq/`                                                                       | Questions and answers                |
 | `/case-studies/`, `/case-studies/<slug>/`                                     | All case studies, and one page each  |

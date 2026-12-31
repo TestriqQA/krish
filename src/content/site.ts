@@ -57,18 +57,23 @@ export const whatsappLink = (text = "Hello Krish Outdoor Media, I would like to 
 export type NavLink = { label: string; page?: SubPage };
 export type NavItem = NavLink | { label: string; items: readonly NavLink[] };
 
+/** Is "Media" in the menu? Hidden since 31 December 2026. Its pages stay online, and the homepage and the footer lead to them. */
+const SHOW_MEDIA_MENU: boolean = false;
+
+const mediaMenu: NavItem = {
+  label: "Media",
+  items: [
+    { label: "Media network", page: "media-network" },
+    { label: "Media catalogue", page: "media-catalogue" },
+    { label: "Placement guide", page: "placement-guide" },
+    { label: "Coverage map", page: "coverage-map" },
+  ],
+};
+
 /** The menu, in order. An entry with `items` opens a list. */
 export const navItems: readonly NavItem[] = [
   { label: "Home" },
-  {
-    label: "Media",
-    items: [
-      { label: "Media network", page: "media-network" },
-      { label: "Media catalogue", page: "media-catalogue" },
-      { label: "Placement guide", page: "placement-guide" },
-      { label: "Coverage map", page: "coverage-map" },
-    ],
-  },
+  ...(SHOW_MEDIA_MENU ? [mediaMenu] : []),
   { label: "Case studies", page: "case-studies" },
   { label: "About", page: "about" },
   { label: "Team", page: "team" },
