@@ -14,7 +14,7 @@ For a developer picking this project up on another computer. Written on 18 Decem
 - We are building a website for **Krish Outdoor Media**, the outdoor and transit advertising division of Krish Intratrade Pvt. Ltd. The user is the developer; Krish is their client.
 - **Done:** the homepage and the About, Team, Careers, Case studies and Contact pages, one page per case study and per part of "Life at Krish", and the Sanity CMS.
 - **Design:** the client approved Concept 2 (Momentum) of three on 18 December 2026. Since 30 December it is the website itself, at `/`; Concepts 1 and 3 were removed and are in the Git history up to commit `c7f25cb`. The client's feedback and its status are in section 2 of [PROJECT-NOTES.md](PROJECT-NOTES.md).
-- **Waiting for the client:** people, testimonials, employee stories, job openings, more events and case studies. Their parts of the website stay hidden until the CMS has them.
+- **Waiting for the client:** people, testimonials, employee stories, job openings, more events and case studies. Their parts of the website stay hidden until the CMS has them; with fewer than three case studies, a card says "Coming soon".
 - **Not built yet:** sending the enquiry form, network and format pages, campaign gallery, news, analytics, privacy policy and terms.
 - **Online demo:** <https://krish.cinuteinfomedia.com/> still shows the version of 29 December 2026, with the three concepts. It no longer updates; the website moves to a new host.
 

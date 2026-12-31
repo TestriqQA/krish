@@ -7,6 +7,7 @@ import { MaharashtraMap } from "@/components/shared/MaharashtraMap";
 import { QuoteButton } from "@/components/shared/Quote";
 import { Board } from "./Board";
 import { CorporateSite } from "./CorporateSite";
+import { RollingNumber } from "./RollingNumber";
 
 /* ------------------------------------------------------------------ Small shared pieces */
 
@@ -77,13 +78,15 @@ export function StatsBand() {
   return (
     <GoldPanel aria-label="Our network in numbers" className="py-14 lg:py-20">
       <dl className={cx("grid grid-cols-2 gap-x-8 gap-y-10 xl:gap-x-10", STATS_ROW[stats.length] ?? "md:grid-cols-3 xl:grid-cols-6")}>
-        {stats.map((s) => (
+        {stats.map((s, i) => (
           <div key={s.label} className="reveal flex flex-col-reverse justify-end">
             <dt className="mt-3">
               <span className="label block text-brand-950">{s.label}</span>
               <span className="mt-1 block text-note text-brand-900/70">{s.detail}</span>
             </dt>
-            <dd className="display text-stat">{s.value}</dd>
+            <dd className="display text-stat">
+              <RollingNumber value={s.value} delay={i * 140} />
+            </dd>
           </div>
         ))}
       </dl>

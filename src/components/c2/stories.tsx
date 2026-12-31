@@ -11,27 +11,29 @@ import { SectionHead } from "./sections";
 export const lifeHref = (c: LifeCategory) => asset(`/life/${c.slug}/`);
 export const caseHref = (c: CaseStudy) => asset(`/case-studies/${c.slug}/`);
 
+/** With fewer case studies than this, a card says that more are coming soon. */
+const ENOUGH_CASES = 3;
+
 /**
- * The case studies as picture cards. On the homepage (`short`): the first one large and two smaller ones, or two of the
- * same size. On the case studies page: the first one across the full width, the rest in pairs.
+ * The case studies as picture cards. On the homepage (`short`): the first one large and two smaller ones. On the case
+ * studies page: the first one across the full width, the rest in pairs. A single one stands beside "Coming soon".
  */
 export function CaseGrid({ short = false }: { short?: boolean }) {
   const shown = short ? cases.slice(0, 3) : cases;
-  const alone = shown.length === 1;
+  const soon = cases.length < ENOUGH_CASES;
+  const cards = shown.length + (soon ? 1 : 0);
+  const size = (i: number) => {
+    if (cards === 2) return i === 0 ? "lg:col-span-8" : "lg:col-span-4";
+    if (i === 0) return cx("md:col-span-2", short ? "lg:col-span-6" : "lg:col-span-12");
+    return short ? "lg:col-span-3" : "lg:col-span-6";
+  };
   return (
     <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-12">
       {shown.map((c, i) => {
-        const small = short && i > 0 && shown.length > 2;
-        const wide = i === 0 && (alone || !short);
+        const small = short && i > 0;
+        const wide = i === 0 && (cards === 2 || !short);
         return (
-          <li
-            key={c.slug}
-            className={cx(
-              "reveal",
-              (wide || (i === 0 && shown.length > 2)) && "md:col-span-2",
-              small ? "lg:col-span-3" : wide ? "lg:col-span-12" : "lg:col-span-6",
-            )}
-          >
+          <li key={c.slug} className={cx("reveal", size(i))}>
             <a
               href={caseHref(c)}
               className="group relative flex h-full min-h-[30rem] flex-col justify-end overflow-hidden rounded-3xl bg-brand-900 [outline-offset:-4px]"
@@ -46,7 +48,8 @@ export function CaseGrid({ short = false }: { short?: boolean }) {
               <span
                 className={cx(
                   "absolute inset-0 bg-gradient-to-t from-night from-25% via-night/85 via-52% to-transparent to-82%",
-                  wide && "lg:bg-gradient-to-r lg:from-15% lg:via-night/70 lg:via-45%",
+                  wide &&
+                    (cards === 2 ? "lg:bg-gradient-to-r lg:from-15% lg:via-night/75 lg:via-58%" : "lg:bg-gradient-to-r lg:from-15% lg:via-night/70 lg:via-45%"),
                 )}
               />
               <span className={cx("relative block p-7", !small && "lg:p-9")}>
@@ -64,6 +67,20 @@ export function CaseGrid({ short = false }: { short?: boolean }) {
           </li>
         );
       })}
+      {soon && (
+        <li className={cx("reveal", size(shown.length))}>
+          <div className="flex h-full min-h-64 flex-col justify-between gap-12 rounded-3xl border border-dashed border-white/25 bg-card p-7 lg:p-9">
+            <span className="grid size-16 place-items-center rounded-full border border-gold-400/70 text-gold-400">
+              <Icon name="clock" size={28} stroke={1.6} />
+            </span>
+            <div>
+              <p className="text-note font-medium text-gold-400">More case studies</p>
+              <p className="display mt-3 text-h3 text-white">Coming soon</p>
+              <p className="mt-3 max-w-[44ch] text-copy leading-relaxed text-white/80">We are preparing more stories from our media network.</p>
+            </div>
+          </div>
+        </li>
+      )}
     </ul>
   );
 }

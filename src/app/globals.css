@@ -563,6 +563,54 @@ select.field {
   }
 }
 
+/* ------------------------------------------------------------------ Rolling numbers
+   Every digit stands on a strip with 0 to 9 twice. The strip starts at the digit itself and stops at the same
+   digit one full turn later, so nothing jumps. The digit keeps its own width, see components/c2/RollingNumber.tsx. */
+@media (prefers-reduced-motion: no-preference) {
+  /* the digits come and go softly above and below; the window is a little larger than the number and takes no more room */
+  .roll-window {
+    display: inline-block;
+    padding: 0.14em 0.3em;
+    margin: -0.14em -0.3em;
+    mask: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  }
+  .roll {
+    position: relative;
+    display: inline-block;
+  }
+  .roll-digit {
+    visibility: hidden;
+  }
+  .roll-digit::before {
+    content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";
+    visibility: visible;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    text-align: center;
+    white-space: pre;
+    animation: roll-turn var(--turn) var(--ease-out-expo) var(--wait) both;
+  }
+  .roll-sign {
+    animation: roll-sign 0.5s var(--ease-out-expo) calc(var(--wait) + var(--turn) * 0.7) both;
+  }
+}
+/* one of the 20 rows is 5% of the strip */
+@keyframes roll-turn {
+  from {
+    transform: translate(-50%, calc(var(--digit) * -5%));
+  }
+  to {
+    transform: translate(-50%, calc(var(--digit) * -5% - 50%));
+  }
+}
+@keyframes roll-sign {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
 /* ------------------------------------------------------------------ Icons uploaded in the CMS
    Only the shape of the drawing is used, in the colour of the text around it, see components/shared/ownIcon.ts. */
 .own-icon {

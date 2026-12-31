@@ -39,7 +39,7 @@ export function Networks() {
           kicker="Our media network"
           title={
             <>
-              Five networks. <span className="text-gold-400">One partner.</span>
+              Multiple networks. <span className="text-gold-400">One partner.</span>
             </>
           }
         >
