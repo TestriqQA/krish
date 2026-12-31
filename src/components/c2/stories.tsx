@@ -1,22 +1,9 @@
-import {
-  caseNeeds,
-  caseSlots,
-  cases,
-  networkById,
-  lifeIsReal,
-  teamLife,
-  testimonialSlots,
-  testimonials,
-  testimonialsAreSamples,
-  type CaseStudy,
-  type LifeCategory,
-} from "@/content/site";
+import { cases, networkById, teamLife, testimonials, type CaseStudy, type LifeCategory } from "@/content/site";
 import { asset, cx, pageHref } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
 import { Img } from "@/components/shared/Img";
 import { LifeCover } from "./LifePage";
 import { Portrait } from "./people";
-import { PlaceholderTag } from "./PlaceholderTag";
 import { SectionHead } from "./sections";
 
 /* ------------------------------------------------------------------ Case studies */
@@ -25,78 +12,59 @@ export const lifeHref = (c: LifeCategory) => asset(`/life/${c.slug}/`);
 export const caseHref = (c: CaseStudy) => asset(`/case-studies/${c.slug}/`);
 
 /**
- * The case studies as picture cards. On the homepage (`short`): the first one large and two smaller ones.
- * On the case studies page: the first one across the full width, the rest in pairs.
+ * The case studies as picture cards. On the homepage (`short`): the first one large and two smaller ones, or two of the
+ * same size. On the case studies page: the first one across the full width, the rest in pairs.
  */
 export function CaseGrid({ short = false }: { short?: boolean }) {
   const shown = short ? cases.slice(0, 3) : cases;
-  const samples = shown.some((c) => c.sample);
+  const alone = shown.length === 1;
   return (
-    <>
-      <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-12">
-        {shown.map((c, i) => {
-          const small = short && i > 0;
-          return (
-            <li
-              key={c.slug}
-              className={cx(
-                "reveal",
-                i === 0 && "md:col-span-2",
-                short ? (i === 0 ? "lg:col-span-6" : "lg:col-span-3") : i === 0 ? "lg:col-span-12" : "lg:col-span-6",
-              )}
+    <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-12">
+      {shown.map((c, i) => {
+        const small = short && i > 0 && shown.length > 2;
+        const wide = i === 0 && (alone || !short);
+        return (
+          <li
+            key={c.slug}
+            className={cx(
+              "reveal",
+              (wide || (i === 0 && shown.length > 2)) && "md:col-span-2",
+              small ? "lg:col-span-3" : wide ? "lg:col-span-12" : "lg:col-span-6",
+            )}
+          >
+            <a
+              href={caseHref(c)}
+              className="group relative flex h-full min-h-[30rem] flex-col justify-end overflow-hidden rounded-3xl bg-brand-900 [outline-offset:-4px]"
             >
-              <a
-                href={caseHref(c)}
-                className="group relative flex h-full min-h-[30rem] flex-col justify-end overflow-hidden rounded-3xl bg-brand-900 [outline-offset:-4px]"
-              >
-                <Img
-                  name={c.image}
-                  alt={c.imageAlt}
-                  className="absolute inset-0 size-full object-cover transition-transform duration-[1200ms] ease-out-expo group-hover:scale-105"
-                  style={{ objectPosition: c.focus ?? "60% 0%" }}
-                />
-                <span className="absolute inset-0 bg-gradient-to-t from-night from-25% via-night/85 via-52% to-transparent to-82%" />
-                <span className={cx("relative block p-7", !small && "lg:p-9")}>
-                  <span className="block text-note font-medium text-gold-400">
-                    {networkById(c.network).name} · {c.kind}
-                  </span>
-                  <span className={cx("display mt-3 block text-white", small ? "text-title-s" : "text-h3")}>{c.title}</span>
-                  <span className={cx("mt-3 block max-w-[44ch] leading-relaxed text-white/80", small ? "text-note" : "text-copy")}>{c.summary}</span>
-                  <span className="label mt-6 inline-flex items-center gap-2.5 text-gold-400">
-                    Read the story
-                    <Icon name="arrow-right" size={16} stroke={2.2} className="transition-transform duration-300 ease-out-expo group-hover:translate-x-1" />
-                  </span>
+              <Img
+                name={c.image}
+                alt={c.imageAlt}
+                className="absolute inset-0 size-full object-cover transition-transform duration-[1200ms] ease-out-expo group-hover:scale-105"
+                style={{ objectPosition: c.focus ?? "60% 0%" }}
+              />
+              {/* the shade lies below the text, or beside it on a wide card, so the picture stays visible */}
+              <span
+                className={cx(
+                  "absolute inset-0 bg-gradient-to-t from-night from-25% via-night/85 via-52% to-transparent to-82%",
+                  wide && "lg:bg-gradient-to-r lg:from-15% lg:via-night/70 lg:via-45%",
+                )}
+              />
+              <span className={cx("relative block p-7", !small && "lg:p-9")}>
+                <span className="block text-note font-medium text-gold-400">
+                  {networkById(c.network).name} · {c.kind}
                 </span>
-              </a>
-            </li>
-          );
-        })}
-        {/* without samples: empty places for the campaigns that are still to come */}
-        {!samples &&
-          caseSlots.map((s) => (
-            <li
-              key={s.title}
-              className={cx(
-                "reveal flex flex-col overflow-clip rounded-3xl border border-dashed border-white/20 bg-card",
-                short ? "lg:col-span-3" : "lg:col-span-6",
-              )}
-            >
-              <div className="relative h-60 overflow-hidden bg-brand-900 lg:min-h-60 lg:flex-1">
-                <Img name={s.image} alt={s.imageAlt} className="absolute inset-0 size-full object-cover" style={{ objectPosition: s.focus }} />
-              </div>
-              <div className="p-6">
-                <h3 className="display text-title-s text-white">{s.title}</h3>
-                <p className="mt-2.5 text-note leading-relaxed text-white/65">Needed from the client: {caseNeeds.toLowerCase()}.</p>
-              </div>
-            </li>
-          ))}
-      </ul>
-      {samples && (
-        <p className="mt-6 text-note text-white/60">
-          Apart from the MSRTC bus stands, these are sample campaigns, for design review. Real campaigns will replace them.
-        </p>
-      )}
-    </>
+                <span className={cx("display mt-3 block text-white", small ? "text-title-s" : "text-h3")}>{c.title}</span>
+                <span className={cx("mt-3 block max-w-[44ch] leading-relaxed text-white/80", small ? "text-note" : "text-copy")}>{c.summary}</span>
+                <span className="label mt-6 inline-flex items-center gap-2.5 text-gold-400">
+                  Read the story
+                  <Icon name="arrow-right" size={16} stroke={2.2} className="transition-transform duration-300 ease-out-expo group-hover:translate-x-1" />
+                </span>
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -117,9 +85,11 @@ export function CaseStudies() {
         <div className="mt-12 lg:mt-14">
           <CaseGrid short />
         </div>
-        <a href={pageHref("case-studies")} className="label mt-8 inline-flex items-center gap-2.5 text-gold-400 transition-colors hover:text-gold-300">
-          All case studies <Icon name="arrow-right" size={16} stroke={2.2} />
-        </a>
+        {cases.length > 1 && (
+          <a href={pageHref("case-studies")} className="label mt-8 inline-flex items-center gap-2.5 text-gold-400 transition-colors hover:text-gold-300">
+            All case studies <Icon name="arrow-right" size={16} stroke={2.2} />
+          </a>
+        )}
       </div>
     </section>
   );
@@ -128,6 +98,7 @@ export function CaseStudies() {
 /* ------------------------------------------------------------------ Testimonials */
 
 export function Testimonials() {
+  if (testimonials.length === 0) return null;
   return (
     <section id="testimonials" className="border-t border-white/10">
       <div className="wrap py-20 lg:py-28">
@@ -159,18 +130,7 @@ export function Testimonials() {
               </figure>
             </li>
           ))}
-          {testimonials.length === 0 &&
-            Array.from({ length: testimonialSlots }, (_, i) => (
-              <li key={i} className="reveal flex min-h-64 flex-col items-start rounded-3xl border border-dashed border-white/20 bg-card p-8">
-                <PlaceholderTag />
-                <p className="mt-6 text-copy leading-relaxed text-white/75">A client&rsquo;s words about working with Krish Outdoor Media will appear here.</p>
-                <p className="mt-auto pt-8 text-note text-white/60">Name, designation and company to be confirmed</p>
-              </li>
-            ))}
         </ul>
-        {testimonialsAreSamples && (
-          <p className="mt-6 text-note text-white/60">Sample testimonials, for design review. Words from real clients will replace them.</p>
-        )}
       </div>
     </section>
   );
@@ -179,6 +139,8 @@ export function Testimonials() {
 /* ------------------------------------------------------------------ Team activities */
 
 export function TeamLife() {
+  const { items } = teamLife;
+  if (items.length === 0) return null;
   return (
     <section id="life" className="border-t border-white/10">
       <div className="wrap py-20 lg:py-28">
@@ -193,27 +155,30 @@ export function TeamLife() {
           {teamLife.lead}
         </SectionHead>
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:gap-5">
-          {teamLife.items.map((item) => (
-            <li key={item.slug} className="reveal">
-              <a href={lifeHref(item)} className="person-card person-lift group flex h-full flex-col overflow-clip rounded-3xl">
-                <LifeCover category={item} className="aspect-[4/3] sm:aspect-[3/2]" />
-                <span className="flex flex-1 items-end justify-between gap-6 p-6 sm:p-7">
-                  <span>
-                    <span className="block text-title font-semibold leading-tight text-white">{item.title}</span>
-                    <span className="mt-2 block text-copy leading-relaxed text-white/75">{item.text}</span>
-                    <span className="mt-4 flex items-center gap-2 text-note font-semibold text-gold-400">
-                      <Icon name="camera" size={18} /> Photos and videos
+          {items.map((item, i) => {
+            // the last of an odd number takes the whole row, with its text beside the picture
+            const wide = items.length % 2 === 1 && i === items.length - 1;
+            return (
+              <li key={item.slug} className={cx("reveal", wide && "sm:col-span-2")}>
+                <a href={lifeHref(item)} className={cx("person-card person-lift group flex h-full flex-col overflow-clip rounded-3xl", wide && "lg:flex-row")}>
+                  <LifeCover category={item} className={cx("aspect-[4/3] sm:aspect-[3/2]", wide && "lg:w-3/5 lg:shrink-0")} />
+                  <span className={cx("flex flex-1 items-end justify-between gap-6 p-6 sm:p-7", wide && "lg:p-10")}>
+                    <span>
+                      <span className="block text-title font-semibold leading-tight text-white">{item.title}</span>
+                      <span className="mt-2 block text-copy leading-relaxed text-white/75">{item.text}</span>
+                      <span className="mt-4 flex items-center gap-2 text-note font-semibold text-gold-400">
+                        <Icon name="camera" size={18} /> Photos and videos
+                      </span>
+                    </span>
+                    <span className="grid size-12 shrink-0 place-items-center rounded-full border border-white/25 text-white transition-colors group-hover:border-gold-400 group-hover:bg-gold-400 group-hover:text-brand-950">
+                      <Icon name="arrow-right" size={20} stroke={2} />
                     </span>
                   </span>
-                  <span className="grid size-12 shrink-0 place-items-center rounded-full border border-white/25 text-white transition-colors group-hover:border-gold-400 group-hover:bg-gold-400 group-hover:text-brand-950">
-                    <Icon name="arrow-right" size={20} stroke={2} />
-                  </span>
-                </span>
-              </a>
-            </li>
-          ))}
+                </a>
+              </li>
+            );
+          })}
         </ul>
-        {!lifeIsReal && <p className="mt-6 text-note text-white/60">{teamLife.note}</p>}
       </div>
     </section>
   );

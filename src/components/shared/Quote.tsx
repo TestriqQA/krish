@@ -119,7 +119,7 @@ export function QuoteForm({ preset = {}, onDone, className }: { preset?: Preset;
       e.currentTarget.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
-    // Prototype: nothing is sent yet. In production this posts to the enquiry endpoint / CRM.
+    // Nothing is sent yet; the message below says so.
     setSent({ name: get("name").split(" ")[0] });
   }
 
@@ -131,9 +131,9 @@ export function QuoteForm({ preset = {}, onDone, className }: { preset?: Preset;
         </span>
         <h3 className="mt-5 font-display text-2xl leading-tight text-(--fg)">Thank you, {sent.name}.</h3>
         <p className="mt-2 max-w-[48ch] text-[0.95rem] leading-relaxed text-(--muted)">
-          Your enquiry has been noted. Our sales team will be in touch with media options and a quotation.
+          This form cannot send enquiries yet, so yours has not reached us. Please send it on WhatsApp, or call {company.phoneDisplay} or write to{" "}
+          {company.email}.
         </p>
-        <p className="mt-3 text-xs text-(--muted)">Prototype note: the form is not connected yet, so nothing was sent.</p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a
             href={whatsappLink()}

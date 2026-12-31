@@ -138,7 +138,6 @@ type Snapshot = {
     stepsTitle?: string;
     steps?: (Card & { when: string })[];
     tips?: Card[];
-    draftNote?: string;
   }[];
   person?: { name: string; role: string; level: "leadership" | "team"; photo?: Pic; bio: string; experience?: string; linkedin?: string; points?: string[] }[];
   lifeCategory?: ({ slug: string; title: string; text: string; cover?: Pic } & IconFields)[];
@@ -341,7 +340,6 @@ export const cases = filled(data.caseStudy, (s): CaseStudy => ({
   media: (s.media ?? []).map((m) => ({ title: m.title, detail: m.detail ?? "", text: m.text ?? "", image: m.image.image, imageAlt: m.image.alt })),
   steps: { title: s.stepsTitle ?? "How it ran", items: (s.steps ?? []).map((x) => ({ when: x.when, ...card(x) })) },
   tips: (s.tips ?? []).map(card),
-  draftNote: s.draftNote,
 }));
 
 export const testimonials = filled(data.testimonial, (x): Testimonial => ({

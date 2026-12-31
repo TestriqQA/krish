@@ -293,9 +293,11 @@ export function About() {
             ))}
           </ul>
         </div>
-        <div className="reveal lg:col-span-12">
-          <CorporateSite />
-        </div>
+        {company.corporateSite && (
+          <div className="reveal lg:col-span-12">
+            <CorporateSite />
+          </div>
+        )}
       </div>
     </section>
   );
@@ -405,12 +407,13 @@ export function Footer() {
             <ul className="mt-6 flex gap-2.5">
               {(["linkedin", "instagram", "facebook"] as const).map((s) => {
                 const link = company.socialLinks?.find((l) => l.name.toLowerCase() === s)?.url;
-                // once the CMS has links, only the ones that exist are shown
-                if (company.socialLinks?.length && !link) return null;
+                if (!link) return null;
                 return (
                   <li key={s}>
                     <a
-                      href={link ?? "#top"}
+                      href={link}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       aria-label={s}
                       className="grid size-10 place-items-center rounded-full border border-brand-600/30 text-brand-600 transition-colors hover:border-brand-600 hover:bg-brand-600 hover:text-white"
                     >
@@ -480,14 +483,6 @@ export function Footer() {
               © {new Date().getFullYear()} {company.legalName} All rights reserved.
             </p>
             <p className="max-w-[60ch] lg:text-center">{company.disclaimer}</p>
-            <p className="flex gap-5">
-              <a href="#top" className="transition-colors hover:text-brand-600 hover:underline">
-                Privacy policy
-              </a>
-              <a href="#top" className="transition-colors hover:text-brand-600 hover:underline">
-                Terms of use
-              </a>
-            </p>
           </div>
         </div>
       </div>

@@ -3,14 +3,13 @@
 import { useRef, useState, type PointerEvent } from "react";
 import { leadership, teamMembers, type Person } from "@/content/site";
 import { cx } from "@/lib/site";
-import { Avatar } from "./Avatar";
 import { Icon } from "@/components/shared/Icon";
 import { Img } from "@/components/shared/Img";
 
 /* ------------------------------------------------------------------ Shared pieces */
 
-/** A round portrait in a gold-to-purple ring that turns on hover. Until the photograph arrives it shows a plain figure. */
-export function Portrait({ person, className }: { person: Pick<Person, "name" | "role" | "photo" | "avatar">; className: string }) {
+/** A round portrait in a gold-to-purple ring that turns on hover. Without a photograph it shows a plain figure. */
+export function Portrait({ person, className }: { person: Pick<Person, "name" | "photo">; className: string }) {
   return (
     <span className={cx("relative block shrink-0 overflow-hidden rounded-full", className)}>
       <span className="person-ring absolute inset-0 rounded-full" />
@@ -18,14 +17,8 @@ export function Portrait({ person, className }: { person: Pick<Person, "name" | 
         {person.photo ? (
           <Img
             name={person.photo}
-            alt={person.name ?? person.role}
+            alt={person.name}
             className="size-full object-cover object-top transition-transform duration-700 ease-out-expo group-hover:scale-[1.07]"
-          />
-        ) : person.avatar ? (
-          <Avatar
-            look={person.avatar}
-            label={`Drawn portrait: ${person.name ?? person.role}`}
-            className="size-full transition-transform duration-700 ease-out-expo group-hover:scale-[1.07]"
           />
         ) : (
           <svg viewBox="0 0 100 100" aria-hidden="true" className="size-full transition-transform duration-700 ease-out-expo group-hover:scale-[1.07]">
@@ -45,7 +38,7 @@ export function followPointer(e: PointerEvent<HTMLElement>) {
   e.currentTarget.style.setProperty("--y", `${((e.clientY - r.top) / r.height) * 100}%`);
 }
 
-const firstName = (person: Person) => person.name?.split(" ")[0];
+const firstName = (person: Person) => person.name.split(" ")[0];
 const pill = "inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 text-note font-medium text-white/75";
 
 /* ------------------------------------------------------------------ Leadership */
@@ -58,7 +51,7 @@ function LeaderCard({ person }: { person: Person }) {
     >
       <div className="flex flex-col items-center justify-center md:order-2">
         <Portrait person={person} className="size-40 md:size-52" />
-        {person.linkedin ? (
+        {person.linkedin && (
           <a
             href={person.linkedin}
             target="_blank"
@@ -67,22 +60,22 @@ function LeaderCard({ person }: { person: Person }) {
           >
             <Icon name="linkedin" size={17} /> Connect on LinkedIn
           </a>
-        ) : (
-          <p className="mt-6 text-note text-white/65">Photo and LinkedIn to come</p>
         )}
       </div>
 
       <div className="max-md:text-center">
         <p className="label text-gold-400">{person.role}</p>
-        <h3 className="mt-3 text-h3 font-semibold leading-tight text-white">{person.name ?? "Name to be confirmed"}</h3>
-        <p className={cx(pill, "mt-4")}>
-          <span aria-hidden="true" className="size-1.5 rounded-full bg-gold-400" />
-          {person.experience ?? "Experience to be confirmed"}
-        </p>
+        <h3 className="mt-3 text-h3 font-semibold leading-tight text-white">{person.name}</h3>
+        {person.experience && (
+          <p className={cx(pill, "mt-4")}>
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-gold-400" />
+            {person.experience}
+          </p>
+        )}
         <p className="mt-5 text-copy leading-relaxed text-white/75">{person.bio}</p>
         {person.owns && (
           <div className="mt-6 border-t border-white/12 pt-5 text-left">
-            <h4 className="text-copy font-semibold text-white">What {firstName(person) ?? "this role"} looks after</h4>
+            <h4 className="text-copy font-semibold text-white">What {firstName(person)} looks after</h4>
             <ul className="mt-3 grid gap-2.5">
               {person.owns.map((item) => (
                 <li key={item} className="flex gap-3 text-copy leading-snug text-white/75">
@@ -142,7 +135,7 @@ export function LeadershipCarousel() {
           const front = at === 0;
           return (
             <li
-              key={p.role}
+              key={p.name}
               aria-hidden={!front}
               onClick={() => {
                 if (!front && !swiped.current) go(i);
@@ -165,16 +158,16 @@ export function LeadershipCarousel() {
         })}
       </ul>
 
-      <div className="mt-5 flex items-center justify-center gap-4">
+      <div className={cx("mt-5 flex items-center justify-center gap-4", count < 2 && "hidden")}>
         <button type="button" aria-label="Previous leader" onClick={() => go(active - 1)} className={arrow}>
           <Icon name="arrow-right" size={20} className="rotate-180" />
         </button>
         <ul className="flex">
           {leadership.map((p, i) => (
-            <li key={p.role}>
+            <li key={p.name}>
               <button
                 type="button"
-                aria-label={p.role}
+                aria-label={`${p.name}, ${p.role}`}
                 aria-current={i === active ? "true" : undefined}
                 onClick={() => go(i)}
                 className="group grid h-11 min-w-8 place-items-center rounded-full"
@@ -193,7 +186,7 @@ export function LeadershipCarousel() {
           <Icon name="arrow-right" size={20} />
         </button>
         <p aria-live="polite" className="sr-only">
-          {leadership[active].role}, {active + 1} of {count}
+          {leadership[active].name}, {active + 1} of {count}
         </p>
       </div>
     </div>
@@ -215,13 +208,13 @@ function FlipCard({ person: p }: { person: Person }) {
       <div className="flip-inner">
         <div inert={turned} className={cx(face, "relative items-center justify-center text-center")}>
           <Portrait person={p} className="size-36" />
-          <h4 className="mt-6 text-title-s font-semibold leading-tight text-white">{p.name ?? "Name to be confirmed"}</h4>
+          <h4 className="mt-6 text-title-s font-semibold leading-tight text-white">{p.name}</h4>
           <p className="mt-2 text-copy font-medium leading-snug text-gold-400">{p.role}</p>
-          <button type="button" aria-label={`More about the ${p.role}`} onClick={() => setTurned(true)} className="absolute inset-0 rounded-3xl" />
+          <button type="button" aria-label={`More about ${p.name}`} onClick={() => setTurned(true)} className="absolute inset-0 rounded-3xl" />
         </div>
 
         <div inert={!turned} className={cx(face, "flip-back border-gold-400/60")} onClick={() => setTurned(false)}>
-          <h4 className="text-title-s font-semibold leading-tight text-white">{p.name ?? "Name to be confirmed"}</h4>
+          <h4 className="text-title-s font-semibold leading-tight text-white">{p.name}</h4>
           <p className="mt-1.5 text-note font-medium leading-snug text-gold-400">{p.role}</p>
           <p className="mb-5 mt-4 text-copy leading-relaxed text-white/80">{p.bio}</p>
           {p.skills && (
@@ -234,7 +227,7 @@ function FlipCard({ person: p }: { person: Person }) {
             </ul>
           )}
           <div className="mt-5 flex items-center justify-between gap-4 border-t border-white/12 pt-4 text-note">
-            {p.linkedin ? (
+            {p.linkedin && (
               <a
                 href={p.linkedin}
                 target="_blank"
@@ -243,12 +236,8 @@ function FlipCard({ person: p }: { person: Person }) {
               >
                 <Icon name="linkedin" size={16} /> LinkedIn <Icon name="arrow-up-right" size={15} />
               </a>
-            ) : (
-              <p className="inline-flex items-center gap-2 text-white/65">
-                <Icon name="linkedin" size={16} /> LinkedIn to come
-              </p>
             )}
-            <button type="button" className="font-semibold text-gold-400 [@media(hover:hover)]:sr-only">
+            <button type="button" className="ml-auto font-semibold text-gold-400 [@media(hover:hover)]:sr-only">
               Turn back
             </button>
           </div>
@@ -262,7 +251,7 @@ export function TeamCards() {
   return (
     <ul className="mx-auto grid max-w-[68rem] gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {teamMembers.map((p) => (
-        <li key={p.role} className="min-h-[22rem]">
+        <li key={p.name} className="min-h-[22rem]">
           <FlipCard person={p} />
         </li>
       ))}

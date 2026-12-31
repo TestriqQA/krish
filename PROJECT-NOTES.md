@@ -31,17 +31,17 @@ A record of what was researched, discussed, decided and built for the new Krish 
 
 The client's management approved **Concept 2 (Momentum)** as the base design and asked for these refinements. Details are to be settled on a Google Meet.
 
-| Request                                                                    | Status                                                                                                                                                                                                                                    |
-| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Authentic, business-specific photos                                        | Waiting for photos of railway, N.M.M.T. and Nagpur Metro media                                                                                                                                                                            |
-| A stronger visual for "Five Networks. One Partner."                        | Built, then replaced on 21 December by the earlier design at the client's request                                                                                                                                                         |
-| Horizontal instead of vertical navigation bar                              | To clarify. The main menu is already horizontal from 1024 px. They may mean the phone menu, or the old network panels with vertical names, which the new visual replaces                                                                  |
-| Link to the Krish Intratrade corporate website under "Built on experience" | Placeholder button on the homepage and the About page. It becomes a link once `company.corporateSite` in `src/content/site.ts` is filled in. `krishintratrade.com` did not resolve on 18 December                                         |
-| Employee engagement and team activities                                    | Section built on the Team page, with placeholders                                                                                                                                                                                         |
-| Team photos, designations and profiles                                     | Leadership carousel and team cards built on the Team page, with placeholders; waiting for content                                                                                                                                         |
-| Client testimonials                                                        | Section built on the homepage, with placeholders                                                                                                                                                                                          |
-| Case studies                                                               | Homepage section, list page and story page built. One draft story (MSRTC bus stands); two empty places                                                                                                                                    |
-| Careers page                                                               | Built in full: teams, openings with filters, culture, growth, benefits, hiring steps, application form and questions. Openings are samples; photos, staff stories, levels, benefits and steps are placeholders. The form is not connected |
+| Request                                                                    | Status                                                                                                                                                                                                                                                                    |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Authentic, business-specific photos                                        | Waiting for photos of railway, N.M.M.T. and Nagpur Metro media                                                                                                                                                                                                            |
+| A stronger visual for "Five Networks. One Partner."                        | Built, then replaced on 21 December by the earlier design at the client's request                                                                                                                                                                                         |
+| Horizontal instead of vertical navigation bar                              | To clarify. The main menu is already horizontal from 1024 px. They may mean the phone menu, or the old network panels with vertical names, which the new visual replaces                                                                                                  |
+| Link to the Krish Intratrade corporate website under "Built on experience" | Built on the homepage and the About page, hidden until the address is in the CMS (Company details). `krishintratrade.com` did not resolve on 18 December                                                                                                                  |
+| Employee engagement and team activities                                    | Section built on the Team page; it shows the sections that have an event in the CMS                                                                                                                                                                                       |
+| Team photos, designations and profiles                                     | Leadership carousel and team cards built on the Team page, hidden until the CMS has people                                                                                                                                                                                |
+| Client testimonials                                                        | Section built on the homepage, hidden until the CMS has testimonials                                                                                                                                                                                                      |
+| Case studies                                                               | Homepage section, list page and story page built. One story (MSRTC bus stands); its numbers and wording are still to be confirmed by the client                                                                                                                           |
+| Careers page                                                               | Built in full: teams, openings with filters, culture, growth, benefits, hiring steps, application form and questions. Openings and staff stories appear once the CMS has them; levels, benefits and hiring steps once they are confirmed there. The form is not connected |
 
 ### Client feedback, 21 December 2026 (after the Google Meet)
 
@@ -57,7 +57,7 @@ The client's management approved **Concept 2 (Momentum)** as the base design and
 | No pause buttons; pause on hover (from the call)                                         | Done on the Careers and Team pages                                                                             |
 | List of content we need                                                                  | Email drafted for the team to send                                                                             |
 
-**Placeholder pictures (21 December 2026, at Sandeep's request):** Life at Krish shows five AI-generated pictures (`src/content/sampleImages.ts`, made with a colleague's Figma credits) while `showSamples` is on, and drawings from `LifeArt.tsx` when it is off, and four invented case studies (`sampleCases`) show how campaigns will look; without samples, two empty places appear instead. The labels on the pictures were removed at the user's request; the text next to them still says that the content is to come. Team profiles, testimonials and staff stories show invented samples with drawn portraits, so the client can review the design; a line under each section says so. **Before launch set `showSamples` to `false` in `src/content/site.ts`:** every sample disappears, and real entries always replace them. Real photographs replace all of these before launch.
+**Samples removed (31 December 2026):** with the website online at its own domain, every invented person, testimonial, staff story, job, case study and AI-generated picture was taken out. Parts without real content are left out of the pages and come back by themselves once the CMS has an entry. The old samples are in the Git history before this date.
 
 Said on the call: the company has not run any campaigns or events yet, so real case studies may not exist at launch. Pictures of another company's events may be used to plan the layout only, never as Krish's own.
 
@@ -147,7 +147,7 @@ The site lists 12 formats as available. Six more are marked "Coming soon", all M
 
 - Until 29 December 2026 the demo ran on Vercel. The company then disconnected Vercel from its GitHub organisation, so the old demo stays as it was on that day.
 - Since 30 December 2026 the website is on the client's own Hostinger plan ("Single": plain web hosting, FTP but no SSH), and since 31 December 2026 on its own domain (at GoDaddy; only the A record "@" was changed). GitHub Actions builds and uploads it; see "Publish it" in the [README](README.md).
-- Before the launch: `showSamples` off, the search engine block in `layout.tsx` and `public/robots.txt` removed, and `www` sent to the address without it (both open the website now).
+- Before the launch: the search engine block in `layout.tsx` and `public/robots.txt` removed, and `www` sent to the address without it (both open the website now).
 
 ## 8. What is left
 
@@ -156,7 +156,7 @@ The site lists 12 formats as available. Six more are marked "Coming soon", all M
 - The corporate website address, and which inbox should receive job applications.
 - Testimonials, case study details, event photos and job openings, with permission to publish names.
 - Real photos for railway, N.M.M.T. and Nagpur Metro media.
-- Names, designations and photos for the Team page. All roles shown now are placeholders, including the Chief Executive Officer card in Concept 2.
+- Names, designations and photos for the Team page.
 - Audience figures with sources, station and depot lists for the map, and any client names or testimonials that may be published.
 - Social media links and the inbox that should receive enquiries.
 
@@ -179,7 +179,7 @@ The site lists 12 formats as available. Six more are marked "Coming soon", all M
 - How the website reads it: `scripts/pull-content.mjs` runs before every `npm run dev` and `npm run build` and writes everything published to `src/content/cms.json`. `src/content/cms.ts` brings it into the shapes the pages use, and `site.ts` uses it instead of its own text. A list or page that is empty in the CMS keeps the text from `site.ts`.
 - If Sanity cannot be reached, the build on GitHub stops and the website that is online stays as it is. On a developer's computer the last `cms.json` is used.
 - Pictures from the CMS come from Sanity's image server, in several sizes, with the crop and focus point set in the form.
-- Sample people, testimonials, stories and jobs disappear by themselves as soon as the CMS has a real one of their kind; the sample case studies leave when there is a second real one.
+- People, testimonials, employee stories, jobs and sections of Life at Krish appear only while the CMS has an entry for them. The export needs at least one page under /life/, so without any event `generateStaticParams` returns one entry that becomes a 404 page.
 - To see drafts on your own computer before publishing: `npm run preview:drafts` inside `studio/`, then `npm run content` in the website to go back. Never commit `cms.json` from a drafts run.
 - Hero slides can have a second, upright picture for phones (1080 × 1350).
 - The second button of a hero slide can open the media catalogue on one network: #formats-msrtc, #formats-railway (both railways), #formats-nmmt, #formats-nagpur-metro. These addresses also work in e-mails and on other pages.

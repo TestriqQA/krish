@@ -23,7 +23,7 @@ export const companyDetails = defineType({
       name: "corporateSite",
       title: "Corporate website",
       type: "url",
-      description: "Address of the Krish Intratrade website. The link on the website works as soon as this is filled in.",
+      description: "Address of the Krish Intratrade website. The website shows a link to it as soon as this is filled in.",
     }),
     defineField({
       name: "offices",
@@ -211,7 +211,7 @@ export const careersPage = defineType({
       title: "Levels, benefits and hiring steps are final",
       type: "boolean",
       initialValue: false,
-      description: 'Switch this on to remove the "to be confirmed" labels from the page.',
+      description: "The website shows these three parts only while this is on.",
     }),
   ],
   preview: { prepare: () => ({ title: "Careers page" }) },

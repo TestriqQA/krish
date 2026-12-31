@@ -104,18 +104,19 @@ The `docs/` folder is not part of the website: nothing in it is published by the
 - Left out until the client confirms them: audience and footfall figures, client names, testimonials, "exclusive rights" wording, and transport-authority logos.
 - The logo is used exactly as supplied; on dark backgrounds it sits on a white plate.
 
-## Placeholders to replace before a real launch
+## What is still missing
+
+The website shows nothing invented (since 31 December 2026). A part without real content is left out and appears by itself once the CMS has an entry for it: leadership and team, testimonials, employee stories, job openings, sections of Life at Krish, social media icons, the link to the corporate website. Levels, benefits and hiring steps appear when "confirmed" is switched on for the Careers page.
 
 - **MSRTC images are real**: photos of Krish boards installed at bus stands, from the client's "Fabric Installation" Drive folder (`npm run photos`, list in `scripts/build-photos.mjs`). The boards still carry Krish's own "advertise here" artwork; swap in photos with brand campaigns when they exist.
 - **Other networks' images** (railway, N.M.M.T., Nagpur Metro) are still crops from the client's deck and rate card ("representative visuals"). Replace the files in `public/images/` with real photography, keeping the same file names.
 - **The enquiry form** validates and shows the full flow but does not send. Connect it to an email service or CRM.
 - **The coverage map** is illustrative: cities are placed by real coordinates, the state outline is simplified.
-- **Team profiles** are placeholders ("Name to be confirmed", no photos) until the client supplies names, photographs and designations.
 - **Network and format pages** are not built yet; those navigation links jump to sections of the homepage.
 
 ## Before the launch
 
-1. Get the client's real content into the CMS and set `showSamples` to `false` in `src/content/site.ts`.
+1. Get the client's real content into the CMS.
 2. Build the network and format pages, the campaign gallery, news, the privacy policy and the terms.
 3. Connect the enquiry and application forms, and add analytics.
 4. Add a sitemap, then remove `robots` in `src/app/layout.tsx` and the block in `public/robots.txt`.

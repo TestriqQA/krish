@@ -1,12 +1,11 @@
 import type { CSSProperties } from "react";
-import { aboutPage, careersPage, employeeStories, storiesAreSamples, storySlots, teamLife } from "@/content/site";
+import { aboutPage, careersPage, employeeStories, jobs, teamLife } from "@/content/site";
 import { cx } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
 import { ApplySection, CareersProvider, CareersWall, Openings, Teams } from "./careers";
 import { LifeCover } from "./LifePage";
 import { goldLink, PageHero } from "./pages";
 import { Portrait } from "./people";
-import { PlaceholderTag } from "./PlaceholderTag";
 import { GoldPanel, Kicker, primaryBtn } from "./sections";
 import { lifeHref } from "./stories";
 
@@ -25,11 +24,11 @@ export function CareersPage() {
         lead={careersPage.lead}
         actions={
           <>
-            <a href="#openings" className={primaryBtn}>
-              See openings <Icon name="arrow-down" size={17} stroke={2.2} />
+            <a href={jobs.length > 0 ? "#openings" : "#apply"} className={primaryBtn}>
+              {jobs.length > 0 ? "See openings" : "Send your CV"} <Icon name="arrow-down" size={17} stroke={2.2} />
             </a>
-            <a href="#apply" className={goldLink}>
-              Send your CV <Icon name="arrow-right" size={16} stroke={2.2} />
+            <a href={jobs.length > 0 ? "#apply" : "#teams"} className={goldLink}>
+              {jobs.length > 0 ? "Send your CV" : "See our teams"} <Icon name="arrow-right" size={16} stroke={2.2} />
             </a>
           </>
         }
@@ -40,8 +39,13 @@ export function CareersPage() {
       <Teams />
       <Openings />
       <Culture />
-      <Growth />
-      <Hiring />
+      {/* drafts until the client confirms them: "confirmed" on the Careers page in the CMS */}
+      {careersPage.confirmed && (
+        <>
+          <Growth />
+          <Hiring />
+        </>
+      )}
       <ApplySection />
       <Questions />
     </CareersProvider>
@@ -51,11 +55,12 @@ export function CareersPage() {
 /* ------------------------------------------------------------------ Culture and employee stories */
 
 function Culture() {
+  const { items } = teamLife;
   return (
     <section id="culture" className="border-t border-white/10">
       <div className="wrap py-20 lg:py-28">
         <div className="grid items-center gap-x-16 gap-y-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <div className={items.length > 0 ? "lg:col-span-5" : "lg:col-span-12"}>
             <Kicker>Our culture</Kicker>
             <h2 className="display reveal mt-5 text-h2 text-white">
               Three ideas <span className="text-gold-400">we work by</span>
@@ -69,54 +74,57 @@ function Culture() {
               ))}
             </dl>
           </div>
-          <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-7 lg:pb-10">
-            {teamLife.items.map((item, i) => (
-              <li key={item.slug} className={cx("reveal", i % 2 === 1 && "lg:-mb-10 lg:mt-10")}>
-                <a href={lifeHref(item)} className="group relative block h-56 overflow-clip rounded-3xl sm:h-72">
-                  <LifeCover category={item} className="size-full" />
-                  <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night from-15% to-transparent" />
-                  <span className="absolute inset-x-5 bottom-5 text-copy font-semibold leading-tight text-white transition-colors group-hover:text-gold-400 sm:text-title-s">
-                    {item.title}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          {items.length > 0 && (
+            <ul className={cx("grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-7", items.length > 1 && "lg:pb-10")}>
+              {items.map((item, i) => (
+                <li
+                  key={item.slug}
+                  className={cx(
+                    "reveal",
+                    i % 2 === 1 && "lg:-mb-10 lg:mt-10",
+                    items.length % 2 === 1 && i === items.length - 1 && "col-span-2",
+                    i > 1 && i === items.length - 1 && i % 2 === 0 && "lg:mt-10",
+                  )}
+                >
+                  <a
+                    href={lifeHref(item)}
+                    className={cx("group relative block overflow-clip rounded-3xl", items.length === 1 ? "h-72 sm:h-[28rem]" : "h-56 sm:h-72")}
+                  >
+                    <LifeCover category={item} className="size-full" />
+                    <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night from-15% to-transparent" />
+                    <span className="absolute inset-x-5 bottom-5 text-copy font-semibold leading-tight text-white transition-colors group-hover:text-gold-400 sm:text-title-s">
+                      {item.title}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
-        <h3 className="display mt-20 text-center text-h3 text-white lg:mt-28">
-          Hear it <span className="text-gold-400">from the team</span>
-        </h3>
-        <ul className="mx-auto mt-10 grid max-w-[68rem] gap-5 md:grid-cols-3">
-          {employeeStories.map((s) => (
-            <li key={s.name} className="reveal">
-              <figure className="person-card person-lift group flex h-full flex-col rounded-3xl p-7">
-                <blockquote className="text-lead leading-relaxed text-white">&ldquo;{s.quote}&rdquo;</blockquote>
-                <figcaption className="mt-auto flex items-center gap-4 pt-7">
-                  <Portrait person={s} className="size-16" />
-                  <span>
-                    <span className="block font-semibold text-white">{s.name}</span>
-                    <span className="mt-0.5 block text-note text-gold-400">{s.role}</span>
-                  </span>
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-          {employeeStories.length === 0 &&
-            storySlots.map((role) => (
-              <li key={role} className="reveal">
-                <div className="person-card person-lift group flex h-full flex-col items-start rounded-3xl p-7">
-                  <PlaceholderTag>Story to come</PlaceholderTag>
-                  <p className="mt-6 text-copy leading-relaxed text-white/75">Their own words: what they do, and why they stay.</p>
-                  <div className="mt-auto flex items-center gap-4 pt-7">
-                    <Portrait person={{ role }} className="size-16" />
-                    <p className="font-semibold leading-snug text-white">{role}</p>
-                  </div>
-                </div>
-              </li>
-            ))}
-        </ul>
-        {storiesAreSamples && <p className="mt-6 text-center text-note text-white/60">Sample stories, for design review. Real ones will come from the team.</p>}
+        {employeeStories.length > 0 && (
+          <>
+            <h3 className="display mt-20 text-center text-h3 text-white lg:mt-28">
+              Hear it <span className="text-gold-400">from the team</span>
+            </h3>
+            <ul className="mx-auto mt-10 grid max-w-[68rem] gap-5 md:grid-cols-3">
+              {employeeStories.map((s) => (
+                <li key={s.name} className="reveal">
+                  <figure className="person-card person-lift group flex h-full flex-col rounded-3xl p-7">
+                    <blockquote className="text-lead leading-relaxed text-white">&ldquo;{s.quote}&rdquo;</blockquote>
+                    <figcaption className="mt-auto flex items-center gap-4 pt-7">
+                      <Portrait person={s} className="size-16" />
+                      <span>
+                        <span className="block font-semibold text-white">{s.name}</span>
+                        <span className="mt-0.5 block text-note text-gold-400">{s.role}</span>
+                      </span>
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
     </section>
   );
@@ -125,7 +133,7 @@ function Culture() {
 /* ------------------------------------------------------------------ Growth and benefits */
 
 function Growth() {
-  const { levels, levelsNote, benefits, confirmed } = careersPage;
+  const { levels, benefits } = careersPage;
   return (
     <>
       <GoldPanel id="growth" aria-label="Professional growth" className="grid gap-x-14 gap-y-12 py-16 lg:grid-cols-12 lg:items-end lg:py-24">
@@ -133,11 +141,6 @@ function Growth() {
           <Kicker dark>Professional growth</Kicker>
           <h2 className="display reveal mt-5 text-h2">Room to move up</h2>
           <p className="mt-6 max-w-[36ch] text-copy leading-relaxed text-brand-950/80">Start where your experience fits and take on more as you go.</p>
-          {!confirmed && (
-            <p className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 text-note text-brand-950/85">
-              <PlaceholderTag onGold /> {levelsNote}
-            </p>
-          )}
         </div>
         {/* each step is one size larger than the last: wider on phones, taller on wide screens */}
         <ol className="grid gap-2 lg:col-span-8 lg:grid-cols-5 lg:items-end lg:gap-3">
@@ -156,18 +159,15 @@ function Growth() {
 
       <section id="benefits">
         <div className="wrap py-20 lg:py-24">
-          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
-            <h2 className="display text-h2 text-white">
-              What comes <span className="text-gold-400">with the job</span>
-            </h2>
-            {!confirmed && <PlaceholderTag>Details to come from Krish</PlaceholderTag>}
-          </div>
+          <h2 className="display text-h2 text-white">
+            What comes <span className="text-gold-400">with the job</span>
+          </h2>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {benefits.map((b) => (
-              <li key={b.title} className={cx("reveal rounded-3xl border border-white/20 bg-card p-7", !b.text && "border-dashed")}>
+              <li key={b.title} className="reveal rounded-3xl border border-white/20 bg-card p-7">
                 <Icon name={b.icon} size={30} stroke={1.5} className="text-gold-400" />
                 <h3 className="mt-6 text-title-s font-semibold text-white">{b.title}</h3>
-                <p className="mt-2 text-copy text-white/65">{b.text ?? "To be confirmed"}</p>
+                {b.text && <p className="mt-2 text-copy text-white/65">{b.text}</p>}
               </li>
             ))}
           </ul>
@@ -183,12 +183,9 @@ function Hiring() {
   return (
     <section id="hiring" className="border-t border-white/10">
       <div className="wrap py-20 lg:py-28">
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
-          <h2 className="display reveal text-h2 text-white">
-            How <span className="text-gold-400">we hire</span>
-          </h2>
-          {!careersPage.confirmed && <PlaceholderTag>Steps to be confirmed</PlaceholderTag>}
-        </div>
+        <h2 className="display reveal text-h2 text-white">
+          How <span className="text-gold-400">we hire</span>
+        </h2>
         <ol className="relative mt-14 grid gap-y-9 md:grid-cols-4 md:gap-x-6">
           <span
             aria-hidden="true"
@@ -231,9 +228,7 @@ function Questions() {
                   <Icon name="plus" size={16} stroke={2} />
                 </span>
               </summary>
-              <div className="max-w-[68ch] pb-7 pr-12 text-copy leading-relaxed text-white/70">
-                {f.a ?? <PlaceholderTag>Answer to come from Krish</PlaceholderTag>}
-              </div>
+              <div className="max-w-[68ch] pb-7 pr-12 text-copy leading-relaxed text-white/70">{f.a}</div>
             </details>
           ))}
         </div>

@@ -6,13 +6,14 @@ import { cx } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
 import { Img } from "@/components/shared/Img";
 import { followPointer } from "./people";
-import { PlaceholderTag } from "./PlaceholderTag";
-import { Kicker, SectionHead } from "./sections";
+import { Kicker, primaryBtn, SectionHead } from "./sections";
 
 /* ------------------------------------------------------------------ What the visitor has picked
    Team cards filter the openings, and "Apply" on an opening fills in the form further down the page. */
 
 const ANY_ROLE = "Any suitable role";
+/** What can be chosen in the form: the openings, or the teams while there are none. */
+const ROLES = jobs.length > 0 ? jobs.map((j) => j.title) : teamPage.functions.map((f) => f.title);
 
 const Picks = createContext<{
   team: TeamName | null;
@@ -79,14 +80,15 @@ export function Teams() {
             </>
           }
         >
-          Five teams carry every campaign from the first call to the last day on display. Pick one to see its openings.
+          Five teams carry every campaign from the first call to the last day on display. Pick one to {jobs.length > 0 ? "see its openings" : "send us your CV"}
+          .
         </SectionHead>
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-5">
           {teamPage.functions.map((f) => (
             <li key={f.title} className="reveal">
               <a
-                href="#openings"
-                onClick={() => setTeam(f.title)}
+                href={jobs.length > 0 ? "#openings" : "#apply"}
+                onClick={() => (jobs.length > 0 ? setTeam(f.title) : setRole(f.title))}
                 onPointerMove={followPointer}
                 className="person-card person-lift group flex h-full flex-col rounded-3xl p-6 sm:p-7"
               >
@@ -96,7 +98,7 @@ export function Teams() {
                 <h3 className="mt-6 text-title-s font-semibold leading-tight text-white">{f.title}</h3>
                 <p className="mb-6 mt-2.5 text-copy leading-relaxed text-white/70">{f.text}</p>
                 <span className="mt-auto inline-flex items-center gap-2 font-semibold text-gold-400">
-                  See openings
+                  {jobs.length > 0 ? "See openings" : "Send your CV"}
                   <Icon name="arrow-right" size={16} stroke={2.2} className="transition-transform duration-300 group-hover:translate-x-1" />
                 </span>
               </a>
@@ -129,6 +131,24 @@ export function Openings() {
   const [place, setPlace] = useState("");
   const list = jobs.filter((j) => (!team || j.team === team) && (!place || j.place === place));
   const teams = [null, ...teamPage.functions.map((f) => f.title)];
+
+  if (jobs.length === 0) {
+    return (
+      <section id="openings" className="border-t border-white/10 bg-panel">
+        <div className="wrap flex flex-col items-start gap-8 py-16 lg:flex-row lg:items-center lg:justify-between lg:py-20">
+          <div>
+            <h2 className="display text-h3 text-white">
+              No openings <span className="text-gold-400">right now</span>
+            </h2>
+            <p className="mt-3 text-copy text-white/70">You can still send us your CV and tell us what you would like to do.</p>
+          </div>
+          <a href="#apply" onClick={() => setRole(ANY_ROLE)} className={cx(primaryBtn, "shrink-0")}>
+            Send your CV <Icon name="arrow-down" size={17} stroke={2.2} />
+          </a>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="openings" className="border-t border-white/10 bg-panel">
@@ -169,12 +189,6 @@ export function Openings() {
           </select>
         </div>
 
-        {jobs.some((j) => j.sample) && (
-          <p className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-copy text-white/75">
-            <PlaceholderTag>Sample listings</PlaceholderTag> These show the layout only. They are not real vacancies.
-          </p>
-        )}
-
         <p aria-live="polite" className="sr-only">
           {list.length} {list.length === 1 ? "opening" : "openings"} shown
         </p>
@@ -200,19 +214,15 @@ export function Openings() {
                       <p className="mt-2 text-copy leading-relaxed text-white/70">{work?.text}</p>
                     </div>
                     <div>
-                      <h3 className="font-semibold text-white">What we look for</h3>
-                      {job.lookingFor ? (
+                      {job.lookingFor && <h3 className="font-semibold text-white">What we look for</h3>}
+                      {job.lookingFor && (
                         <ul className="mt-2 list-disc space-y-1 pl-5 text-copy leading-relaxed text-white/70">
                           {job.lookingFor.map((l) => (
                             <li key={l}>{l}</li>
                           ))}
                         </ul>
-                      ) : (
-                        <p className="mt-2 text-copy leading-relaxed text-white/70">Skills and qualifications to be confirmed.</p>
                       )}
-                      <p className="mt-2 text-copy text-white/70">
-                        {job.experience ?? "Experience to be confirmed"} · {job.type ?? "Job type to be confirmed"}
-                      </p>
+                      <p className="mt-2 text-copy text-white/70">{[job.experience, job.type].filter(Boolean).join(" · ")}</p>
                     </div>
                     <a
                       href="#apply"
@@ -306,7 +316,7 @@ function ApplyForm() {
       e.currentTarget.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
-    // Prototype: nothing is sent or uploaded yet. In production this posts to the careers inbox.
+    // Nothing is sent or uploaded yet; the message below says so.
     setSent(get("name").split(" ")[0]);
   }
 
@@ -318,7 +328,7 @@ function ApplyForm() {
         </span>
         <h3 className="mt-6 text-title font-semibold text-white">Thank you, {sent}.</h3>
         <p className="mt-4 max-w-[52ch] leading-relaxed text-white/75">
-          Prototype note: this form is not connected yet, so nothing was sent and your CV was not uploaded. To apply now, write to{" "}
+          This form cannot send applications yet, so your CV has not reached us. Please e-mail it to{" "}
           <a href={careersMail} className="font-semibold text-gold-400 underline underline-offset-4">
             {company.careersEmail ?? company.email}
           </a>
@@ -374,10 +384,8 @@ function ApplyForm() {
             <option value="" disabled>
               Choose one
             </option>
-            {jobs.map((j) => (
-              <option key={j.id} value={j.title}>
-                {j.sample ? `${j.title} (sample)` : j.title}
-              </option>
+            {ROLES.map((r) => (
+              <option key={r}>{r}</option>
             ))}
             <option>{ANY_ROLE}</option>
           </select>

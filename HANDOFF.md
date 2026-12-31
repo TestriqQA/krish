@@ -14,7 +14,7 @@ For a developer picking this project up on another computer. Written on 18 Decem
 - We are building a website for **Krish Outdoor Media**, the outdoor and transit advertising division of Krish Intratrade Pvt. Ltd. The user is the developer; Krish is their client.
 - **Done:** the homepage and the About, Team, Careers, Case studies and Contact pages, one page per case study and per part of "Life at Krish", and the Sanity CMS.
 - **Design:** the client approved Concept 2 (Momentum) of three on 18 December 2026. Since 30 December it is the website itself, at `/`; Concepts 1 and 3 were removed and are in the Git history up to commit `c7f25cb`. The client's feedback and its status are in section 2 of [PROJECT-NOTES.md](PROJECT-NOTES.md).
-- **Waiting for the client:** anything marked "Placeholder" or shown as a sample.
+- **Waiting for the client:** people, testimonials, employee stories, job openings, more events and case studies. Their parts of the website stay hidden until the CMS has them.
 - **Not built yet:** sending the enquiry form, network and format pages, campaign gallery, news, analytics, privacy policy and terms.
 - **Online demo:** <https://krish.cinuteinfomedia.com/> still shows the version of 29 December 2026, with the three concepts. It no longer updates; the website moves to a new host.
 
@@ -52,7 +52,7 @@ For a developer picking this project up on another computer. Written on 18 Decem
 
 **Content rules**
 
-- Do not invent facts, names, client logos, testimonials or audience figures. Use only what the client has supplied, and mark anything else as a placeholder.
+- Do not invent facts, names, client logos, testimonials or audience figures. Use only what the client has supplied, and leave the rest out: the website is online.
 - Name transport authorities in text only, without their logos.
 
 **Working rules**
@@ -70,10 +70,9 @@ For a developer picking this project up on another computer. Written on 18 Decem
 | Any text, number, format, FAQ or office address | `src/content/site.ts`                                                                                                                                                                                               |
 | The MSRTC bus-stand and district counts         | `msrtcReach` in `src/content/site.ts`                                                                                                                                                                               |
 | Menu items                                      | `navItems` in `src/content/site.ts`                                                                                                                                                                                 |
-| Leaders and team members (placeholders)         | `leadership` and `teamMembers` in `src/content/site.ts`; cards in `src/components/c2/people.tsx`                                                                                                                    |
+| Leaders and team members                        | CMS (`person`); cards in `src/components/c2/people.tsx`                                                                                                                                                             |
 | Animated campaign ring on the Team page         | `src/components/c2/CampaignOrbit.tsx`; its movement and the card hover effects are at the end of `src/app/globals.css`                                                                                              |
 | Text sizes                                      | the `--text-*` tokens in `src/app/globals.css`, used as `text-note`, `text-copy`, `text-lead`, `text-title-s`, `text-title`, `text-h3`, `text-h2`, `text-h1`, `text-hero` and `text-stat`. Do not add one-off sizes |
-| Sample people, testimonials and staff stories   | **`showSamples` in `src/content/site.ts` must be `false` before launch**; portraits in `src/components/c2/Avatar.tsx`                                                                                               |
 | Homepage banner slides                          | `heroSlides` in `src/content/site.ts`; `src/components/c2/HeroSlider.tsx`                                                                                                                                           |
 | Network panels and media catalogue              | `networks` and `formats` in `src/content/site.ts`; `src/components/c2/Networks.tsx`                                                                                                                                 |
 | Placement guide                                 | drawings and texts in `src/components/shared/PlacementScenes.tsx` ; `src/components/c2/PlacementGuide.tsx`                                                                                                          |

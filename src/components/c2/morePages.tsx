@@ -4,7 +4,6 @@ import { Icon } from "@/components/shared/Icon";
 import { Img } from "@/components/shared/Img";
 import { QuoteButton } from "@/components/shared/Quote";
 import { FactsBand, PageHero } from "./pages";
-import { PlaceholderTag } from "./PlaceholderTag";
 import { Cta, primaryBtn, SectionHead } from "./sections";
 import { CaseGrid, caseHref } from "./stories";
 
@@ -57,16 +56,6 @@ export function CaseStudyPage({ study: c }: { study: CaseStudy }) {
 
       <section>
         <div className="wrap py-20 lg:py-28">
-          {c.sample && (
-            <p className="mb-12 flex flex-wrap items-center gap-x-4 gap-y-3 text-copy text-white/70">
-              <PlaceholderTag>Sample</PlaceholderTag> An invented campaign, to show how a case study will look. A real one will replace it.
-            </p>
-          )}
-          {c.draftNote && (
-            <p className="mb-12 flex flex-wrap items-center gap-x-4 gap-y-3 text-copy text-white/70">
-              <PlaceholderTag>Draft</PlaceholderTag> {c.draftNote.replace(/^Draft\. /, "")}
-            </p>
-          )}
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
               <h2 className="display text-h3 text-white">The story in short</h2>
@@ -90,15 +79,6 @@ export function CaseStudyPage({ study: c }: { study: CaseStudy }) {
                   {s.text.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
-                  {s.title === "The result" && c.pending && (
-                    <ul className="flex flex-wrap gap-2 pt-2">
-                      {c.pending.map((item) => (
-                        <li key={item} className="rounded-full border border-dashed border-white/30 px-4 py-1.5 text-note text-white/75">
-                          {item}: to come
-                        </li>
-                      ))}
-                    </ul>
-                  )}
                 </div>
               </div>
             ))}

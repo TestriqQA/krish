@@ -210,7 +210,7 @@ export const caseStudy = defineType({
     picture("image", "Main picture", { required: true, group: "card" }),
     pairs("facts", "Three numbers", ["value", "Number"], ["label", "What it counts"], { max: 3, group: "card" }),
     consent("permission", "The advertiser agreed to be shown here, or this is our own work", "Please get the advertiser's written permission first.", "card"),
-    paragraph("draftNote", "Note for reviewers", { description: "Shown on the page with a Draft label. Empty this when the text is final.", group: "card" }),
+    paragraph("draftNote", "Note for reviewers", { description: "Only for the team. The website does not show this note.", group: "card" }),
     paragraph("intro", "The story in short", { required: true, group: "story" }),
     pairs("brief", "Campaign details", ["label", "Label"], ["value", "Value"], {
       description: "Advertiser, aim, audience, media, where, duration.",

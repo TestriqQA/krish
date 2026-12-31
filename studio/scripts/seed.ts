@@ -6,7 +6,6 @@
  *   npx sanity exec scripts/seed.ts --with-user-token -- --write (does it)
  *
  * Run it inside the studio folder. It only creates what does not exist yet, so it never overwrites the team's own changes.
- * The invented samples (people, testimonials, stories, campaigns, jobs, events) are not copied.
  */
 import { createReadStream, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -250,43 +249,40 @@ async function collect() {
 
   sorted(
     await Promise.all(
-      site.cases
-        .filter((c) => !c.sample)
-        .map(async (c) => {
-          const part = (title: string) => [...(c.story.find((s) => s.title === title)?.text ?? [])];
-          return {
-            _id: `case-${c.slug}`,
-            _type: "caseStudy",
-            title: c.title,
-            slug: slug(c.slug),
-            network: reference(networkId(c.network)),
-            kind: c.kind,
-            summary: c.summary,
-            image: await picture(c.image, c.imageAlt, c.focus),
-            facts: facts(c.facts),
-            permission: true, // Krish's own boards, no advertiser involved
-            draftNote: c.draftNote,
-            intro: c.intro,
-            brief: specs(c.brief),
-            task: part("The task"),
-            idea: part("The idea"),
-            work: part("The work"),
-            result: part("The result"),
-            media: await Promise.all(
-              c.media.map(async (m) => ({
-                _key: key(),
-                _type: "usedMedia",
-                title: m.title,
-                detail: m.detail,
-                text: m.text,
-                image: await picture(m.image, m.imageAlt),
-              })),
-            ),
-            stepsTitle: c.steps.title,
-            steps: cards(c.steps.items),
-            tips: cards(c.tips),
-          };
-        }),
+      site.cases.map(async (c) => {
+        const part = (title: string) => [...(c.story.find((s) => s.title === title)?.text ?? [])];
+        return {
+          _id: `case-${c.slug}`,
+          _type: "caseStudy",
+          title: c.title,
+          slug: slug(c.slug),
+          network: reference(networkId(c.network)),
+          kind: c.kind,
+          summary: c.summary,
+          image: await picture(c.image, c.imageAlt, c.focus),
+          facts: facts(c.facts),
+          permission: true, // Krish's own boards, no advertiser involved
+          intro: c.intro,
+          brief: specs(c.brief),
+          task: part("The task"),
+          idea: part("The idea"),
+          work: part("The work"),
+          result: part("The result"),
+          media: await Promise.all(
+            c.media.map(async (m) => ({
+              _key: key(),
+              _type: "usedMedia",
+              title: m.title,
+              detail: m.detail,
+              text: m.text,
+              image: await picture(m.image, m.imageAlt),
+            })),
+          ),
+          stepsTitle: c.steps.title,
+          steps: cards(c.steps.items),
+          tips: cards(c.tips),
+        };
+      }),
     ),
   );
 

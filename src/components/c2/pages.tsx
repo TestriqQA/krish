@@ -1,5 +1,18 @@
 import type { ReactNode } from "react";
-import { about, aboutPage, company, contactFaqs, contactPage, directionsLink, divisions, peopleNote, publicWork, teamPage, whatsappLink } from "@/content/site";
+import {
+  about,
+  aboutPage,
+  company,
+  contactFaqs,
+  contactPage,
+  directionsLink,
+  divisions,
+  leadership,
+  publicWork,
+  teamMembers,
+  teamPage,
+  whatsappLink,
+} from "@/content/site";
 import { cx, pageHref } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
 import { Img } from "@/components/shared/Img";
@@ -235,9 +248,11 @@ export function AboutPage() {
               ))}
             </dl>
           </div>
-          <div className="reveal mt-14 lg:mt-16">
-            <CorporateSite />
-          </div>
+          {company.corporateSite && (
+            <div className="reveal mt-14 lg:mt-16">
+              <CorporateSite />
+            </div>
+          )}
         </div>
       </section>
 
@@ -266,31 +281,37 @@ export function TeamPage() {
 
       <FactsBand facts={teamPage.facts} />
 
-      {/* leadership */}
-      <section>
-        <div className="wrap pb-8 pt-20 lg:pb-10 lg:pt-28">
-          <SectionHead
-            kicker="Leadership"
-            title={
-              <>
-                Led by people <span className="text-gold-400">who deliver</span>
-              </>
-            }
-          >
-            The leadership team brings Krish Intratrade&rsquo;s experience in statewide projects to every media campaign.
-          </SectionHead>
-        </div>
-        <LeadershipCarousel />
-        <div className="wrap pb-20 pt-20 lg:pb-28 lg:pt-24">
-          <h3 id="wider-team" className="display text-center text-h3 text-white">
-            The <span className="text-gold-400">wider team</span>
-          </h3>
-          <div className="mt-10">
-            <TeamCards />
+      {/* leadership and team, once there are people in the CMS */}
+      {leadership.length > 0 && (
+        <section>
+          <div className="wrap pb-8 pt-20 lg:pb-10 lg:pt-28">
+            <SectionHead
+              kicker="Leadership"
+              title={
+                <>
+                  Led by people <span className="text-gold-400">who deliver</span>
+                </>
+              }
+            >
+              The leadership team brings Krish Intratrade&rsquo;s experience in statewide projects to every media campaign.
+            </SectionHead>
           </div>
-          {peopleNote && <p className="mt-8 text-center text-note text-white/60">{peopleNote}</p>}
-        </div>
-      </section>
+          <LeadershipCarousel />
+          <div className="pb-12 lg:pb-16" />
+        </section>
+      )}
+      {teamMembers.length > 0 && (
+        <section>
+          <div className="wrap pb-20 pt-12 lg:pb-28 lg:pt-16">
+            <h2 id="wider-team" className="display text-center text-h3 text-white">
+              The <span className="text-gold-400">wider team</span>
+            </h2>
+            <div className="mt-10">
+              <TeamCards />
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* functions */}
       <section className="border-t border-white/10 bg-panel">

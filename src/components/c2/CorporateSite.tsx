@@ -1,14 +1,12 @@
 import { company } from "@/content/site";
 import { Icon } from "@/components/shared/Icon";
 import { Logo } from "@/components/shared/Img";
-import { PlaceholderTag } from "./PlaceholderTag";
 
 /**
- * The way from this website to Krish Intratrade's corporate one. Until `company.corporateSite` holds an
- * address, the button is drawn but is not a link, so nobody is sent to a page that does not exist.
+ * The way from this website to Krish Intratrade's corporate one. The pages leave it out until
+ * `company.corporateSite` holds an address.
  */
 export function CorporateSite() {
-  const button = "label inline-flex shrink-0 items-center gap-3 whitespace-nowrap rounded-full px-7 py-[1.15rem] max-sm:px-5 max-sm:tracking-[0.08em]!";
   return (
     <div className="flex flex-col gap-7 rounded-3xl border border-white/12 bg-card p-7 sm:p-9 lg:flex-row lg:items-center lg:gap-10">
       <span className="self-start rounded-2xl bg-white px-5 py-3.5 lg:self-center">
@@ -20,23 +18,14 @@ export function CorporateSite() {
           See our other business verticals, company background and capabilities on the corporate website.
         </p>
       </div>
-      {company.corporateSite ? (
-        <a
-          href={company.corporateSite}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`${button} self-start bg-gold-400 text-brand-950 transition-colors hover:bg-gold-300 lg:self-center`}
-        >
-          Visit corporate website <Icon name="arrow-up-right" size={17} stroke={2.2} />
-        </a>
-      ) : (
-        <div className="flex flex-col items-start gap-3 lg:items-center">
-          <span className={`${button} border border-dashed border-white/35 text-white/75`}>
-            Visit corporate website <Icon name="arrow-up-right" size={17} stroke={2.2} />
-          </span>
-          <PlaceholderTag>Link to come</PlaceholderTag>
-        </div>
-      )}
+      <a
+        href={company.corporateSite}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="label inline-flex shrink-0 items-center gap-3 self-start whitespace-nowrap rounded-full bg-gold-400 px-7 py-[1.15rem] text-brand-950 transition-colors hover:bg-gold-300 max-sm:px-5 max-sm:tracking-[0.08em]! lg:self-center"
+      >
+        Visit corporate website <Icon name="arrow-up-right" size={17} stroke={2.2} />
+      </a>
     </div>
   );
 }

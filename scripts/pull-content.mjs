@@ -35,7 +35,7 @@ const QUERY = `{
   "mediaFormat": ${list("mediaFormat", network)},
   "groundPhoto": ${list("groundPhoto", network)},
   "town": ${list("town", `, "networks": networks[]->slug.current`, "name asc")},
-  "caseStudy": ${list("caseStudy", network)},
+  "caseStudy": ${list("caseStudy", `${network}, "draftNote": null`)},
   "person": ${list("person")},
   "lifeCategory": ${list("lifeCategory")},
   "lifeEvent": ${list("lifeEvent", `, "category": category->slug.current`, "date desc, _createdAt desc")},
