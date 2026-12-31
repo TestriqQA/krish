@@ -305,7 +305,7 @@ export function ApplySection() {
 function ApplyForm() {
   const uid = useId();
   const { role, setRole } = usePicks();
-  const [file, setFile] = useState<string | null>(null);
+  const [file, setFile] = useState<File | null>(null);
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
   const [state, setState] = useState<"open" | "sending" | "failed">("open");
   const [sent, setSent] = useState<string | null>(null);
@@ -457,7 +457,7 @@ function ApplyForm() {
             <Icon name={file ? "check" : "file"} size={19} stroke={2} />
           </span>
           <span className="min-w-0">
-            <span className="block truncate font-semibold text-white">{file ?? "Choose or drop a file"}</span>
+            <span className="block truncate font-semibold text-white">{file?.name ?? "Choose or drop a file"}</span>
             <span className="block text-note text-white/65">{file ? "Click to choose another file" : `PDF or Word, up to ${MAX_MB} MB`}</span>
           </span>
           <input
@@ -466,7 +466,7 @@ function ApplyForm() {
             accept=".pdf,.doc,.docx"
             onChange={(e) => {
               const cv = e.target.files?.[0];
-              setFile(cv?.name ?? null);
+              setFile(cv ?? null);
               setErrors((now) => ({ ...now, cv: cv && wrongCv(cv) }));
             }}
             className="absolute inset-0 size-full cursor-pointer opacity-0"
@@ -492,6 +492,12 @@ function ApplyForm() {
 
       <SpamTrap />
 
+      {/* the mail server of the hosting takes about ten seconds for every MB */}
+      {state === "sending" && file && file.size > 1024 * 1024 && (
+        <p role="status" className="mt-6 rounded-2xl border border-white/20 p-4 leading-relaxed text-white/85">
+          Your CV is a large file, so this can take up to a minute. Please keep this page open.
+        </p>
+      )}
       {state === "failed" && (
         <p role="alert" className="mt-6 rounded-2xl border border-(--error) p-4 leading-relaxed text-white/85">
           Your application could not be sent. Please try again in a few minutes, or e-mail your CV to {mailLink}.

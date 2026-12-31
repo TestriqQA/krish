@@ -12,7 +12,6 @@ declare(strict_types=1);
 
 use PHPMailer\PHPMailer\Exception as MailError;
 use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\SMTP;
 
 require __DIR__ . '/phpmailer/Exception.php';
 require __DIR__ . '/phpmailer/PHPMailer.php';
@@ -183,22 +182,6 @@ foreach ($rows as $label => $value) {
 }
 
 $mail = new PHPMailer(true);
-// PHPMailer sends a message line by line. With a CV of 5 MB these are 90,000 small steps, which took the server most of a
-// minute. Here the lines are collected and leave in larger pieces, in the same order.
-$mail->setSMTPInstance(new class extends SMTP {
-    private string $waiting = '';
-
-    public function client_send($data, $command = '')
-    {
-        $this->waiting .= $data;
-        if ($command === 'DATA' && $data !== "DATA\r\n" && strlen($this->waiting) < 65536) {
-            return strlen($data);
-        }
-        $piece = $this->waiting;
-        $this->waiting = '';
-        return parent::client_send($piece, $command);
-    }
-});
 try {
     $mail->isSMTP();
     $mail->Host = 'smtp.gmail.com';
