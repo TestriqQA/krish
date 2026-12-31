@@ -5,14 +5,19 @@ import { cx } from "@/lib/site";
 import { Icon } from "./Icon";
 import { useQuote } from "./Quote";
 
-/** Lets keyboard users jump past the header straight to the page content. Visible only when focused. */
-export function SkipLink() {
+/** WhatsApp in the lower right corner, from tablets upwards. Phones have it in the bar below. */
+export function WhatsAppButton() {
   return (
     <a
-      href="#main"
-      className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-md focus:bg-white focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-ink-950 focus:shadow-lg"
+      href={whatsappLink()}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with us on WhatsApp"
+      title="Chat with us on WhatsApp"
+      // WhatsApp's own green, so that people know the button at once
+      className="fixed bottom-6 right-6 z-30 hidden size-15 place-items-center rounded-full bg-[#1daa61] text-white shadow-[0_12px_32px_-8px_rgb(0_0_0/0.55)] ring-2 ring-white/90 transition-[scale,background-color] duration-200 ease-out hover:bg-[#178f51] motion-safe:hover:scale-110 md:grid"
     >
-      Skip to content
+      <Icon name="whatsapp" size={32} />
     </a>
   );
 }

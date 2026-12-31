@@ -1,35 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { formats, liveFormats, networkById, networks, type MediaFormat } from "@/content/site";
-import { cx } from "@/lib/site";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { formats, liveFormats, networkById, networks, networksFor, type MediaFormat } from "@/content/site";
+import { cx, pageHref } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
 import { Img } from "@/components/shared/Img";
 import { QuoteButton, useQuote } from "@/components/shared/Quote";
 import { networkIcon } from "./networkIcon";
 import { followPointer } from "./people";
 import { SectionHead } from "./sections";
-
-/* The network chosen in the catalogue is part of the address, for example #formats-nmmt. So any button or link can
-   open the catalogue on one network. "railway" stands for both railways, and #formats for all networks. */
-const RAILWAY = "railway";
-const chosenNetworks = (choice: string) => networks.filter((n) => n.id === choice || (choice === RAILWAY && n.mode === "Train"));
-
-let choice = "";
-function onAddress(update: () => void) {
-  const read = () => {
-    const address = /^#formats(?:-([\w-]+))?$/.exec(window.location.hash);
-    if (address) choice = address[1] ?? ""; // a jump to another section leaves the catalogue as it is
-    update();
-  };
-  read();
-  window.addEventListener("hashchange", read);
-  return () => window.removeEventListener("hashchange", read);
-}
-function choose(network: string) {
-  window.history.replaceState(null, "", network ? `#formats-${network}` : "#formats");
-  window.dispatchEvent(new HashChangeEvent("hashchange"));
-}
 
 export function Networks() {
   return (
@@ -48,7 +27,15 @@ export function Networks() {
         <div className="mt-12 lg:mt-14">
           <Panels />
         </div>
-        <Catalogue />
+        <div id="formats" className="pt-20 lg:pt-24">
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+            <h3 className="display text-h3 text-white">
+              Media <span className="text-gold-400">catalogue</span>
+            </h3>
+            <p className="text-copy text-white/70">Sizes, quantities and minimum booking for every format.</p>
+          </div>
+          <Catalogue />
+        </div>
       </div>
     </section>
   );
@@ -60,7 +47,7 @@ export function Networks() {
  * The five networks as a row of tall panels. The one under the pointer opens wide with its story; the others
  * wait as slim panels with an icon and a name. On phones and tablets they are simple cards.
  */
-function Panels() {
+export function Panels() {
   const [active, setActive] = useState(0);
   const toFormats = "label inline-flex items-center gap-2.5 text-white transition-colors hover:text-gold-400";
 
@@ -143,8 +130,8 @@ function Panels() {
                     >
                       Enquire now <Icon name="arrow-right" size={16} stroke={2.2} />
                     </QuoteButton>
-                    <a href={`#formats-${n.id}`} className={toFormats}>
-                      See its formats <Icon name="arrow-down" size={16} stroke={2.2} className="text-gold-400" />
+                    <a href={pageHref("media-catalogue", n.id)} className={toFormats}>
+                      See its formats <Icon name="arrow-right" size={16} stroke={2.2} className="text-gold-400" />
                     </a>
                   </div>
                 </div>
@@ -173,7 +160,7 @@ function Panels() {
                 <QuoteButton preset={{ networks: [n.id] }} className="label inline-flex items-center gap-2 rounded-full bg-gold-400 px-5 py-3.5 text-brand-950">
                   Enquire
                 </QuoteButton>
-                <a href={`#formats-${n.id}`} className={toFormats}>
+                <a href={pageHref("media-catalogue", n.id)} className={toFormats}>
                   See its formats
                 </a>
               </div>
@@ -189,16 +176,16 @@ function Panels() {
 
 const FIRST = 6;
 
-/** Every format as a card with its picture and facts. Prices never appear here; each card leads to an enquiry. */
-function Catalogue() {
-  const chosen = chosenNetworks(
-    useSyncExternalStore(
-      onAddress,
-      () => choice,
-      () => "",
-    ),
-  );
-  const [all, setAll] = useState(false);
+/**
+ * Every format as a card with its picture and facts. Prices never appear here; each card leads to an enquiry.
+ * On the homepage the names above it filter the cards. On the catalogue's own pages every name is a link to its page:
+ * `entry` is the network of this one ("" for all), and `onPick` goes to another.
+ */
+export function Catalogue({ entry, onPick }: { entry?: string; onPick?: (network: string) => void }) {
+  const own = onPick !== undefined;
+  const [picked, setPicked] = useState("");
+  const chosen = networksFor(entry ?? picked);
+  const [all, setAll] = useState(own);
   const list = chosen.length === 0 ? formats : formats.filter((f) => chosen.some((n) => n.id === f.network));
   const cut = chosen.length === 0 && !all;
   const shown = cut ? liveFormats.slice(0, FIRST) : list;
@@ -208,43 +195,52 @@ function Catalogue() {
   const first = chosen[0]?.id;
   useEffect(() => {
     const strip = names.current;
-    const name = strip?.querySelector<HTMLElement>("[aria-pressed=true]");
+    const name = strip?.querySelector<HTMLElement>("[aria-pressed=true], [aria-current]");
     if (strip && name) strip.scrollTo({ left: name.offsetLeft - strip.offsetLeft - 20 });
   }, [first]);
 
-  return (
-    <div id="formats" className="relative pt-20 lg:pt-24">
-      {[...networks.map((n) => n.id), RAILWAY].map((id) => (
-        <span key={id} id={`formats-${id}`} aria-hidden="true" className="absolute top-0" />
-      ))}
-      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-        <h3 className="display text-h3 text-white">
-          Media <span className="text-gold-400">catalogue</span>
-        </h3>
-        <p className="text-copy text-white/70">Sizes, quantities and minimum booking for every format.</p>
-      </div>
+  // the heading of another network can be higher: keep the names where they were on the screen
+  const place = useRef<number>(undefined);
+  useLayoutEffect(() => {
+    if (place.current === undefined || !names.current) return;
+    window.scrollBy({ top: names.current.getBoundingClientRect().top - place.current, behavior: "instant" });
+    place.current = undefined;
+  }, [entry]);
 
-      <div
-        ref={names}
-        className="no-scrollbar -mx-5 mt-7 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0"
-        role="group"
-        aria-label="Choose a network"
-      >
+  return (
+    <>
+      <div ref={names} className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Choose a network">
         {[{ id: "", name: "All networks", mode: null }, ...networks].map((n) => {
           const on = n.id ? chosen.some((c) => c.id === n.id) : chosen.length === 0;
-          return (
-            <button
-              key={n.id}
-              type="button"
-              aria-pressed={on}
-              onClick={() => choose(n.id)}
-              className={cx(
-                "flex shrink-0 items-center gap-2.5 rounded-full border px-5 py-3 text-note font-semibold transition-colors",
-                on ? "border-gold-400 bg-gold-400 text-brand-950" : "border-white/20 text-white/80 hover:border-white/50 hover:text-white",
-              )}
-            >
+          const look = cx(
+            "flex shrink-0 items-center gap-2.5 rounded-full border px-5 py-3 text-note font-semibold transition-colors",
+            on ? "border-gold-400 bg-gold-400 text-brand-950" : "border-white/20 text-white/80 hover:border-white/50 hover:text-white",
+          );
+          const name = (
+            <>
               {n.mode && <Icon name={networkIcon(n)} size={17} />}
               {n.name}
+            </>
+          );
+          return onPick ? (
+            <a
+              key={n.id}
+              href={pageHref("media-catalogue", n.id)}
+              aria-current={on ? "page" : undefined}
+              onClick={(e) => {
+                if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                if (n.id === entry) return;
+                place.current = names.current?.getBoundingClientRect().top;
+                onPick(n.id);
+              }}
+              className={look}
+            >
+              {name}
+            </a>
+          ) : (
+            <button key={n.id} type="button" aria-pressed={on} onClick={() => setPicked(n.id)} className={look}>
+              {name}
             </button>
           );
         })}
@@ -255,7 +251,7 @@ function Catalogue() {
       </p>
       <ul className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {shown.map((f) => (
-          <FormatCard key={f.id} format={f} />
+          <FormatCard key={f.id} format={f} Name={own ? "h2" : "h4"} />
         ))}
       </ul>
 
@@ -270,11 +266,11 @@ function Catalogue() {
           </button>
         </div>
       )}
-    </div>
+    </>
   );
 }
 
-function FormatCard({ format: f }: { format: MediaFormat }) {
+function FormatCard({ format: f, Name }: { format: MediaFormat; Name: "h2" | "h4" }) {
   const { open } = useQuote();
   const network = networkById(f.network);
   const live = f.status === "available";
@@ -305,7 +301,7 @@ function FormatCard({ format: f }: { format: MediaFormat }) {
             <Icon name={networkIcon(network)} size={17} />
             {network.name} · {f.kind}
           </p>
-          <h4 className="mt-2 text-title-s font-semibold leading-tight text-white">{f.name}</h4>
+          <Name className="mt-2 text-title-s font-semibold leading-tight text-white">{f.name}</Name>
           <p className="mt-2.5 text-copy leading-relaxed text-white/70">{f.summary}</p>
 
           {f.specs.length > 0 && (

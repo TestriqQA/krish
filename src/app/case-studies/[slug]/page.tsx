@@ -9,7 +9,8 @@ type Props = { params: Promise<{ slug: string }> };
 
 // Static export: every case study is built ahead of time and unknown addresses are a 404.
 export const dynamicParams = false;
-export const generateStaticParams = () => cases.map(({ slug }) => ({ slug }));
+// Without any case study there is still one entry, because the export needs at least one; it becomes a 404 page.
+export const generateStaticParams = () => (cases.length > 0 ? cases.map(({ slug }) => ({ slug })) : [{ slug: "none" }]);
 
 const find = async (params: Props["params"]) => {
   const { slug } = await params;

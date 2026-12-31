@@ -4,8 +4,9 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { cx } from "@/lib/site";
 
 /**
- * A number whose digits turn like a mileage counter each time it comes into view, one after the other. The page itself
- * always holds the real number as plain text, so search engines, screen readers and people without motion get just that.
+ * A number whose digits turn like a mileage counter each time it comes into view, one after the other. In a word, such
+ * as "Statewide", the letters rise into place instead. The page itself always holds the real text, so search engines,
+ * screen readers and people without motion get just that.
  */
 export function RollingNumber({ value, delay = 0 }: { value: string; delay?: number }) {
   const box = useRef<HTMLSpanElement>(null);
@@ -36,6 +37,7 @@ export function RollingNumber({ value, delay = 0 }: { value: string; delay?: num
   }, []);
 
   const characters = [...value];
+  const word = !/\d/.test(value);
   return (
     <span ref={box}>
       {turning ? (
@@ -47,7 +49,7 @@ export function RollingNumber({ value, delay = 0 }: { value: string; delay?: num
               return (
                 <span
                   key={i}
-                  className={cx("roll", digit ? "roll-digit" : "roll-sign")}
+                  className={cx("roll", digit ? "roll-digit" : word ? "roll-letter" : "roll-sign")}
                   style={{ "--digit": digit ? character : 0, "--wait": `${delay + i * 90}ms`, "--turn": `${1500 + i * 220}ms` } as CSSProperties}
                   // the last one stops last: from then on it is plain text again
                   onAnimationEnd={i === characters.length - 1 ? () => setTurning(false) : undefined}

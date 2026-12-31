@@ -18,7 +18,7 @@ export function MediaGallery({ media }: { media: readonly LifeMedia[] }) {
 
   return (
     <>
-      <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4">
         {media.map((m, i) => {
           const picture = m.type === "photo" ? m.image : m.poster;
           return (
@@ -57,13 +57,15 @@ export function MediaGallery({ media }: { media: readonly LifeMedia[] }) {
           if (e.key === "ArrowRight") step(1);
           if (e.key === "ArrowLeft") step(-1);
         }}
-        className="m-auto w-[min(100%-1.5rem,68rem)] overflow-hidden rounded-3xl border border-white/15 bg-night p-0 text-white backdrop:bg-night/85 backdrop:backdrop-blur-sm"
+        className="m-auto w-[min(100%-1.5rem,84rem)] overflow-hidden rounded-3xl border border-white/15 bg-night p-0 text-white backdrop:bg-night/85 backdrop:backdrop-blur-sm"
       >
         {item && (
           <>
-            <div className="grid max-h-[78dvh] place-items-center bg-black">
+            <div className="grid max-h-[84dvh] place-items-center bg-black">
               {item.type === "photo" ? (
-                <Img name={item.image} alt={item.alt} className="max-h-[78dvh] w-auto max-w-full object-contain" />
+                // `priority`: a picture that loads later is taken for a small one, because its width depends on the file.
+                // `key`: the next picture must not stand in the place of the last one while it loads.
+                <Img key={item.image} name={item.image} alt={item.alt} priority className="h-[84dvh] w-full object-contain max-md:h-auto" />
               ) : item.youtube ? (
                 <iframe
                   src={`https://www.youtube-nocookie.com/embed/${item.youtube}?autoplay=1&rel=0`}
@@ -73,7 +75,7 @@ export function MediaGallery({ media }: { media: readonly LifeMedia[] }) {
                   className="aspect-video w-full"
                 />
               ) : (
-                <video src={item.file && asset(item.file)} controls autoPlay playsInline className="max-h-[78dvh] w-full" />
+                <video src={item.file && asset(item.file)} controls autoPlay playsInline className="max-h-[84dvh] w-full" />
               )}
             </div>
             <div className="flex items-center justify-between gap-4 p-4 pl-6">

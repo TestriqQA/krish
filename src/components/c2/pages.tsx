@@ -19,8 +19,9 @@ import { Img } from "@/components/shared/Img";
 import { QuoteForm } from "@/components/shared/Quote";
 import { CampaignOrbit } from "./CampaignOrbit";
 import { CorporateSite } from "./CorporateSite";
-import { LeadershipCarousel, TeamCards } from "./people";
-import { Cta, GoldPanel, Kicker, SectionHead } from "./sections";
+import { LeadershipCarousel, Portrait, TeamCards } from "./people";
+import { RollingNumber } from "./RollingNumber";
+import { ComingSoon, Cta, GoldPanel, Kicker, SectionHead } from "./sections";
 import { TeamLife } from "./stories";
 
 /* ------------------------------------------------------------------ Shared pieces */
@@ -35,7 +36,7 @@ type PageHeroProps = {
   /** Buttons under the introduction. */
   actions?: ReactNode;
   children?: ReactNode;
-  /** On phones and tablets, show the picture or animation right under the breadcrumb, above the heading. */
+  /** On phones and tablets, show the picture or animation right under the breadcrumb, above the heading. On wide screens it is as tall as the text. */
   mediaFirst?: boolean;
 };
 
@@ -53,7 +54,8 @@ export function PageHero({ parent, crumb, label, title, lead, actions, children,
       </div>
       <div className={cx("wrap relative grid items-end gap-x-12 gap-y-12 pb-16 pt-6 lg:grid-cols-12 lg:pb-24 lg:pt-10", mediaFirst && "max-lg:gap-y-10")}>
         {/* With mediaFirst, below lg this column dissolves into the grid, so the breadcrumb, the picture and the text can be reordered. */}
-        <div className={cx("lg:col-span-7", mediaFirst && "max-lg:contents")}>
+        {/* The text starts right under the header, also beside a taller picture. */}
+        <div className={cx("lg:col-span-7 lg:self-start", mediaFirst && "max-lg:contents")}>
           <nav aria-label="Breadcrumb" className="label rise text-white/60">
             <a href={pageHref()} className="hover:text-gold-400">
               Home
@@ -80,7 +82,7 @@ export function PageHero({ parent, crumb, label, title, lead, actions, children,
             {actions && <div className="rise rise-3 mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">{actions}</div>}
           </div>
         </div>
-        {children && <div className="rise rise-3 lg:col-span-5">{children}</div>}
+        {children && <div className={cx("rise rise-3 lg:col-span-5", mediaFirst && "lg:relative lg:self-stretch")}>{children}</div>}
       </div>
     </section>
   );
@@ -90,12 +92,14 @@ export function FactsBand({ facts }: { facts: readonly (readonly [string, string
   return (
     <GoldPanel aria-label="Key facts" className="py-12 lg:py-16">
       <dl className={cx("grid grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-8", facts.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4")}>
-        {facts.map(([value, label]) => (
+        {facts.map(([value, label], i) => (
           <div key={label} className="reveal flex flex-col-reverse justify-end">
             <dt className="label mt-3 leading-snug text-brand-950 max-sm:tracking-[0.01em]!">{label}</dt>
             <dd className="display flex h-[0.9em] items-end text-stat">
               {/* long words ("Statewide") are set smaller but share the numbers' baseline */}
-              <span className={value.length > 4 ? "text-[0.55em]" : undefined}>{value}</span>
+              <span className={value.length > 4 ? "text-[0.55em]" : undefined}>
+                <RollingNumber value={value} delay={i * 140} />
+              </span>
             </dd>
           </div>
         ))}
@@ -275,6 +279,15 @@ export function TeamPage() {
           </>
         }
         lead={teamPage.lead}
+        actions={
+          // explains the drawing beside it
+          <div className="border-l-2 border-gold-400 pl-5">
+            <p className="label text-white">How every campaign runs</p>
+            <p className="mt-2 max-w-[31rem] text-copy leading-relaxed text-white/70">
+              One team handles all four stages, so one partner is accountable for your campaign.
+            </p>
+          </div>
+        }
       >
         <CampaignOrbit />
       </PageHero>
@@ -282,6 +295,35 @@ export function TeamPage() {
       <FactsBand facts={teamPage.facts} />
 
       {/* leadership and team, once there are people in the CMS */}
+      {leadership.length + teamMembers.length === 0 && (
+        <section>
+          <div className="wrap py-20 lg:py-28">
+            <SectionHead
+              kicker="Leadership and team"
+              title={
+                <>
+                  Meet <span className="text-gold-400">our people</span>
+                </>
+              }
+            >
+              The leaders and the team who plan, install and look after every campaign.
+            </SectionHead>
+            <div className="mt-12 lg:mt-14">
+              <ComingSoon
+                title="Profiles coming soon"
+                text="We are preparing the photographs, names and roles of our leadership and team."
+                picture={
+                  <span aria-hidden="true" className="flex shrink-0 -space-x-6">
+                    {["a", "b", "c"].map((name) => (
+                      <Portrait key={name} person={{ name }} className="size-24 ring-4 ring-card sm:size-28" />
+                    ))}
+                  </span>
+                }
+              />
+            </div>
+          </div>
+        </section>
+      )}
       {leadership.length > 0 && (
         <section>
           <div className="wrap pb-8 pt-20 lg:pb-10 lg:pt-28">
@@ -465,7 +507,7 @@ export function ContactPage() {
             <h2 className="display reveal mt-5 text-h2 text-white">
               Good <span className="text-gold-400">to know</span>
             </h2>
-            <a href={pageHref("", "faq")} className={cx(goldLink, "mt-6")}>
+            <a href={pageHref("faq")} className={cx(goldLink, "mt-6")}>
               All questions <Icon name="arrow-right" size={15} stroke={2.2} />
             </a>
           </div>

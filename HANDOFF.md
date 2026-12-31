@@ -14,7 +14,7 @@ For a developer picking this project up on another computer. Written on 18 Decem
 - We are building a website for **Krish Outdoor Media**, the outdoor and transit advertising division of Krish Intratrade Pvt. Ltd. The user is the developer; Krish is their client.
 - **Done:** the homepage and the About, Team, Careers, Case studies and Contact pages, one page per case study and per part of "Life at Krish", and the Sanity CMS.
 - **Design:** the client approved Concept 2 (Momentum) of three on 18 December 2026. Since 30 December it is the website itself, at `/`; Concepts 1 and 3 were removed and are in the Git history up to commit `c7f25cb`. The client's feedback and its status are in section 2 of [PROJECT-NOTES.md](PROJECT-NOTES.md).
-- **Waiting for the client:** people, testimonials, employee stories, job openings, more events and case studies. Their parts of the website stay hidden until the CMS has them; with fewer than three case studies, a card says "Coming soon".
+- **Waiting for the client:** people, testimonials, employee stories, job openings, more events and case studies. Their parts of the website stay hidden until the CMS has them. Leadership and team, and the case studies, say "Coming soon" meanwhile; a case study appears once "Show on the website" is on in its CMS form.
 - **Not built yet:** enquiries in a Google Sheet, network and format pages, campaign gallery, news, analytics, privacy policy and terms.
 - **Online demo:** <https://krish.cinuteinfomedia.com/> still shows the version of 29 December 2026, with the three concepts. It no longer updates; the website moves to a new host.
 
@@ -81,6 +81,7 @@ For a developer picking this project up on another computer. Written on 18 Decem
 | Careers page                                    | `jobs`, `employeeStories` and `careersPage` in `src/content/site.ts`; page in `src/components/c2/CareersPage.tsx`; moving wall, openings and form in `careers.tsx`                                                  |
 | The order of the homepage                       | `src/app/page.tsx`; the sections are in `src/components/c2/sections.tsx`                                                                                                                                            |
 | The About, Team and Contact pages               | `src/components/c2/pages.tsx`                                                                                                                                                                                       |
+| The pages under "Media", and the FAQ page       | `src/components/c2/mediaPages.tsx`; the media catalogue in `CataloguePage.tsx`                                                                                                                                      |
 | The header                                      | `src/components/c2/Header.tsx`                                                                                                                                                                                      |
 | The quote form, including where it will send    | `src/components/shared/Quote.tsx`; sending in `src/lib/sendForm.ts` and `public/api/send.php`, see the README                                                                                                       |
 | The coverage map                                | `src/components/shared/MaharashtraMap.tsx`; towns are in `site.ts`                                                                                                                                                  |
@@ -91,7 +92,7 @@ For a developer picking this project up on another computer. Written on 18 Decem
 
 ## Things that will trip you up
 
-- **Links:** use plain `<a>` tags with `pageHref()` or `asset()` from `src/lib/site.ts`, not `next/link`. The static export's prefetch files return 404 on plain hosts.
+- **Links:** use plain `<a>` tags with `pageHref()` or `asset()` from `src/lib/site.ts`, not `next/link`. The static export's prefetch files return 404 on plain hosts. Addresses never have a `#`: for a link to a part of a page use `SectionLink`.
 - **Static export:** `output: "export"` is on, so server features such as API routes that read the request, redirects and image optimisation are not available. The forms are sent by a PHP file on the web server, `public/api/send.php`.
 - **The typeface is very wide.** Long words such as "COLLABORATION" push the page past the edge of a phone. Check at 360 px after changing a heading.
 - **Screen-reader-only text inside a sideways-scrolling box** widens the whole page unless the box is `position: relative`.

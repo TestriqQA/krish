@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
-import { heroSlides } from "@/content/site";
+import { heroSlides, targetHref } from "@/content/site";
 import { cx, pageHref } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
 import { Img } from "@/components/shared/Img";
@@ -164,12 +164,13 @@ export function HeroSlider() {
                   <Title className="display mt-4 text-hero text-white lg:text-h2">
                     {s.title[0]} <span className="block text-gold-400">{s.title[1]}</span>
                   </Title>
-                  <p className="mt-5 max-w-[33rem] text-copy leading-relaxed text-white/85 lg:max-w-[28rem]">{s.text}</p>
+                  {/* two lines on wide screens, for as many letters as the CMS allows */}
+                  <p className="mt-5 max-w-[34rem] text-balance text-copy leading-relaxed text-white/85">{s.text}</p>
                   <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
                     <QuoteButton className={primaryBtn}>
                       Get a quote <Icon name="arrow-right" size={17} stroke={2.2} />
                     </QuoteButton>
-                    <a href={pageHref("", s.button.hash)} className="label group inline-flex items-center gap-2.5 py-3 text-white">
+                    <a href={targetHref(s.button.target) ?? pageHref("media-network")} className="label group inline-flex items-center gap-2.5 py-3 text-white">
                       <span className="border-b-2 border-white/35 pb-1 transition-colors group-hover:border-gold-400">{s.button.label}</span>
                       <Icon name="arrow-down" size={16} stroke={2.2} className="text-gold-400" />
                     </a>
@@ -182,7 +183,8 @@ export function HeroSlider() {
       </div>
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 pb-7 lg:pb-9">
-        <div className="wrap flex items-end justify-between gap-6">
+        {/* the lower right corner belongs to the WhatsApp button */}
+        <div className="wrap flex items-end gap-6">
           <div className="hero-hold pointer-events-auto grid w-full max-w-60 grid-flow-col gap-2.5">
             {heroSlides.map((s, i) => {
               const on = i === active;

@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { aboutPage, careersPage, employeeStories, jobs, teamLife } from "@/content/site";
 import { cx } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
+import { SectionLink } from "@/components/shared/SectionLink";
 import { ApplySection, CareersProvider, CareersWall, Openings, Teams } from "./careers";
 import { LifeCover } from "./LifePage";
 import { goldLink, PageHero } from "./pages";
@@ -18,18 +19,18 @@ export function CareersPage() {
         mediaFirst
         title={
           <>
-            Grow <span className="text-gold-400">with Krish</span>
+            Grow <span className="text-gold-400 lg:block">with Krish</span>
           </>
         }
         lead={careersPage.lead}
         actions={
           <>
-            <a href={jobs.length > 0 ? "#openings" : "#apply"} className={primaryBtn}>
+            <SectionLink page="careers" section={jobs.length > 0 ? "openings" : "apply"} className={primaryBtn}>
               {jobs.length > 0 ? "See openings" : "Send your CV"} <Icon name="arrow-down" size={17} stroke={2.2} />
-            </a>
-            <a href={jobs.length > 0 ? "#apply" : "#teams"} className={goldLink}>
+            </SectionLink>
+            <SectionLink page="careers" section={jobs.length > 0 ? "apply" : "teams"} className={goldLink}>
               {jobs.length > 0 ? "Send your CV" : "See our teams"} <Icon name="arrow-right" size={16} stroke={2.2} />
-            </a>
+            </SectionLink>
           </>
         }
       >

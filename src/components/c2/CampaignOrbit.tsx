@@ -58,13 +58,6 @@ export function CampaignOrbit() {
           ))}
         </ol>
       </div>
-
-      <div className="mt-5 flex items-start gap-4">
-        <div>
-          <p className="label text-white">How every campaign runs</p>
-          <p className="mt-2.5 text-copy leading-relaxed text-white/70">One team handles all four stages, so one partner is accountable for your campaign.</p>
-        </div>
-      </div>
     </div>
   );
 }

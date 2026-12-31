@@ -6,6 +6,7 @@ import { bringIntoView, sendForm } from "@/lib/sendForm";
 import { cx } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
 import { Img } from "@/components/shared/Img";
+import { SectionLink } from "@/components/shared/SectionLink";
 import { SpamTrap } from "@/components/shared/SpamTrap";
 import { followPointer } from "./people";
 import { Kicker, primaryBtn, SectionHead } from "./sections";
@@ -44,8 +45,8 @@ const tall = <T,>(column: readonly T[]) => (column.length < 4 ? [...column, ...c
 /** Drifts on its own and pauses while the pointer is over it. */
 export function CareersWall() {
   return (
-    <div className="wall-box relative">
-      <div aria-hidden="true" className="wall grid h-[22rem] grid-cols-2 gap-3 overflow-hidden sm:h-[31rem] sm:gap-4">
+    <div className="wall-box lg:absolute lg:inset-0">
+      <div aria-hidden="true" className="wall grid h-[22rem] grid-cols-2 gap-3 overflow-hidden sm:h-[31rem] sm:gap-4 lg:h-full">
         {careersPage.wall.map(tall).map((column, i) => (
           <div key={i} className="wall-column self-start">
             {[...column, ...column].map((tile, j) => (
@@ -88,8 +89,9 @@ export function Teams() {
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-5">
           {teamPage.functions.map((f) => (
             <li key={f.title} className="reveal">
-              <a
-                href={jobs.length > 0 ? "#openings" : "#apply"}
+              <SectionLink
+                page="careers"
+                section={jobs.length > 0 ? "openings" : "apply"}
                 onClick={() => (jobs.length > 0 ? setTeam(f.title) : setRole(f.title))}
                 onPointerMove={followPointer}
                 className="person-card person-lift group flex h-full flex-col rounded-3xl p-6 sm:p-7"
@@ -103,12 +105,13 @@ export function Teams() {
                   {jobs.length > 0 ? "See openings" : "Send your CV"}
                   <Icon name="arrow-right" size={16} stroke={2.2} className="transition-transform duration-300 group-hover:translate-x-1" />
                 </span>
-              </a>
+              </SectionLink>
             </li>
           ))}
           <li className="reveal">
-            <a
-              href="#apply"
+            <SectionLink
+              page="careers"
+              section="apply"
               onClick={() => setRole(ANY_ROLE)}
               className="group flex h-full flex-col rounded-3xl bg-gold-400 p-6 text-brand-950 transition-transform duration-500 ease-out-expo hover:-translate-y-2 motion-reduce:translate-none sm:p-7"
             >
@@ -118,7 +121,7 @@ export function Teams() {
                 Apply for any role
                 <Icon name="arrow-right" size={16} stroke={2.2} className="transition-transform duration-300 group-hover:translate-x-1" />
               </span>
-            </a>
+            </SectionLink>
           </li>
         </ul>
       </div>
@@ -144,9 +147,9 @@ export function Openings() {
             </h2>
             <p className="mt-3 text-copy text-white/70">You can still send us your CV and tell us what you would like to do.</p>
           </div>
-          <a href="#apply" onClick={() => setRole(ANY_ROLE)} className={cx(primaryBtn, "shrink-0")}>
+          <SectionLink page="careers" section="apply" onClick={() => setRole(ANY_ROLE)} className={cx(primaryBtn, "shrink-0")}>
             Send your CV <Icon name="arrow-down" size={17} stroke={2.2} />
-          </a>
+          </SectionLink>
         </div>
       </section>
     );
@@ -226,13 +229,14 @@ export function Openings() {
                       )}
                       <p className="mt-2 text-copy text-white/70">{[job.experience, job.type].filter(Boolean).join(" · ")}</p>
                     </div>
-                    <a
-                      href="#apply"
+                    <SectionLink
+                      page="careers"
+                      section="apply"
                       onClick={() => setRole(job.title)}
                       className="label inline-flex items-center gap-2.5 self-center justify-self-start rounded-full bg-gold-400 px-6 py-4 text-brand-950 transition-colors hover:bg-gold-300"
                     >
                       Apply <Icon name="arrow-right" size={16} stroke={2.2} />
-                    </a>
+                    </SectionLink>
                   </div>
                 </details>
               </li>
@@ -245,9 +249,14 @@ export function Openings() {
             <p className="text-title-s font-semibold text-white">No openings here right now</p>
             <p className="mt-2 text-white/70">
               Try another team or location, or{" "}
-              <a href="#apply" onClick={() => setRole(ANY_ROLE)} className="font-semibold text-gold-400 underline underline-offset-4">
+              <SectionLink
+                page="careers"
+                section="apply"
+                onClick={() => setRole(ANY_ROLE)}
+                className="font-semibold text-gold-400 underline underline-offset-4"
+              >
                 send us your CV
-              </a>{" "}
+              </SectionLink>{" "}
               anyway.
             </p>
           </div>

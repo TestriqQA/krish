@@ -27,7 +27,7 @@ export default function NotFound() {
               <a href={pageHref()} className={primaryBtn}>
                 Go to the homepage <Icon name="arrow-right" size={16} stroke={2.2} />
               </a>
-              <a href={pageHref("", "formats")} className={goldLink}>
+              <a href={pageHref("media-catalogue")} className={goldLink}>
                 See media formats <Icon name="arrow-right" size={16} stroke={2.2} />
               </a>
               <a href={pageHref("contact")} className={goldLink}>

@@ -5,7 +5,7 @@ import { Img } from "@/components/shared/Img";
 import { QuoteButton } from "@/components/shared/Quote";
 import { FactsBand, PageHero } from "./pages";
 import { Cta, primaryBtn, SectionHead } from "./sections";
-import { CaseGrid, caseHref } from "./stories";
+import { CaseGrid, caseHref, CasesSoon } from "./stories";
 
 /* ------------------------------------------------------------------ Case studies: list */
 
@@ -17,15 +17,13 @@ export function CaseStudiesPage() {
         label="Case studies"
         title={
           <>
-            Work that&rsquo;s <span className="text-gold-400">already up</span>
+            Work <span className="text-gold-400">on the ground</span>
           </>
         }
         lead="Campaigns and installations across Maharashtra's transit networks: what we put in place, where it went, and what came of it."
       />
       <section>
-        <div className="wrap pb-20 lg:pb-28">
-          <CaseGrid />
-        </div>
+        <div className="wrap pb-20 lg:pb-28">{cases.length > 0 ? <CaseGrid /> : <CasesSoon />}</div>
       </section>
       <Cta />
     </>

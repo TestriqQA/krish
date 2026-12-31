@@ -5,6 +5,7 @@ import { Icon } from "@/components/shared/Icon";
 import { Logo } from "@/components/shared/Img";
 import { MaharashtraMap } from "@/components/shared/MaharashtraMap";
 import { QuoteButton } from "@/components/shared/Quote";
+import { SectionLink } from "@/components/shared/SectionLink";
 import { Board } from "./Board";
 import { CorporateSite } from "./CorporateSite";
 import { RollingNumber } from "./RollingNumber";
@@ -44,6 +45,24 @@ export function GoldPanel({ className, children, ...rest }: ComponentProps<"sect
 }
 
 export const primaryBtn = "label rounded-full inline-flex items-center gap-3 bg-gold-400 px-7 py-[1.15rem] text-brand-950 transition-colors hover:bg-gold-300";
+
+/** Stands in for content that Krish is still preparing. It goes away by itself with the first entry in the CMS. */
+export function ComingSoon({ picture, title, text, children }: { picture?: ReactNode; title: string; text: string; children?: ReactNode }) {
+  return (
+    <div className="reveal flex flex-col items-start gap-x-12 gap-y-8 rounded-3xl border border-dashed border-white/25 bg-card p-7 sm:p-10 lg:flex-row lg:items-center lg:p-12">
+      {picture ?? (
+        <span className="grid size-20 shrink-0 place-items-center rounded-full border border-gold-400/70 text-gold-400">
+          <Icon name="clock" size={34} stroke={1.5} />
+        </span>
+      )}
+      <div className="flex-1">
+        <p className="display text-h3 text-white">{title}</p>
+        <p className="mt-3 max-w-[54ch] text-copy leading-relaxed text-white/80">{text}</p>
+      </div>
+      {children && <div className="flex shrink-0 flex-wrap items-center gap-x-7 gap-y-4">{children}</div>}
+    </div>
+  );
+}
 
 /* ------------------------------------------------------------------ Availability board */
 
@@ -135,20 +154,25 @@ export function Journey() {
 
 /* ------------------------------------------------------------------ Coverage */
 
-export function Coverage() {
+/** With `own` it is the content of its own page, right under the page's heading. The same goes for Faq below. */
+export function Coverage({ own = false }: { own?: boolean }) {
   return (
-    <section id="coverage" className="relative overflow-hidden border-t border-white/10">
+    <section id="coverage" className={cx("relative overflow-hidden", !own && "border-t border-white/10")}>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute right-[-10%] top-1/2 size-[52rem] -translate-y-1/2 rounded-full bg-brand-600/25 blur-[130px]"
       />
-      <div className="wrap relative grid items-center gap-x-14 gap-y-12 py-20 lg:grid-cols-12 lg:py-28">
+      <div className={cx("wrap relative grid items-center gap-x-14 gap-y-12 pb-20 lg:grid-cols-12 lg:pb-28", !own && "pt-20 lg:pt-28")}>
         <div className="lg:col-span-5">
-          <Kicker>Coverage</Kicker>
-          <h2 className="display reveal mt-5 text-h2 text-white">
-            From major cities <span className="text-gold-400">to regional markets</span>
-          </h2>
-          <ul className="mt-9 border-b border-white/12">
+          {!own && (
+            <>
+              <Kicker>Coverage</Kicker>
+              <h2 className="display reveal mt-5 text-h2 text-white">
+                From major cities <span className="text-gold-400">to regional markets</span>
+              </h2>
+            </>
+          )}
+          <ul className={cx("border-b border-white/12", !own && "mt-9")}>
             {coverage.map((c) => (
               <li key={c.network} className="grid grid-cols-[9rem_1fr] gap-x-4 border-t border-white/12 py-4 text-copy sm:grid-cols-[11rem_1fr]">
                 <span className="font-semibold text-white">{networkById(c.network).name}</span>
@@ -158,7 +182,7 @@ export function Coverage() {
           </ul>
           <p className="mt-5 text-note text-white/60">Illustrative map. Hover or tap a city to see the networks available there.</p>
         </div>
-        <div className="reveal-fade lg:col-span-7">
+        <div className={cx("reveal-fade lg:col-span-7", own && "max-lg:order-first")}>
           <MaharashtraMap tone="dark" id="c2-map" />
         </div>
       </div>
@@ -308,18 +332,20 @@ export function About() {
 
 /* ------------------------------------------------------------------ FAQ */
 
-export function Faq() {
+export function Faq({ own = false }: { own?: boolean }) {
   return (
-    <section id="faq" className="border-t border-white/10 bg-panel">
-      <div className="wrap grid gap-x-16 gap-y-10 py-20 lg:grid-cols-12 lg:py-28">
+    <section id="faq" className={cx(!own && "border-t border-white/10 bg-panel")}>
+      <div className={cx("wrap grid gap-x-16 gap-y-10 pb-20 lg:grid-cols-12 lg:pb-28", !own && "pt-20 lg:pt-28")}>
         <div className="lg:col-span-4">
-          <Kicker>Before you book</Kicker>
-          <h2 className="display reveal mt-5 text-h2 text-white">
-            Asked <span className="text-gold-400">often</span>
-          </h2>
-          <p className="mt-6 text-copy leading-relaxed text-white/65">
-            Need something that isn&rsquo;t covered here? Our sales team is one call or message away.
-          </p>
+          {!own && (
+            <>
+              <Kicker>Before you book</Kicker>
+              <h2 className="display reveal mb-6 mt-5 text-h2 text-white">
+                Asked <span className="text-gold-400">often</span>
+              </h2>
+            </>
+          )}
+          <p className="text-copy leading-relaxed text-white/65">Need something that isn&rsquo;t covered here? Our sales team is one call or message away.</p>
           <div className="mt-6 space-y-3 text-copy font-semibold text-white">
             <a href={company.phoneHref} className="flex items-center gap-3 hover:text-gold-400">
               <Icon name="phone" size={17} className="text-gold-400" /> {company.phoneDisplay}
@@ -433,7 +459,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-copy">
               {networks.map((n) => (
                 <li key={n.id}>
-                  <a href={pageHref("", "network")} className="transition-colors hover:text-brand-600 hover:underline">
+                  <a href={pageHref("media-catalogue", n.id)} className="transition-colors hover:text-brand-600 hover:underline">
                     {n.name}
                   </a>
                 </li>
@@ -448,17 +474,23 @@ export function Footer() {
                 ["About KIPL", pageHref("about")],
                 ["Our team", pageHref("team")],
                 ["Careers", pageHref("careers")],
-                ["Business divisions", pageHref("about", "divisions")],
-                ["What's available", pageHref("", "formats")],
-                ["Coverage", pageHref("", "coverage")],
+                ["Business divisions", null],
+                ["What's available", pageHref("media-catalogue")],
+                ["Coverage", pageHref("coverage-map")],
                 ["Case studies", pageHref("case-studies")],
-                ["FAQ", pageHref("", "faq")],
+                ["FAQ", pageHref("faq")],
                 ["Contact us", pageHref("contact")],
               ].map(([label, href]) => (
                 <li key={label}>
-                  <a href={href} className="transition-colors hover:text-brand-600 hover:underline">
-                    {label}
-                  </a>
+                  {href ? (
+                    <a href={href} className="transition-colors hover:text-brand-600 hover:underline">
+                      {label}
+                    </a>
+                  ) : (
+                    <SectionLink page="about" section="divisions" className="transition-colors hover:text-brand-600 hover:underline">
+                      {label}
+                    </SectionLink>
+                  )}
                 </li>
               ))}
             </ul>

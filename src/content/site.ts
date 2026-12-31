@@ -8,7 +8,7 @@
  * This is the text the website starts with. Whatever the client's team publishes in the CMS replaces it: see
  * `cms.ts` next to this file. To change something on the website, change it in the CMS, not here.
  */
-import type { SubPage } from "@/lib/site";
+import { pageHref, type SubPage } from "@/lib/site";
 import type { IconChoice } from "@/components/shared/Icon";
 import * as cms from "./cms";
 import type { ImageName } from "./media";
@@ -54,12 +54,21 @@ export const whatsappLink = (text = "Hello Krish Outdoor Media, I would like to 
 
 /* ------------------------------------------------------------------ Navigation */
 
-export type NavItem = { label: string; page?: SubPage; hash?: string };
+export type NavLink = { label: string; page?: SubPage };
+export type NavItem = NavLink | { label: string; items: readonly NavLink[] };
 
-/** The menu, in order. An entry with `hash` jumps to a section of the homepage. */
+/** The menu, in order. An entry with `items` opens a list. */
 export const navItems: readonly NavItem[] = [
-  { label: "Media network", hash: "network" },
-  { label: "Formats", hash: "formats" },
+  { label: "Home" },
+  {
+    label: "Media",
+    items: [
+      { label: "Media network", page: "media-network" },
+      { label: "Media catalogue", page: "media-catalogue" },
+      { label: "Placement guide", page: "placement-guide" },
+      { label: "Coverage map", page: "coverage-map" },
+    ],
+  },
   { label: "Case studies", page: "case-studies" },
   { label: "About", page: "about" },
   { label: "Team", page: "team" },
@@ -87,7 +96,8 @@ export type HeroSlide = {
   video?: string;
   /** Which part of the picture to keep when it is cropped (CSS object-position). */
   focus: string;
-  button: { label: string; hash: string };
+  /** `target` is a value of "Where the button leads" in the CMS, see targetHref. */
+  button: { label: string; target: string };
 };
 
 export const heroSlides: readonly HeroSlide[] = cms.heroSlides ?? [
@@ -100,7 +110,7 @@ export const heroSlides: readonly HeroSlide[] = cms.heroSlides ?? [
     image: "msrtc-parel-depot",
     imageAlt: "MSRTC buses at the Parel depot in Mumbai, with Krish boards along the building",
     focus: "42% 60%",
-    button: { label: "See MSRTC formats", hash: "formats-msrtc" },
+    button: { label: "See MSRTC formats", target: "formats-msrtc" },
   },
   {
     id: "rail",
@@ -111,7 +121,7 @@ export const heroSlides: readonly HeroSlide[] = cms.heroSlides ?? [
     image: "csmt-train",
     imageAlt: "A local train at Mumbai CSMT",
     focus: "60% 45%",
-    button: { label: "See railway formats", hash: "formats-railway" },
+    button: { label: "See railway formats", target: "formats-railway" },
   },
   {
     id: "metro",
@@ -122,7 +132,7 @@ export const heroSlides: readonly HeroSlide[] = cms.heroSlides ?? [
     image: "nagpur-metro-platform",
     imageAlt: "An illuminated advertising board on a Nagpur Metro platform",
     focus: "55% 50%",
-    button: { label: "See metro formats", hash: "formats-nagpur-metro" },
+    button: { label: "See metro formats", target: "formats-nagpur-metro" },
   },
 ];
 
@@ -272,6 +282,41 @@ export const networks: readonly Network[] =
   ] as const);
 
 export const networkById = (id: NetworkId) => networks.find((n) => n.id === id)!;
+
+/** Both railways together have a page of their own in the media catalogue: /media-catalogue/railway/ */
+export const RAILWAY = "railway";
+/** The networks on one page of the media catalogue. */
+export const networksFor = (entry: string) => networks.filter((n) => n.id === entry || (entry === RAILWAY && n.mode === "Train"));
+/** The last part of the addresses under /media-catalogue/ */
+export const catalogueEntries = [...networks.map((n) => n.id), RAILWAY].filter((entry) => networksFor(entry).length > 0);
+
+/** The texts for one page of the catalogue: a network, both railways, or everything. */
+export function catalogueText(entry: string) {
+  const [network] = networksFor(entry);
+  const all = "Sizes, quantities and minimum booking for every format";
+  if (!network) return { name: "Media", title: "Media catalogue", lead: `${all}.` };
+  const name = entry === RAILWAY ? "Railway" : network.name;
+  const names = networksFor(entry).map((n) => n.name);
+  return { name, title: `${name} advertising formats`, lead: entry === RAILWAY ? `${all} on ${names.join(" and ")}.` : network.blurb };
+}
+
+const TARGET_PAGES: Record<string, SubPage> = {
+  network: "media-network",
+  formats: "media-catalogue",
+  placements: "placement-guide",
+  coverage: "coverage-map",
+  faq: "faq",
+  "case-studies": "case-studies",
+};
+/**
+ * The page behind a short name: the values of "Where the button leads" in the CMS, such as "placements" or "formats-msrtc".
+ * These were also the addresses with a # on the homepage until 31 December 2026.
+ */
+export function targetHref(target: string) {
+  const [, entry] = /^formats-(.+)$/.exec(target) ?? [];
+  if (entry) return pageHref("media-catalogue", catalogueEntries.includes(entry) ? entry : "");
+  return Object.hasOwn(TARGET_PAGES, target) ? pageHref(TARGET_PAGES[target]) : undefined;
+}
 
 /* ------------------------------------------------------------------ Formats */
 
@@ -1078,7 +1123,8 @@ export type Testimonial = { quote: string; name: string; role: string; company: 
 export const testimonials: readonly Testimonial[] = cms.testimonials ?? [];
 
 /* ------------------------------------------------------------------ Case studies
-   Only campaigns and installations that really happened. */
+   Only campaigns and installations that really happened. They come from the CMS, where "Show on the website" must be
+   on. Without any, the homepage and the case studies page say "Coming soon". */
 
 export type CaseStudy = {
   slug: string;
@@ -1105,103 +1151,7 @@ export type CaseStudy = {
   focus?: string;
 };
 
-export const cases: readonly CaseStudy[] = cms.cases ?? [
-  {
-    slug: "msrtc-bus-stands",
-    title: `Boards at ${msrtcReach.stands} bus stands`,
-    network: "msrtc",
-    kind: "Network installation",
-    summary: `Krish advertising boards installed at MSRTC bus stands in ${msrtcReach.districts} districts of Maharashtra.`,
-    image: "msrtc-kolhapur-cbs",
-    imageAlt: "Krish advertising boards across the bus shelter at Kolhapur central bus stand",
-    facts: [
-      [msrtcReach.stands, "MSRTC bus stands"],
-      [msrtcReach.districts, "Districts covered"],
-      ["4", "Kinds of placement"],
-    ],
-    intro: `From Mumbai Central to Chandrapur, Krish boards stand where Maharashtra waits for its bus. This is the largest part of our network: ${msrtcReach.stands} bus stands, in cities, district headquarters and smaller towns.`,
-    brief: [
-      ["Network", "Maharashtra State Road Transport Corporation (MSRTC)"],
-      ["Where", `${msrtcReach.stands} bus stands in ${msrtcReach.districts} districts`],
-      ["Media", "Framed advertising boards"],
-      ["Placements", "Entrances, platforms, pillars and waiting areas"],
-      ["Our part", "Printing, mounting, monitoring and maintenance"],
-    ],
-    story: [
-      {
-        title: "The task",
-        text: [
-          "Put advertising boards in place at MSRTC bus stands across Maharashtra, from big-city depots to district towns.",
-          "No two bus stands are alike. Some have long shelters with many platforms, others a single building with one waiting hall, so one standard position would not work everywhere.",
-        ],
-      },
-      {
-        title: "The idea",
-        text: [
-          "Follow the passenger. People enter through the gate, look for their platform, and then wait. A board at each of these points meets them more than once in a single visit.",
-        ],
-      },
-      {
-        title: "The work",
-        text: [
-          "Framed boards went up at entrances, over platforms, on pillars and in waiting areas. Each position was chosen to suit the building.",
-          "The finished boards were photographed on site, bus stand by bus stand. The pictures on this page come from those records.",
-        ],
-      },
-      {
-        title: "The result",
-        text: [
-          `Boards now stand at ${msrtcReach.stands} bus stands in ${msrtcReach.districts} districts, ready to carry advertisers' campaigns.`,
-          "A brand can book one town, one region or the whole state, and deal with a single partner for all of it.",
-        ],
-      },
-    ],
-    media: [
-      {
-        title: "Entrances",
-        detail: "Seen on the way in",
-        text: "Large boards over the gate or across the front of the building, in view of passengers and of the road outside.",
-        image: "msrtc-mumbai-central",
-        imageAlt: "A Krish advertising board across the front of Mumbai Central bus stand",
-      },
-      {
-        title: "Platforms",
-        detail: "Seen while boarding",
-        text: "Boards above the platforms, close to the destination signs that every passenger looks for.",
-        image: "msrtc-nagpur-ganeshpeth",
-        imageAlt: "A Krish advertising board over the platform at Nagpur's Ganeshpeth bus stand",
-      },
-      {
-        title: "Pillars",
-        detail: "Seen at eye level",
-        text: "Upright boards on the pillars, right beside the people who are standing and waiting.",
-        image: "msrtc-mumbai-central-standee",
-        imageAlt: "A Krish pillar board beside waiting passengers at Mumbai Central bus stand",
-      },
-      {
-        title: "Waiting areas",
-        detail: "Seen for longest",
-        text: "Boards above the seating, where passengers have the time to read a complete message.",
-        image: "msrtc-kolhapur-waiting",
-        imageAlt: "A Krish advertising board above the passenger seating at Kolhapur central bus stand",
-      },
-    ],
-    steps: {
-      title: "How your campaign goes up",
-      items: [
-        { when: "Step 1", title: "Choose the places", text: "Tell us the towns and districts you want. We recommend bus stands and positions." },
-        { when: "Step 2", title: "Approve the artwork", text: "We check the artwork and arrange the transport authority's approval." },
-        { when: "Step 3", title: "Print and mount", text: "Our team prints the artwork and mounts it at every bus stand in the plan." },
-        { when: "Step 4", title: "Look after it", text: "We monitor and maintain the display until the last day of the campaign." },
-      ],
-    },
-    tips: [
-      { title: "Start with one region", text: "A group of neighbouring districts makes a brand feel present everywhere in that area." },
-      { title: "Keep the message short", text: "A name, one promise and one way to get in touch can be read by someone who is walking past." },
-      { title: "Use the local language", text: "Marathi artwork reaches the widest audience at bus stands outside the big cities." },
-    ],
-  },
-];
+export const cases: readonly CaseStudy[] = cms.cases ?? [];
 
 /* ------------------------------------------------------------------ Careers page
    Openings and employee stories come from the CMS only. */

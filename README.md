@@ -106,7 +106,7 @@ The `docs/` folder is not part of the website: nothing in it is published by the
 
 ## What is still missing
 
-The website shows nothing invented (since 31 December 2026). A part without real content is left out and appears by itself once the CMS has an entry for it: leadership and team, testimonials, employee stories, job openings, sections of Life at Krish, social media icons, the link to the corporate website. Levels, benefits and hiring steps appear when "confirmed" is switched on for the Careers page.
+The website shows nothing invented (since 31 December 2026). Leadership and team, and the case studies, say "Coming soon" until the CMS has them (a case study also needs "Show on the website" switched on). Every other part without real content is left out and appears by itself once the CMS has an entry for it: testimonials, employee stories, job openings, sections of Life at Krish, social media icons, the link to the corporate website. Levels, benefits and hiring steps appear when "confirmed" is switched on for the Careers page.
 
 - **MSRTC images are real**: photos of Krish boards installed at bus stands, from the client's "Fabric Installation" Drive folder (`npm run photos`, list in `scripts/build-photos.mjs`). The boards still carry Krish's own "advertise here" artwork; swap in photos with brand campaigns when they exist.
 - **Other networks' images** (railway, N.M.M.T., Nagpur Metro) are still crops from the client's deck and rate card ("representative visuals"). Replace the files in `public/images/` with real photography, keeping the same file names.

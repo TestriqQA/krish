@@ -4,7 +4,7 @@ import { Icon } from "@/components/shared/Icon";
 import { Img } from "@/components/shared/Img";
 import { LifeCover } from "./LifePage";
 import { Portrait } from "./people";
-import { SectionHead } from "./sections";
+import { ComingSoon, primaryBtn, SectionHead } from "./sections";
 
 /* ------------------------------------------------------------------ Case studies */
 
@@ -85,6 +85,17 @@ export function CaseGrid({ short = false }: { short?: boolean }) {
   );
 }
 
+/** Until the first case study is ready. */
+export function CasesSoon() {
+  return (
+    <ComingSoon title="Coming soon" text="We are preparing stories from our media network, with photographs and details from the ground.">
+      <a href={pageHref("media-network")} className={primaryBtn}>
+        See our network <Icon name="arrow-right" size={17} stroke={2.2} />
+      </a>
+    </ComingSoon>
+  );
+}
+
 export function CaseStudies() {
   return (
     <section id="case-studies" className="border-t border-white/10">
@@ -93,15 +104,13 @@ export function CaseStudies() {
           kicker="Case studies"
           title={
             <>
-              Work that&rsquo;s <span className="text-gold-400">already up</span>
+              Work <span className="text-gold-400">on the ground</span>
             </>
           }
         >
           What we put in place, where it went, and what came of it.
         </SectionHead>
-        <div className="mt-12 lg:mt-14">
-          <CaseGrid short />
-        </div>
+        <div className="mt-12 lg:mt-14">{cases.length > 0 ? <CaseGrid short /> : <CasesSoon />}</div>
         {cases.length > 1 && (
           <a href={pageHref("case-studies")} className="label mt-8 inline-flex items-center gap-2.5 text-gold-400 transition-colors hover:text-gold-300">
             All case studies <Icon name="arrow-right" size={16} stroke={2.2} />

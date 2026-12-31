@@ -15,9 +15,9 @@ export const heroSlide = defineType({
     orderRankField({ type: "heroSlide" }),
     line("tab", "Short name", { required: true, max: 12, description: 'One word under the banner, for example "Rail".' }),
     line("label", "Small line above the heading", { max: 50 }),
-    line("titlePlain", "Heading, white part", { required: true, max: 24 }),
-    line("titleGold", "Heading, gold part", { required: true, max: 24 }),
-    paragraph("text", "Text", { required: true, max: 170 }),
+    line("titlePlain", "Heading, white part", { required: true, max: 16, description: "The first line of the heading." }),
+    line("titleGold", "Heading, gold part", { required: true, max: 16, description: "The second line of the heading." }),
+    paragraph("text", "Text", { required: true, max: 130, description: "Two lines in the banner." }),
     picture("image", "Picture", { required: true, description: "Landscape, at least 1920 × 1080 px, without text on it." }),
     picture("imagePhone", "Picture for phones", { description: "Upright, 1080 × 1350 px. Leave empty to use the picture above." }),
     videoFile("video", "Video", {
@@ -202,6 +202,14 @@ export const caseStudy = defineType({
   ],
   fields: [
     orderRankField({ type: "caseStudy" }),
+    defineField({
+      name: "ready",
+      title: "Show on the website",
+      type: "boolean",
+      initialValue: true,
+      group: "card",
+      description: 'Switch this off while details are missing. Without any case study the website says "Coming soon".',
+    }),
     line("title", "Title", { required: true, max: 50, group: "card" }),
     slug("title", "card"),
     networkReference("card"),

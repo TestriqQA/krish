@@ -123,6 +123,7 @@ type Snapshot = {
   caseStudy?: {
     slug: string;
     title: string;
+    ready?: boolean;
     network: string;
     kind: string;
     summary: string;
@@ -248,7 +249,7 @@ export const heroSlides = filled(data.heroSlide, (s): HeroSlide => ({
   imagePhone: s.imagePhone?.image,
   video: s.video,
   focus: s.image.focus ?? "50% 50%",
-  button: { label: s.buttonLabel, hash: s.buttonTarget },
+  button: { label: s.buttonLabel, target: s.buttonTarget },
 }));
 
 /* A network's page address is its ID everywhere on the website. The CMS form shows only what the pages
@@ -317,7 +318,8 @@ export const cities = filled(data.town, (x): City => ({
   label: x.label,
 }));
 
-export const cases = filled(data.caseStudy, (s): CaseStudy => ({
+const readyCases = data.caseStudy?.filter((s) => s.ready);
+export const cases = filled(readyCases, (s): CaseStudy => ({
   slug: s.slug,
   title: s.title,
   network: s.network as NetworkId,

@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import type { CSSProperties } from "react";
 import { Anek_Latin } from "next/font/google";
-import { MobileActionBar, SkipLink } from "@/components/shared/Chrome";
+import { MobileActionBar, WhatsAppButton } from "@/components/shared/Chrome";
 import { QuoteProvider } from "@/components/shared/Quote";
+import { CleanAddress, SkipLink } from "@/components/shared/SectionLink";
 import { brandFiles } from "@/content/cms";
 import { pictureOf } from "@/content/media";
 import { themeColour, themeCss } from "@/content/theme";
@@ -34,8 +35,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {/* The colours and sizes chosen in the CMS. Being later in the page, they win over globals.css. */}
           {themeCss && <style dangerouslySetInnerHTML={{ __html: themeCss }} />}
           <QuoteProvider>
+            <CleanAddress />
             <SkipLink />
             {children}
+            <WhatsAppButton />
             <MobileActionBar />
           </QuoteProvider>
         </div>

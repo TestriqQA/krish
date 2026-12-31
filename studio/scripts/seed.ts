@@ -156,7 +156,7 @@ async function collect() {
         text: s.text,
         image: await picture(s.image, s.imageAlt, s.focus),
         buttonLabel: s.button.label,
-        buttonTarget: s.button.hash,
+        buttonTarget: s.button.target,
       })),
     ),
   );

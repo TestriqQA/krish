@@ -8,13 +8,24 @@ export const asset = (path: string) => (path.startsWith("https://") ? path : `${
 export const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(" ");
 
 /** The pages in the menu. Case studies and "Life at Krish" also have a page for each entry (see stories.tsx). */
-export type SubPage = "about" | "team" | "contact" | "careers" | "case-studies";
-export const subPages: readonly SubPage[] = ["about", "team", "contact", "careers", "case-studies"];
+export const subPages = [
+  "media-network",
+  "media-catalogue",
+  "placement-guide",
+  "coverage-map",
+  "case-studies",
+  "about",
+  "team",
+  "careers",
+  "contact",
+  "faq",
+] as const;
+export type SubPage = (typeof subPages)[number];
 
 /**
- * Link to a page of the website.
- *   pageHref()                → /
- *   pageHref("about")         → /about/
- *   pageHref("", "formats")   → /#formats   (a plain jump when already on that page)
+ * Link to a page of the website. Addresses never have a # in them: for a link to a part of a page there is SectionLink.
+ *   pageHref()                             → /
+ *   pageHref("about")                      → /about/
+ *   pageHref("media-catalogue", "msrtc")   → /media-catalogue/msrtc/
  */
-export const pageHref = (page: SubPage | "" = "", hash = "") => asset(`/${page ? `${page}/` : ""}${hash ? `#${hash}` : ""}`);
+export const pageHref = (page: SubPage | "" = "", entry = "") => asset(`/${page && `${page}/`}${entry && `${entry}/`}`);

@@ -38,9 +38,9 @@ The client's management approved **Concept 2 (Momentum)** as the base design and
 | Horizontal instead of vertical navigation bar                              | To clarify. The main menu is already horizontal from 1024 px. They may mean the phone menu, or the old network panels with vertical names, which the new visual replaces                                                                                                  |
 | Link to the Krish Intratrade corporate website under "Built on experience" | Built on the homepage and the About page, hidden until the address is in the CMS (Company details). `krishintratrade.com` did not resolve on 18 December                                                                                                                  |
 | Employee engagement and team activities                                    | Section built on the Team page; it shows the sections that have an event in the CMS                                                                                                                                                                                       |
-| Team photos, designations and profiles                                     | Leadership carousel and team cards built on the Team page, hidden until the CMS has people                                                                                                                                                                                |
+| Team photos, designations and profiles                                     | Leadership carousel and team cards built on the Team page. Until the CMS has people, it says "Profiles coming soon"                                                                                                                                                       |
 | Client testimonials                                                        | Section built on the homepage, hidden until the CMS has testimonials                                                                                                                                                                                                      |
-| Case studies                                                               | Homepage section, list page and story page built. One story (MSRTC bus stands); its numbers and wording are still to be confirmed by the client. A "Coming soon" card stands beside it until there are three stories                                                      |
+| Case studies                                                               | Homepage section, list page and story page built. They say "Coming soon" until a case study in the CMS has "Show on the website" switched on. The one about MSRTC bus stands is off until its details are confirmed                                                       |
 | Careers page                                                               | Built in full: teams, openings with filters, culture, growth, benefits, hiring steps, application form and questions. Openings and staff stories appear once the CMS has them; levels, benefits and hiring steps once they are confirmed there. The form is not connected |
 
 ### Client feedback, 21 December 2026 (after the Google Meet)
@@ -58,6 +58,18 @@ The client's management approved **Concept 2 (Momentum)** as the base design and
 | List of content we need                                                                  | Email drafted for the team to send                                                                             |
 
 **Asked for by the client on 31 December 2026:** the heading "Five networks. One partner." is now "Multiple networks. One partner.", and the numbers in the gold band of the homepage roll like a counter each time they come into view (`src/components/c2/RollingNumber.tsx`).
+
+**A second list on 31 December 2026, all built:**
+
+- Main menu: Home, then "Media" with a list (media network, media catalogue, placement guide, coverage map), each with a page of its own; "Formats" is gone. The entries are `navItems` in `src/content/site.ts`.
+- Placement guide: a drawing of its own for MSRTC, the railways, N.M.M.T. and Nagpur Metro (`GUIDES` in `src/components/shared/PlacementScenes.tsx`). A new network needs a new drawing there.
+- Case studies: only "Coming soon" for now, see above.
+- Team: "Profiles coming soon" until the client sends names, roles and photographs. Event photographs open in full size.
+- Careers and Team: the text starts right under the header, without an empty space above it.
+- The gold bands of the About and Team pages roll their numbers like the homepage; the letters of a word such as "Statewide" rise into place.
+- WhatsApp button in the lower right corner of every page, from tablets upwards (`WhatsAppButton` in `src/components/shared/Chrome.tsx`). Phones have WhatsApp in the bar at the bottom.
+- Names in the main menu grow a little under the pointer.
+- Homepage banner: every slide has a heading of two lines and a text of two lines on wide screens. The CMS form warns above 16 letters for each half of the heading and 130 for the text.
 
 **Samples removed (31 December 2026):** with the website online at its own domain, every invented person, testimonial, staff story, job, case study and AI-generated picture was taken out. Parts without real content are left out of the pages and come back by themselves once the CMS has an entry. The old samples are in the Git history before this date.
 
@@ -184,7 +196,9 @@ The site lists 12 formats as available. Six more are marked "Coming soon", all M
 - People, testimonials, employee stories, jobs and sections of Life at Krish appear only while the CMS has an entry for them. The export needs at least one page under /life/, so without any event `generateStaticParams` returns one entry that becomes a 404 page.
 - To see drafts on your own computer before publishing: `npm run preview:drafts` inside `studio/`, then `npm run content` in the website to go back. Never commit `cms.json` from a drafts run.
 - Hero slides can have a second, upright picture for phones (1080 × 1350).
-- The second button of a hero slide can open the media catalogue on one network: #formats-msrtc, #formats-railway (both railways), #formats-nmmt, #formats-nagpur-metro. These addresses also work in e-mails and on other pages.
+- Addresses never have a # in them. The media sections of the homepage also have pages of their own: /media-network/, /media-catalogue/, /placement-guide/, /coverage-map/ and /faq/ (`src/components/c2/mediaPages.tsx`, `CataloguePage.tsx`).
+- Each network has its own page in the media catalogue: /media-catalogue/msrtc/, /central-railway/, /western-railway/, /nmmt/, /nagpur-metro/, and /railway/ for both railways. They come from the networks in the CMS. The second button of a hero slide leads to these pages; its values in the CMS are short names such as "formats-msrtc", which `targetHref` in `site.ts` turns into the address.
+- For a link to a part of a page use `SectionLink` (`src/components/shared/SectionLink.tsx`): it scrolls there and leaves the address as it is. Old addresses with a #, such as /#formats-msrtc, still lead to the right page.
 - The width of the content on every page is one value, --page in globals.css. Use .wrap or var(--page) in new sections.
 - `studio/scripts/seed.ts` copied the starting texts into the CMS. It creates only what is missing and never overwrites.
 - Every photograph, the logo, the browser tab icon and the moving wall on the careers page can be changed in the CMS. Until a field is filled, the website shows the file from `public/`.

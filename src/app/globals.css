@@ -591,6 +591,9 @@ select.field {
     white-space: pre;
     animation: roll-turn var(--turn) var(--ease-out-expo) var(--wait) both;
   }
+  .roll-letter {
+    animation: roll-letter 0.8s var(--ease-out-expo) var(--wait) both;
+  }
   .roll-sign {
     animation: roll-sign 0.5s var(--ease-out-expo) calc(var(--wait) + var(--turn) * 0.7) both;
   }
@@ -602,6 +605,12 @@ select.field {
   }
   to {
     transform: translate(-50%, calc(var(--digit) * -5% - 50%));
+  }
+}
+@keyframes roll-letter {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
   }
 }
 @keyframes roll-sign {
