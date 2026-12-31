@@ -18,5 +18,5 @@ export function useNav() {
     href: item.page ? pageHref(item.page) : pageHref("", item.hash),
     active: !!item.page && item.page === current,
   }));
-  return { current, items, home: pageHref("", "top") };
+  return { current, items, home: pageHref() };
 }

@@ -17,8 +17,10 @@ export const companyDetails = defineType({
     logo("tabIcon", "Icon in the browser tab", "Square, SVG or a PNG of at least 192 × 192 px."),
     line("phone", "Phone number", { required: true, description: "As it should be read, for example +91 98500 99958." }),
     line("whatsapp", "WhatsApp number", { required: true, description: "Only digits, with the country code: 919850099958." }),
-    line("email", "Email address for enquiries", { required: true }),
-    line("careersEmail", "Email address for job applications", { description: "Leave empty to use the address above." }),
+    line("email", "Email address for enquiries", { required: true, description: "The enquiry form sends to this address, and the website shows it." }),
+    line("careersEmail", "Email address for job applications", {
+      description: "The form on the Careers page sends to this address, and the page shows it. While this is empty, that form cannot send.",
+    }),
     defineField({
       name: "corporateSite",
       title: "Corporate website",

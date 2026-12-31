@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties, type MouseEvent } from "react";
 import { company, whatsappLink } from "@/content/site";
 import { cx } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
@@ -30,6 +30,20 @@ export function Header() {
     };
   }, [open]);
 
+  // the logo used to lead to /#top, so that address is still in the history of some browsers
+  useEffect(() => {
+    if (window.location.hash === "#top") window.history.replaceState(null, "", window.location.pathname + window.location.search);
+  }, []);
+
+  /** On the homepage the logo leads back to the top, without loading the page again. */
+  function backToTop(e: MouseEvent) {
+    if (window.location.pathname !== home || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    setOpen(false);
+    window.history.replaceState(null, "", home);
+    window.scrollTo({ top: 0 });
+  }
+
   return (
     <header className="pointer-events-none sticky top-0 z-40 px-3 pt-3 sm:px-5" style={{ "--focus": "var(--color-brand-600)" } as CSSProperties}>
       {/* The whole bar is white, so the logo stands on it in its own colours instead of in a box of its own. */}
@@ -40,7 +54,7 @@ export function Header() {
         )}
       >
         <div className="mx-auto flex h-[4.25rem] w-full max-w-[calc(var(--page)+3.5rem)] items-center justify-between gap-6 px-4 sm:px-7 lg:h-20">
-          <a href={home} aria-label={`${company.brand} — home`} className="shrink-0 rounded-md">
+          <a href={home} onClick={backToTop} aria-label={`${company.brand} — home`} className="shrink-0 rounded-md">
             <Logo className="h-11 w-auto lg:h-14" />
           </a>
 

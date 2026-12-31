@@ -2,8 +2,10 @@
 
 import { createContext, useCallback, useContext, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { company, liveFormats, networks, whatsappLink, type NetworkId } from "@/content/site";
+import { bringIntoView, sendForm } from "@/lib/sendForm";
 import { cx } from "@/lib/site";
 import { Icon } from "./Icon";
+import { SpamTrap } from "./SpamTrap";
 
 /* ------------------------------------------------------------------ Context */
 
@@ -90,6 +92,7 @@ export function QuoteForm({ preset = {}, onDone, className }: { preset?: Preset;
   const uid = useId();
   const [picked, setPicked] = useState<NetworkId[]>(preset.networks ?? []);
   const [errors, setErrors] = useState<Errors>({});
+  const [state, setState] = useState<"open" | "sending" | "failed">("open");
   const [sent, setSent] = useState<{ name: string } | null>(null);
   const planned = liveFormats.filter((f) => preset.formatIds?.includes(f.id));
 
@@ -103,8 +106,9 @@ export function QuoteForm({ preset = {}, onDone, className }: { preset?: Preset;
     if (errors[name]) setErrors((current) => ({ ...current, [name]: undefined }));
   }
 
-  function submit(e: FormEvent<HTMLFormElement>) {
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (state === "sending") return;
     const data = new FormData(e.currentTarget);
     const get = (k: string) => String(data.get(k) ?? "").trim();
     const next: Errors = {};
@@ -119,20 +123,20 @@ export function QuoteForm({ preset = {}, onDone, className }: { preset?: Preset;
       e.currentTarget.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
-    // Nothing is sent yet; the message below says so.
-    setSent({ name: get("name").split(" ")[0] });
+    setState("sending");
+    if ((await sendForm("enquiry", data)) === "sent") setSent({ name: get("name").split(" ")[0] });
+    else setState("failed");
   }
 
   if (sent) {
     return (
-      <div className={cx("rounded-(--radius) border border-(--line) bg-(--field-bg) p-6 sm:p-8", className)} role="status">
+      <div className={cx("rounded-(--radius) border border-(--line) bg-(--field-bg) p-6 sm:p-8", className)} role="status" ref={bringIntoView}>
         <span className="grid size-12 place-items-center rounded-full bg-(--accent) text-(--accent-fg)">
           <Icon name="check" size={24} stroke={2.2} />
         </span>
         <h3 className="mt-5 font-display text-2xl leading-tight text-(--fg)">Thank you, {sent.name}.</h3>
         <p className="mt-2 max-w-[48ch] text-[0.95rem] leading-relaxed text-(--muted)">
-          This form cannot send enquiries yet, so yours has not reached us. Please send it on WhatsApp, or call {company.phoneDisplay} or write to{" "}
-          {company.email}.
+          Your enquiry has reached us. Our sales team will call you or write to you.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a
@@ -176,7 +180,7 @@ export function QuoteForm({ preset = {}, onDone, className }: { preset?: Preset;
               </li>
             ))}
           </ul>
-          <input type="hidden" name="formats" value={planned.map((f) => f.id).join(",")} />
+          <input type="hidden" name="formats" value={planned.map((f) => `${f.short} (${networks.find((n) => n.id === f.network)?.name})`).join(", ")} />
         </div>
       )}
 
@@ -234,7 +238,14 @@ export function QuoteForm({ preset = {}, onDone, className }: { preset?: Preset;
               );
             })}
           </div>
-          <input type="hidden" name="networks" value={picked.join(",")} />
+          <input
+            type="hidden"
+            name="networks"
+            value={networks
+              .filter((n) => picked.includes(n.id))
+              .map((n) => n.name)
+              .join(", ")}
+          />
         </fieldset>
       )}
 
@@ -270,19 +281,40 @@ export function QuoteForm({ preset = {}, onDone, className }: { preset?: Preset;
       <div className="mt-5">
         <label className="flex items-start gap-3 text-[0.85rem] leading-snug text-(--muted)">
           <input type="checkbox" name="consent" className="mt-0.5 size-[1.05rem] shrink-0 accent-(--accent)" {...aria("consent")} />
-          <span>
-            I agree that {company.brand} may contact me about this enquiry. My details are used only for that purpose, as described in the privacy policy.
-          </span>
+          <span>I agree that {company.brand} may contact me about this enquiry. My details are used only for that purpose.</span>
         </label>
         {error("consent")}
       </div>
 
+      <SpamTrap />
+
+      {state === "failed" && (
+        <p role="alert" className="mt-6 rounded-(--radius) border border-[#d92d20] p-4 text-[0.9rem] leading-relaxed text-(--fg)">
+          Your enquiry could not be sent. Please try again in a few minutes, or reach us{" "}
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">
+            on WhatsApp
+          </a>{" "}
+          or at{" "}
+          <a href={`mailto:${company.email}`} className="wrap-anywhere font-semibold underline underline-offset-4">
+            {company.email}
+          </a>
+          .
+        </p>
+      )}
+
       <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
         <button
           type="submit"
-          className="inline-flex items-center gap-2.5 rounded-[var(--button-radius,var(--radius))] bg-(--accent) px-6 py-3.5 text-[0.95rem] font-semibold text-(--accent-fg) transition-[filter,transform] hover:brightness-110 active:translate-y-px"
+          aria-disabled={state === "sending"}
+          className="inline-flex items-center gap-2.5 rounded-[var(--button-radius,var(--radius))] bg-(--accent) px-6 py-3.5 text-[0.95rem] font-semibold text-(--accent-fg) transition-[filter,transform] hover:brightness-110 active:translate-y-px aria-disabled:cursor-progress aria-disabled:opacity-60"
         >
-          Send enquiry <Icon name="arrow-right" size={18} stroke={2} />
+          {state === "sending" ? (
+            "Sending…"
+          ) : (
+            <>
+              Send enquiry <Icon name="arrow-right" size={18} stroke={2} />
+            </>
+          )}
         </button>
         <p className="text-[0.85rem] text-(--muted)">
           or call{" "}

@@ -167,7 +167,7 @@ The site lists 12 formats as available. Six more are marked "Coming soon", all M
 1. Done on 30 December 2026: the other two concepts removed, the chosen homepage at `/`.
 2. Build the network and format pages, the campaign gallery and news.
 3. Connect Sanity, with no price fields in the schema.
-4. Connect the enquiry form with spam protection, and add analytics and enquiry tracking.
+4. Copy the enquiries to a Google Sheet, and add analytics and enquiry tracking. (The forms send e-mail since 31 December 2026, see the README.)
 5. Add the privacy policy and terms, and review the form's consent text against India's data protection law (DPDP Act).
 6. Test in other browsers and on real phones, check accessibility and speed, then allow search engines and launch.
 

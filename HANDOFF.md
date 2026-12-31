@@ -15,7 +15,7 @@ For a developer picking this project up on another computer. Written on 18 Decem
 - **Done:** the homepage and the About, Team, Careers, Case studies and Contact pages, one page per case study and per part of "Life at Krish", and the Sanity CMS.
 - **Design:** the client approved Concept 2 (Momentum) of three on 18 December 2026. Since 30 December it is the website itself, at `/`; Concepts 1 and 3 were removed and are in the Git history up to commit `c7f25cb`. The client's feedback and its status are in section 2 of [PROJECT-NOTES.md](PROJECT-NOTES.md).
 - **Waiting for the client:** people, testimonials, employee stories, job openings, more events and case studies. Their parts of the website stay hidden until the CMS has them; with fewer than three case studies, a card says "Coming soon".
-- **Not built yet:** sending the enquiry form, network and format pages, campaign gallery, news, analytics, privacy policy and terms.
+- **Not built yet:** enquiries in a Google Sheet, network and format pages, campaign gallery, news, analytics, privacy policy and terms.
 - **Online demo:** <https://krish.cinuteinfomedia.com/> still shows the version of 29 December 2026, with the three concepts. It no longer updates; the website moves to a new host.
 
 | Page                                          | What it is                          |
@@ -82,7 +82,7 @@ For a developer picking this project up on another computer. Written on 18 Decem
 | The order of the homepage                       | `src/app/page.tsx`; the sections are in `src/components/c2/sections.tsx`                                                                                                                                            |
 | The About, Team and Contact pages               | `src/components/c2/pages.tsx`                                                                                                                                                                                       |
 | The header                                      | `src/components/c2/Header.tsx`                                                                                                                                                                                      |
-| The quote form, including where it will send    | `src/components/shared/Quote.tsx`                                                                                                                                                                                   |
+| The quote form, including where it will send    | `src/components/shared/Quote.tsx`; sending in `src/lib/sendForm.ts` and `public/api/send.php`, see the README                                                                                                       |
 | The coverage map                                | `src/components/shared/MaharashtraMap.tsx`; towns are in `site.ts`                                                                                                                                                  |
 | Colours and the theme                           | `src/app/globals.css` (`.theme-c2`)                                                                                                                                                                                 |
 | Font and page titles                            | `src/app/layout.tsx`                                                                                                                                                                                                |
@@ -92,7 +92,7 @@ For a developer picking this project up on another computer. Written on 18 Decem
 ## Things that will trip you up
 
 - **Links:** use plain `<a>` tags with `pageHref()` or `asset()` from `src/lib/site.ts`, not `next/link`. The static export's prefetch files return 404 on plain hosts.
-- **Static export:** `output: "export"` is on, so server features such as API routes that read the request, redirects and image optimisation are not available. Sending the enquiry form needs an outside service, or a move to a Node host.
+- **Static export:** `output: "export"` is on, so server features such as API routes that read the request, redirects and image optimisation are not available. The forms are sent by a PHP file on the web server, `public/api/send.php`.
 - **The typeface is very wide.** Long words such as "COLLABORATION" push the page past the edge of a phone. Check at 360 px after changing a heading.
 - **Screen-reader-only text inside a sideways-scrolling box** widens the whole page unless the box is `position: relative`.
 - **Sub-folder builds on Windows:** set `NEXT_PUBLIC_BASE_PATH` in PowerShell. Git Bash rewrites a value that starts with `/`.
@@ -109,6 +109,6 @@ The browser test scripts used earlier were temporary and are not in the reposito
 
 ## What comes next
 
-The full list is in section 8 of [PROJECT-NOTES.md](PROJECT-NOTES.md). In short: settle the open points with the client and get their missing material, build the remaining pages, connect the enquiry form, then test and launch.
+The full list is in section 8 of [PROJECT-NOTES.md](PROJECT-NOTES.md). In short: settle the open points with the client and get their missing material, build the remaining pages, then test and launch.
 
 When something important changes, update this file and `PROJECT-NOTES.md`, so the next handoff starts from the truth.

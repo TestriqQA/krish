@@ -30,6 +30,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+# password of the mailbox for the forms (belongs only on the web server)
+mail-password.txt
+
 # env files (can opt-in for committing if needed)
 .env*
 

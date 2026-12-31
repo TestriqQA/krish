@@ -2,9 +2,11 @@
 
 import { createContext, useContext, useId, useState, type FormEvent, type ReactNode } from "react";
 import { careersMail, careersPage, company, jobPlaces, jobs, teamPage, type TeamName } from "@/content/site";
+import { bringIntoView, sendForm } from "@/lib/sendForm";
 import { cx } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
 import { Img } from "@/components/shared/Img";
+import { SpamTrap } from "@/components/shared/SpamTrap";
 import { followPointer } from "./people";
 import { Kicker, primaryBtn, SectionHead } from "./sections";
 
@@ -288,16 +290,21 @@ function ApplyForm() {
   const { role, setRole } = usePicks();
   const [file, setFile] = useState<string | null>(null);
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
+  const [state, setState] = useState<"open" | "sending" | "failed">("open");
   const [sent, setSent] = useState<string | null>(null);
+  /** Applications have a mailbox of their own. Until the CMS has its address, they are not sent. */
+  const connected = !!company.careersEmail;
 
   function clearError(e: FormEvent<HTMLFormElement>) {
     const name = (e.target as HTMLInputElement).name as FieldName;
     if (errors[name]) setErrors((now) => ({ ...now, [name]: undefined }));
   }
 
-  function submit(e: FormEvent<HTMLFormElement>) {
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
+    if (state === "sending") return;
+    const form = e.currentTarget;
+    const data = new FormData(form);
     const get = (k: FieldName) => String(data.get(k) ?? "").trim();
     const cv = data.get("cv") as File | null;
     // in the order of the form, so the first mistake gets the focus
@@ -313,27 +320,44 @@ function ApplyForm() {
     setErrors(next);
     const first = Object.keys(next)[0];
     if (first) {
-      e.currentTarget.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
-    // Nothing is sent or uploaded yet; the message below says so.
+    if (connected) {
+      setState("sending");
+      const answer = await sendForm("job", data);
+      if (answer !== "sent") {
+        setState(answer === "cv" ? "open" : "failed");
+        if (answer === "cv") {
+          setErrors({ cv: "This file does not open as a PDF or Word document. Please attach another one." });
+          form.querySelector<HTMLElement>(`[name="cv"]`)?.focus();
+        }
+        return;
+      }
+    }
     setSent(get("name").split(" ")[0]);
   }
 
+  const mailLink = (
+    <a href={careersMail} className="wrap-anywhere font-semibold text-gold-400 underline underline-offset-4">
+      {company.careersEmail ?? company.email}
+    </a>
+  );
+
   if (sent) {
     return (
-      <div role="status">
+      <div role="status" ref={bringIntoView}>
         <span className="grid size-14 place-items-center rounded-full bg-gold-400 text-brand-950">
           <Icon name="check" size={26} stroke={2.2} />
         </span>
         <h3 className="mt-6 text-title font-semibold text-white">Thank you, {sent}.</h3>
-        <p className="mt-4 max-w-[52ch] leading-relaxed text-white/75">
-          This form cannot send applications yet, so your CV has not reached us. Please e-mail it to{" "}
-          <a href={careersMail} className="font-semibold text-gold-400 underline underline-offset-4">
-            {company.careersEmail ?? company.email}
-          </a>
-          .
-        </p>
+        {connected ? (
+          <p className="mt-4 max-w-[52ch] leading-relaxed text-white/75">Your application and your CV have reached us.</p>
+        ) : (
+          <p className="mt-4 max-w-[52ch] leading-relaxed text-white/75">
+            This form cannot send applications yet, so your CV has not reached us. Please e-mail it to {mailLink}.
+          </p>
+        )}
       </div>
     );
   }
@@ -437,11 +461,26 @@ function ApplyForm() {
         {error("consent")}
       </div>
 
+      <SpamTrap />
+
+      {state === "failed" && (
+        <p role="alert" className="mt-6 rounded-2xl border border-[#ff9b8f] p-4 leading-relaxed text-white/85">
+          Your application could not be sent. Please try again in a few minutes, or e-mail your CV to {mailLink}.
+        </p>
+      )}
+
       <button
         type="submit"
-        className="label mt-7 inline-flex items-center gap-3 rounded-full bg-gold-400 px-7 py-[1.15rem] text-brand-950 transition-colors hover:bg-gold-300"
+        aria-disabled={state === "sending"}
+        className="label mt-7 inline-flex items-center gap-3 rounded-full bg-gold-400 px-7 py-[1.15rem] text-brand-950 transition-colors hover:bg-gold-300 aria-disabled:cursor-progress aria-disabled:opacity-60"
       >
-        Send application <Icon name="arrow-right" size={17} stroke={2.2} />
+        {state === "sending" ? (
+          "Sending…"
+        ) : (
+          <>
+            Send application <Icon name="arrow-right" size={17} stroke={2.2} />
+          </>
+        )}
       </button>
     </form>
   );
