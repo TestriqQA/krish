@@ -13,7 +13,7 @@
  *   FTP_CERTIFICATE  the name in the certificate of the server, when FTP_HOST is an IP address
  *   SITE_URL         to check the result
  *   VERSION          kept in published.json
- *   EVERYTHING=true  send all files again
+ *   EVERYTHING=true  send all files again and clear away files of old builds
  */
 import { createHash } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
@@ -110,6 +110,20 @@ async function lastUpload(client) {
   return JSON.parse(Buffer.concat(parts).toString("utf8")).files;
 }
 
+/**
+ * Files of earlier builds that are not in the list of the last upload, for example from an upload by hand.
+ * Only names that Next.js itself gives are looked at, so everything else on the server is safe.
+ */
+async function leftovers(client, folder = "") {
+  const found = [];
+  for (const entry of await client.list(folder)) {
+    const path = posix.join(folder, entry.name);
+    if (entry.isDirectory) found.push(...(await leftovers(client, path)));
+    else if (!(path in now) && (path.startsWith("_next/") || path.includes("/__next."))) found.push(path);
+  }
+  return found;
+}
+
 /** Every folder that holds one of these files, parents first. */
 function foldersOf(files) {
   const folders = new Set();
@@ -130,6 +144,7 @@ const now = Object.fromEntries([...contents].map(([file, body]) => [file, create
 const before = await once(lastUpload);
 const send = Object.keys(now).filter((file) => EVERYTHING === "true" || before[file] !== now[file]);
 const old = Object.keys(before).filter((file) => !(file in now));
+if (EVERYTHING === "true") old.push(...(await once((client) => leftovers(client))).filter((file) => !(file in before)));
 console.log(`${contents.size} files: ${send.length} to send, ${old.length} to delete`);
 
 const known = new Set(EVERYTHING === "true" ? [] : foldersOf(Object.keys(before)));

@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       everything:
-        description: Send all files again, also those that did not change
+        description: Send all files again and clear away files of old builds
         type: boolean
         default: false
 
