@@ -146,9 +146,8 @@ The site lists 12 formats as available. Six more are marked "Coming soon", all M
 ## 7. Deployment
 
 - Until 29 December 2026 the demo ran on Vercel. The company then disconnected Vercel from its GitHub organisation, so the old demo stays as it was on that day.
-- Since 30 December 2026 the website is on the client's own Hostinger plan ("Single": plain web hosting, FTP but no SSH), on a test address for now. GitHub Actions builds and uploads it; see "Publish it" in the [README](README.md).
-- The CMS could also start the upload at once instead of within 15 minutes: a Sanity webhook that calls GitHub's "create a workflow dispatch event" for `publish.yml` with the body `{"ref": "main"}`. That needs a GitHub token limited to this repository, and only a member of the organisation can make one; outside collaborators cannot.
-- Before the final domain is connected: `showSamples` off, the search engine block in `layout.tsx` and `public/robots.txt` removed, then `SITE_URL` changed to the new address.
+- Since 30 December 2026 the website is on the client's own Hostinger plan ("Single": plain web hosting, FTP but no SSH), and since 31 December 2026 on its own domain (at GoDaddy; only the A record "@" was changed). GitHub Actions builds and uploads it; see "Publish it" in the [README](README.md).
+- Before the launch: `showSamples` off, the search engine block in `layout.tsx` and `public/robots.txt` removed, and `www` sent to the address without it (both open the website now).
 
 ## 8. What is left
 

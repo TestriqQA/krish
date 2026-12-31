@@ -25,13 +25,15 @@ import { Client, FTPError } from "basic-ftp";
 
 const OUT = fileURLToPath(new URL("../out", import.meta.url));
 const LIST = "published.json";
-const CONNECTIONS = 3;
+const CONNECTIONS = 5;
 const TRIES = 4;
 
 const { FTP_HOST, FTP_USER, FTP_PASSWORD, FTP_FOLDER = "", FTP_PORT = "21", FTP_CERTIFICATE, SITE_URL, VERSION = "", EVERYTHING } = process.env;
 if (!FTP_HOST || !FTP_USER || !FTP_PASSWORD) throw new Error("FTP_HOST, FTP_USER and FTP_PASSWORD are needed");
 
-const isPage = (file) => /\.(html|txt)$/.test(file);
+const isPage = (file) => file.endsWith(".html");
+/** Next.js writes these next to every page for next/link, which this website does not use (see HANDOFF.md). */
+const isUnused = (file) => /(^|\/)(__next\.|index\.txt$)/.test(file);
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
 // With an IP address as FTP_HOST, the certificate of the server has to be for the name in FTP_CERTIFICATE instead.
@@ -55,31 +57,38 @@ async function connect() {
   }
 }
 
+/** Connections that are open and free, kept for the next step. */
+const free = [];
+let loggedIn = false;
+
 /** Does one job after another on a few connections. A job that fails gets a new connection and another try. */
 async function work(jobs, run) {
   const queue = [...jobs];
-  const worker = async () => {
-    let client;
-    try {
-      for (let job = queue.shift(); job !== undefined; job = queue.shift()) {
-        for (let attempt = 1; ; attempt++) {
-          try {
-            client ??= await connect();
-            await run(client, job);
-            break;
-          } catch (error) {
-            client?.close();
-            client = undefined;
-            // 530 is a wrong user name or password: asking again does not help
-            if (attempt === TRIES || (error instanceof FTPError && error.code === 530)) throw error;
-            console.warn(`Trying again after: ${error.message}`);
-            await wait(attempt * 2000);
-          }
+  const worker = async (_, number) => {
+    let client = free.pop();
+    if (!client && number > 0) {
+      // more connections only make it faster, so a server that allows fewer of them is fine
+      client = await connect().catch(() => undefined);
+      if (!client) return;
+    }
+    for (let job = queue.shift(); job !== undefined; job = queue.shift()) {
+      for (let attempt = 1; ; attempt++) {
+        try {
+          client ??= await connect();
+          loggedIn = true;
+          await run(client, job);
+          break;
+        } catch (error) {
+          client?.close();
+          client = undefined;
+          // 530 at the start is a wrong user name or password: asking again does not help
+          if (attempt === TRIES || (!loggedIn && error instanceof FTPError && error.code === 530)) throw error;
+          console.warn(`Trying again after: ${error.message}`);
+          await wait(attempt * 2000);
         }
       }
-    } finally {
-      client?.close();
     }
+    if (client) free.push(client);
   };
   await Promise.all(Array.from({ length: Math.min(CONNECTIONS, queue.length) }, worker));
 }
@@ -112,7 +121,8 @@ const contents = new Map();
 for (const entry of await readdir(OUT, { recursive: true, withFileTypes: true })) {
   if (!entry.isFile()) continue;
   const path = join(entry.parentPath, entry.name);
-  contents.set(relative(OUT, path).replaceAll("\\", "/"), await readFile(path));
+  const file = relative(OUT, path).replaceAll("\\", "/");
+  if (!isUnused(file)) contents.set(file, await readFile(path));
 }
 if (!contents.has("index.html")) throw new Error("There is no website in the folder out; run `npm run build` first");
 const now = Object.fromEntries([...contents].map(([file, body]) => [file, createHash("sha256").update(body).digest("hex").slice(0, 16)]));
@@ -157,6 +167,7 @@ if (empty.length) {
 }
 
 await once((client) => client.uploadFrom(Readable.from([Buffer.from(JSON.stringify({ version: VERSION, files: now }))]), LIST));
+for (const client of free) client.close();
 console.log("Uploaded.");
 
 if (SITE_URL) {

@@ -2,7 +2,8 @@ name: Publish website
 
 # Builds the website and puts it on the web hosting (Hostinger):
 #   - after every push to main
-#   - when something new was published in the CMS (Sanity); it looks every 15 minutes from about 8:30 to 20:30 in India
+#   - after every publish in the CMS: a webhook of Sanity starts it (see README.md)
+#   - as a backup it looks for changes in the CMS during the day; GitHub starts this late or not at all
 #   - by hand: Actions > Publish website > Run workflow
 #
 # Settings > Secrets and variables > Actions
@@ -38,28 +39,39 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-          cache: npm
 
       - name: Read the CMS
         run: npm run content
 
       - name: Is there anything new?
         id: look
+        env:
+          EVERYTHING: ${{ inputs.everything }}
         run: |
           version="$GITHUB_SHA-$(sha256sum src/content/cms.json | cut -c1-16)"
           online=$(curl -fsS -m 30 "$SITE_URL/published.json?check=$(date +%s)" | jq -r .version || true)
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$version" = "$online" ]; then
+          if [ "$version" = "$online" ] && [ "$EVERYTHING" != true ]; then
             echo "The website is up to date."
           else
             echo "publish=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Packages from an earlier run
+        id: packages
+        if: steps.look.outputs.publish
+        uses: actions/cache@v6
+        with:
+          path: node_modules
+          key: packages-node22-${{ hashFiles('package-lock.json') }}
+
+      - name: Packages
+        if: steps.look.outputs.publish && steps.packages.outputs.cache-hit != 'true'
+        run: npm ci
+
       - name: Build
         if: steps.look.outputs.publish
-        run: |
-          npm ci
-          npm run build
+        run: npm run build
 
       - name: Upload
         if: steps.look.outputs.publish

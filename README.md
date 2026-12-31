@@ -30,7 +30,8 @@ npm run dev        # http://localhost:3000
 The website is on the client's Hostinger plan (plain web hosting, no Node.js). [.github/workflows/publish.yml](.github/workflows/publish.yml) builds it on GitHub and uploads it by encrypted FTP (`scripts/upload.mjs`):
 
 - after every push to `main`,
-- when something new was published in the CMS: it looks every 15 minutes from about 8:30 to 20:30 in India,
+- after every publish in the CMS, once Sanity is allowed to start it (see below); the website changes in about a minute,
+- as a backup it looks for changes in the CMS during the day, but GitHub starts these checks late or not at all, so do not count on them,
 - by hand: on GitHub, **Actions > Publish website > Run workflow**. Tick "Send all files again" if files were changed or deleted on the server.
 
 Only changed files are sent, and only files from the last upload are ever deleted. If the build or the CMS fails, the website that is online stays as it is.
@@ -45,7 +46,19 @@ Settings on GitHub, under **Settings > Secrets and variables > Actions**:
 | `SITE_URL`     | Variable | The address of the website, for example `https://www.example.com`             |
 | `FTP_FOLDER`   | Variable | Only if the FTP account does not start in the website's folder: `public_html` |
 
-GitHub stops the 15-minute check after 60 days without any change in the repository. Switch it on again under **Actions**.
+**Sanity starts it** with the webhook "Update website" (sanity.io/manage > the project > API > Webhooks):
+
+| Field        | Value                                                                                   |
+| ------------ | --------------------------------------------------------------------------------------- |
+| URL          | `https://api.github.com/repos/TestriqQA/krish/actions/workflows/publish.yml/dispatches` |
+| Trigger on   | Create, Update, Delete                                                                  |
+| Projection   | `{"ref": "main"}`                                                                       |
+| HTTP method  | POST                                                                                    |
+| HTTP headers | `Authorization`: `Bearer ` and the token; `Accept`: `application/vnd.github+json`       |
+
+The token is a fine-grained GitHub token with **Actions: Read and write** for this repository only. A member of the organisation has to make it, because GitHub does not give such tokens to outside collaborators. When it expires, make a new one and put it into the webhook. Never write it down in this repository.
+
+GitHub stops the backup check after 60 days without any change in the repository. Switch it on again under **Actions**.
 
 `public/.htaccess` tells the web server to show our own 404 page and to let browsers ask for the pages again on every visit.
 
