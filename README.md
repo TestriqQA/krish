@@ -111,7 +111,7 @@ The website shows nothing invented (since 31 December 2026). Leadership and team
 - **MSRTC images are real**: photos of Krish boards installed at bus stands, from the client's "Fabric Installation" Drive folder (`npm run photos`, list in `scripts/build-photos.mjs`). The boards still carry Krish's own "advertise here" artwork; swap in photos with brand campaigns when they exist.
 - **Other networks' images** (railway, N.M.M.T., Nagpur Metro) are still crops from the client's deck and rate card ("representative visuals"). Replace the files in `public/images/` with real photography, keeping the same file names.
 - **The coverage map** is illustrative: cities are placed by real coordinates, the state outline is simplified.
-- **Network and format pages** are not built yet; those navigation links jump to sections of the homepage.
+- **A page for every media format** is not built yet. The Media menu has one page per section, and the catalogue has one address per network.
 
 ## The forms
 
@@ -121,12 +121,13 @@ The enquiry form and the job application form send an e-mail through `public/api
 - **The mail goes out** through the Gmail mailbox for enquiries, with an app password. It is only in the file `mail-password.txt` on the web server, in the folder above `public_html`. For a new password, change that file; never put it into this repository or the CMS.
 - **Against spam:** only our own pages can use it, there is a hidden field that only programs fill in, and at most 5 messages in ten minutes from one visitor.
 - **When a message cannot be sent**, the visitor is told so and gets other ways to reach the company. The reason is in the error log of the web server.
+- **What the fields accept** (names, e-mail addresses, phone numbers, lengths) is in `src/lib/formRules.ts`. `send.php` checks the same rules again, so change both together.
 - `npm run dev` cannot run PHP, so there a form always answers that it could not be sent.
 
 ## Before the launch
 
 1. Get the client's real content into the CMS.
-2. Build the network and format pages, the campaign gallery, news, the privacy policy and the terms.
+2. Build the pages for the media formats, the campaign gallery, news, the privacy policy and the terms.
 3. Copy the enquiries to a Google Sheet, and add analytics.
 4. Add a sitemap, then remove `robots` in `src/app/layout.tsx` and the block in `public/robots.txt`.
 

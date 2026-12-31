@@ -15,15 +15,18 @@ For a developer picking this project up on another computer. Written on 18 Decem
 - **Done:** the homepage and the About, Team, Careers, Case studies and Contact pages, one page per case study and per part of "Life at Krish", and the Sanity CMS.
 - **Design:** the client approved Concept 2 (Momentum) of three on 18 December 2026. Since 30 December it is the website itself, at `/`; Concepts 1 and 3 were removed and are in the Git history up to commit `c7f25cb`. The client's feedback and its status are in section 2 of [PROJECT-NOTES.md](PROJECT-NOTES.md).
 - **Waiting for the client:** people, testimonials, employee stories, job openings, more events and case studies. Their parts of the website stay hidden until the CMS has them. Leadership and team, and the case studies, say "Coming soon" meanwhile; a case study appears once "Show on the website" is on in its CMS form.
-- **Not built yet:** enquiries in a Google Sheet, network and format pages, campaign gallery, news, analytics, privacy policy and terms.
+- **Not built yet:** enquiries in a Google Sheet, a page for every media format, campaign gallery, news, analytics, privacy policy and terms.
 - **Online demo:** <https://krish.cinuteinfomedia.com/> still shows the version of 29 December 2026, with the three concepts. It no longer updates; the website moves to a new host.
 
-| Page                                          | What it is                          |
-| --------------------------------------------- | ----------------------------------- |
-| `/`                                           | Homepage                            |
-| `/about/`, `/team/`, `/careers/`, `/contact/` | Inner pages                         |
-| `/case-studies/`, `/case-studies/<slug>/`     | All case studies, and one page each |
-| `/life/<slug>/`                               | The parts of "Life at Krish"        |
+| Page                                                                          | What it is                           |
+| ----------------------------------------------------------------------------- | ------------------------------------ |
+| `/`                                                                           | Homepage                             |
+| `/about/`, `/team/`, `/careers/`, `/contact/`                                 | Inner pages                          |
+| `/media-network/`, `/media-catalogue/`, `/placement-guide/`, `/coverage-map/` | The Media menu                       |
+| `/media-catalogue/<network>/`                                                 | The catalogue with that network open |
+| `/faq/`                                                                       | Questions and answers                |
+| `/case-studies/`, `/case-studies/<slug>/`                                     | All case studies, and one page each  |
+| `/life/<slug>/`                                                               | The parts of "Life at Krish"         |
 
 ## Setting up a new computer
 
@@ -83,7 +86,7 @@ For a developer picking this project up on another computer. Written on 18 Decem
 | The About, Team and Contact pages               | `src/components/c2/pages.tsx`                                                                                                                                                                                       |
 | The pages under "Media", and the FAQ page       | `src/components/c2/mediaPages.tsx`; the media catalogue in `CataloguePage.tsx`                                                                                                                                      |
 | The header                                      | `src/components/c2/Header.tsx`                                                                                                                                                                                      |
-| The quote form, including where it will send    | `src/components/shared/Quote.tsx`; sending in `src/lib/sendForm.ts` and `public/api/send.php`, see the README                                                                                                       |
+| The quote form, including where it will send    | `src/components/shared/Quote.tsx`; what the fields accept in `src/lib/formRules.ts`; sending in `src/lib/sendForm.ts` and `public/api/send.php`, see the README                                                     |
 | The coverage map                                | `src/components/shared/MaharashtraMap.tsx`; towns are in `site.ts`                                                                                                                                                  |
 | Colours and the theme                           | `src/app/globals.css` (`.theme-c2`)                                                                                                                                                                                 |
 | Font and page titles                            | `src/app/layout.tsx`                                                                                                                                                                                                |

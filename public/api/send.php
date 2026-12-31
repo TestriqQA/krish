@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 use PHPMailer\PHPMailer\Exception as MailError;
 use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\SMTP;
 
 require __DIR__ . '/phpmailer/Exception.php';
 require __DIR__ . '/phpmailer/PHPMailer.php';
@@ -41,6 +42,24 @@ function field(string $name, int $max = 150, bool $lines = false): string
     $value = str_replace("\r\n", "\n", mb_scrub($value, 'UTF-8'));
     $value = preg_replace($lines ? '/[^\P{Cc}\n\t]+/u' : '/[\p{Cc}\s]+/u', ' ', $value) ?? '';
     return mb_substr(trim($value), 0, $max, 'UTF-8');
+}
+
+/* The rules for the fields. The forms check the same ones before they send, see src/lib/formRules.ts. */
+
+function isName(string $name): bool
+{
+    return preg_match_all('/[\p{L}\p{M}]/u', $name) >= 2 && !preg_match('/[\d@<>{}[\]\\\\|#$%^*=+_~:;!?"]/', $name);
+}
+
+/** 10 digits for India, with or without 0, 91 or +91 before them; + and the country code for anywhere else. */
+function isPhone(string $phone): bool
+{
+    $number = (string) preg_replace(['/[\s()-]/', '/^00/'], ['', '+'], $phone);
+    if (preg_match('/^\+(?!91)/', $number)) {
+        return preg_match('/^\+[1-9]\d{7,14}$/D', $number) === 1;
+    }
+    $own = (string) preg_replace('/^(\+91|(91|0)(?=\d{10}$))/D', '', $number);
+    return preg_match('/^[1-9]\d{9}$/D', $own) && !preg_match('/^(\d)\1+$/D', $own);
 }
 
 /** At most 5 messages in ten minutes from one visitor, and 60 in an hour from everybody together. */
@@ -96,9 +115,10 @@ $name = field('name');
 $email = field('email');
 $phone = field('phone', 40);
 $valid = in_array($kind, ['enquiry', 'job'], true)
-    && mb_strlen($name) >= 2
+    && isName($name)
     && filter_var($email, FILTER_VALIDATE_EMAIL)
-    && strlen((string) preg_replace('/\D/', '', $phone)) >= 10
+    && preg_match('/\.[a-z]{2,}$/iD', $email)
+    && isPhone($phone)
     && field('consent') !== '';
 if (!$valid) {
     answer(422, 'invalid');
@@ -108,7 +128,7 @@ $rows = ['Name' => $name];
 $cv = null;
 if ($kind === 'enquiry') {
     $company = field('company');
-    if (mb_strlen($company) < 2) {
+    if (preg_match_all('/[\p{L}\p{N}]/u', $company) < 2) {
         answer(422, 'invalid');
     }
     $subject = "Website enquiry: $company ($name)";
@@ -163,6 +183,22 @@ foreach ($rows as $label => $value) {
 }
 
 $mail = new PHPMailer(true);
+// PHPMailer sends a message line by line. With a CV of 5 MB these are 90,000 small steps, which took the server most of a
+// minute. Here the lines are collected and leave in larger pieces, in the same order.
+$mail->setSMTPInstance(new class extends SMTP {
+    private string $waiting = '';
+
+    public function client_send($data, $command = '')
+    {
+        $this->waiting .= $data;
+        if ($command === 'DATA' && $data !== "DATA\r\n" && strlen($this->waiting) < 65536) {
+            return strlen($data);
+        }
+        $piece = $this->waiting;
+        $this->waiting = '';
+        return parent::client_send($piece, $command);
+    }
+});
 try {
     $mail->isSMTP();
     $mail->Host = 'smtp.gmail.com';

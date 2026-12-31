@@ -1,4 +1,6 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { cities, networks, type City, type NetworkId } from "@/content/site";
 import { cx } from "@/lib/site";
 
@@ -92,6 +94,7 @@ const TONES = {
     "--node-on": "#693391",
     "--node-ring": "#ffc905",
     "--node-off": "#c7c4ce",
+    "--node-lit": "#ffc905",
     "--map-label": "#1d1626",
     "--map-label-dim": "#6f6c78",
     "--tip-bg": "#1d1626",
@@ -105,6 +108,7 @@ const TONES = {
     "--node-on": "var(--color-gold-400)",
     "--node-ring": "color-mix(in srgb, var(--color-gold-400) 35%, transparent)",
     "--node-off": "rgb(255 255 255 / 0.28)",
+    "--node-lit": "#ffffff",
     "--map-label": "#ffffff",
     "--map-label-dim": "rgb(255 255 255 / 0.62)",
     "--tip-bg": "#ffffff",
@@ -132,11 +136,59 @@ const LABEL_POS = {
   bottom: "top-full left-1/2 mt-1.5 -translate-x-1/2 text-center",
 } as const;
 
+/** Every city with its place on the map, as a part of the width and the height. */
+const places = cities.map((city) => ({ city, x: px(city.lon) / MAP_W, y: py(city.lat) / MAP_H }));
+
+/** The city next to the pointer. Around Mumbai the dots are close together, so the nearest one counts. */
+function cityNear(e: MouseEvent<HTMLElement>, reach: number) {
+  const map = e.currentTarget.getBoundingClientRect();
+  let nearest: string | null = null;
+  for (const { city, x, y } of places) {
+    const distance = Math.hypot(e.clientX - map.left - x * map.width, e.clientY - map.top - y * map.height);
+    if (distance > reach) continue;
+    reach = distance;
+    nearest = city.id;
+  }
+  return nearest;
+}
+
+/** The city under the mouse, or else the one that was clicked, lights up and shows its networks. */
 export function MaharashtraMap({ tone = "light", active = null, cityFilter, rail, id = "mh", className }: Props) {
   const railOn = (n: NetworkId) => (rail ? (n === "western-railway" ? rail.western : rail.central) : !active || active === n);
+  const [picked, setPicked] = useState<string | null>(null);
+  const [over, setOver] = useState<string | null>(null);
+  const shown = over ?? picked;
+  const box = useRef<HTMLDivElement>(null);
+
+  // a click beside the map, or Escape, lets go of the city
+  useEffect(() => {
+    if (!picked) return;
+    const onClick = (e: Event) => !box.current?.contains(e.target as Node) && setPicked(null);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPicked(null);
+    document.addEventListener("click", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("click", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [picked]);
+
+  function pick(e: MouseEvent<HTMLElement>) {
+    const byKeyboard = e.detail === 0;
+    const city = byKeyboard ? ((e.target as HTMLElement).closest("button")?.dataset.city ?? null) : cityNear(e, 26);
+    setPicked((now) => (now === city ? null : city));
+  }
+
   const dimDots = cityFilter ? !cities.every(cityFilter) : !!active && active !== "msrtc";
   return (
-    <div className={cx("relative w-full select-none", className)} style={{ aspectRatio: `${MAP_W} / ${MAP_H}`, ...(TONES[tone] as CSSProperties) }}>
+    <div
+      ref={box}
+      onClick={pick}
+      onPointerMove={(e) => e.pointerType === "mouse" && setOver(cityNear(e, 16))}
+      onPointerLeave={() => setOver(null)}
+      className={cx("relative w-full select-none", className)}
+      style={{ aspectRatio: `${MAP_W} / ${MAP_H}`, ...(TONES[tone] as CSSProperties) }}
+    >
       <svg
         viewBox={`0 0 ${MAP_W} ${MAP_H}`}
         className="absolute inset-0 size-full overflow-visible"
@@ -183,28 +235,40 @@ export function MaharashtraMap({ tone = "light", active = null, cityFilter, rail
         </span>
       </div>
 
-      {cities.map((c) => {
+      {places.map(({ city: c, x, y }) => {
         const on = cityFilter ? cityFilter(c) : !active || c.networks.includes(active);
         const present = networks.filter((n) => c.networks.includes(n.id)).map((n) => n.name);
+        const lit = c.id === shown;
         return (
           <div
             key={c.id}
-            className={cx("group absolute -translate-x-1/2 -translate-y-1/2", on ? "z-10" : "z-0")}
-            style={{ left: pct(px(c.lon), MAP_W), top: pct(py(c.lat), MAP_H) }}
+            className={cx(
+              "absolute -translate-x-1/2 -translate-y-1/2 transition-opacity duration-200",
+              lit ? "z-20" : on ? "z-10" : "z-0",
+              shown && !lit && "opacity-45",
+            )}
+            style={{ left: pct(x, 1), top: pct(y, 1) }}
           >
             <button
               type="button"
+              data-city={c.id}
               aria-label={`${c.name}: ${present.join(", ")}`}
-              className="relative grid size-6 place-items-center rounded-full"
+              aria-pressed={c.id === picked}
+              onFocus={(e) => e.currentTarget.matches(":focus-visible") && setPicked(c.id)}
+              className="relative grid size-6 cursor-pointer place-items-center rounded-full"
               style={{ "--focus": "var(--node-on)" } as CSSProperties}
             >
-              {on && c.major && <span className="map-pulse absolute size-2.5 rounded-full bg-(--node-on)" aria-hidden="true" />}
+              {on && c.major && !lit && <span className="map-pulse absolute size-2.5 rounded-full bg-(--node-on)" aria-hidden="true" />}
               <span
                 className={cx(
-                  "relative block rounded-full transition-[background-color,transform,box-shadow] duration-300 group-hover:scale-125",
-                  c.major ? "size-2.5" : "size-[0.42rem]",
-                  on ? "bg-(--node-on) shadow-[0_0_0_3px_var(--node-ring)]" : "bg-(--node-off)",
-                  !c.major && on && "shadow-none",
+                  "relative block rounded-full transition-[background-color,box-shadow] duration-200",
+                  lit
+                    ? "size-3 bg-(--node-lit) shadow-[0_0_0_4px_var(--node-on),0_0_0_9px_var(--node-ring)]"
+                    : cx(
+                        c.major ? "size-2.5" : "size-[0.42rem]",
+                        on ? "bg-(--node-on)" : "bg-(--node-off)",
+                        c.major && on && "shadow-[0_0_0_3px_var(--node-ring)]",
+                      ),
                 )}
               />
             </button>
@@ -224,19 +288,29 @@ export function MaharashtraMap({ tone = "light", active = null, cityFilter, rail
                   show,
                   c.major ? "font-semibold" : "hidden font-medium lg:block",
                   on ? (c.major ? "text-(--map-label)" : "text-(--map-label-dim)") : "text-(--map-label-dim) opacity-60",
+                  lit && "invisible",
                 )}
               >
                 {c.name}
               </span>
             ))}
-            {/* tooltip */}
-            <span
-              role="tooltip"
-              className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 hidden w-max max-w-52 -translate-x-1/2 rounded-md bg-(--tip-bg) px-3 py-2 text-left text-[length:var(--map-tip,0.72rem)] leading-snug text-(--tip-fg) shadow-xl group-focus-within:block group-hover:block"
-            >
-              <strong className="block text-[length:var(--map-tip,0.78rem)] font-semibold">{c.name}</strong>
-              {present.join(" · ")}
-            </span>
+            {/* what is available there; near the sides of the map the box opens inwards */}
+            {lit && (
+              <span
+                aria-hidden="true"
+                className={cx(
+                  "pointer-events-none absolute bottom-full mb-2.5 w-max rounded-lg bg-(--tip-bg) px-2.5 py-2 text-left leading-snug text-(--tip-fg) shadow-xl",
+                  x < 0.25 ? "-left-1.5" : x > 0.75 ? "-right-1.5" : "left-1/2 -translate-x-1/2",
+                )}
+              >
+                <strong className="block text-[length:var(--map-tip,0.8rem)] font-semibold">{c.name}</strong>
+                {present.map((name) => (
+                  <span key={name} className="block text-[length:var(--map-tip-sm,0.72rem)] opacity-75">
+                    {name}
+                  </span>
+                ))}
+              </span>
+            )}
           </div>
         );
       })}

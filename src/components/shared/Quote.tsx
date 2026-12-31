@@ -1,7 +1,8 @@
 "use client";
 
-import { createContext, useCallback, useContext, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useId, useMemo, useRef, useState, type FocusEvent, type FormEvent, type ReactNode } from "react";
 import { company, liveFormats, networks, whatsappLink, type NetworkId } from "@/content/site";
+import { checkOnLeave, checks, MOST, tidyPhone } from "@/lib/formRules";
 import { bringIntoView, sendForm } from "@/lib/sendForm";
 import { cx } from "@/lib/site";
 import { Icon } from "./Icon";
@@ -84,7 +85,7 @@ export function QuoteButton({ children, className, preset }: { children: ReactNo
 
 /* ------------------------------------------------------------------ Form */
 
-type Errors = Partial<Record<"name" | "company" | "email" | "phone" | "consent", string>>;
+type Errors = Partial<Record<"name" | "company" | "email" | "phone" | "cities" | "consent", string>>;
 
 const TIMINGS = ["Within the next 30 days", "In 1 to 3 months", "More than 3 months away", "Just exploring for now"];
 
@@ -101,9 +102,16 @@ export function QuoteForm({ preset = {}, onDone, className }: { preset?: Preset;
   }
 
   /** Clears a field's error as soon as the visitor starts correcting it. */
-  function clearError(e: FormEvent<HTMLFormElement>) {
-    const name = (e.target as HTMLInputElement).name as keyof Errors;
+  function onType(e: FormEvent<HTMLFormElement>) {
+    const input = e.target as HTMLInputElement;
+    if (input.name === "phone" && input.value !== tidyPhone(input.value)) input.value = tidyPhone(input.value);
+    const name = input.name as keyof Errors;
     if (errors[name]) setErrors((current) => ({ ...current, [name]: undefined }));
+  }
+  function onLeave(e: FocusEvent<HTMLFormElement>) {
+    const { name } = e.target;
+    const wrong = checkOnLeave(e.target);
+    if (wrong) setErrors((current) => ({ ...current, [name]: wrong }));
   }
 
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -111,15 +119,16 @@ export function QuoteForm({ preset = {}, onDone, className }: { preset?: Preset;
     if (state === "sending") return;
     const data = new FormData(e.currentTarget);
     const get = (k: string) => String(data.get(k) ?? "").trim();
+    // in the order of the form, so the first mistake gets the focus
     const next: Errors = {};
-    if (get("name").length < 2) next.name = "Please enter your name.";
-    if (get("company").length < 2) next.company = "Please enter your company or brand.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(get("email"))) next.email = "Please enter a valid work email.";
-    if (get("phone").replace(/\D/g, "").length < 10) next.phone = "Please enter a 10-digit phone number.";
+    for (const key of ["name", "company", "email", "phone", "cities"] as const) {
+      const wrong = checks[key](get(key));
+      if (wrong) next[key] = wrong;
+    }
     if (!data.get("consent")) next.consent = "Please tick this so we can reply to you.";
     setErrors(next);
-    if (Object.keys(next).length) {
-      const first = Object.keys(next)[0];
+    const [first] = Object.keys(next);
+    if (first) {
       e.currentTarget.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
@@ -158,16 +167,17 @@ export function QuoteForm({ preset = {}, onDone, className }: { preset?: Preset;
   }
 
   const label = "mb-1.5 block text-[0.82rem] font-medium text-(--fg)";
+  const optional = <span className="font-normal text-(--muted)">(optional)</span>;
   const error = (key: keyof Errors) =>
     errors[key] ? (
-      <p id={`${uid}-${key}-err`} className="mt-1.5 text-[0.8rem] font-medium text-[#d92d20]">
+      <p id={`${uid}-${key}-err`} className="mt-1.5 text-[0.8rem] font-medium text-(--error)">
         {errors[key]}
       </p>
     ) : null;
   const aria = (key: keyof Errors) => ({ "aria-invalid": !!errors[key], "aria-describedby": errors[key] ? `${uid}-${key}-err` : undefined });
 
   return (
-    <form onSubmit={submit} onInput={clearError} onChange={clearError} noValidate className={cx("quote-form", className)}>
+    <form onSubmit={submit} onInput={onType} onChange={onType} onBlur={onLeave} noValidate className={cx("quote-form", className)}>
       {planned.length > 0 && (
         <div className="mb-6 rounded-(--radius) border border-(--line) bg-(--field-bg) p-4">
           <p className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-(--muted)">
@@ -189,21 +199,30 @@ export function QuoteForm({ preset = {}, onDone, className }: { preset?: Preset;
           <label htmlFor={`${uid}-name`} className={label}>
             Your name
           </label>
-          <input id={`${uid}-name`} name="name" autoComplete="name" className="field" {...aria("name")} />
+          <input id={`${uid}-name`} name="name" autoComplete="name" maxLength={MOST.line} className="field" {...aria("name")} />
           {error("name")}
         </div>
         <div>
           <label htmlFor={`${uid}-company`} className={label}>
             Company or brand
           </label>
-          <input id={`${uid}-company`} name="company" autoComplete="organization" className="field" {...aria("company")} />
+          <input id={`${uid}-company`} name="company" autoComplete="organization" maxLength={MOST.line} className="field" {...aria("company")} />
           {error("company")}
         </div>
         <div>
           <label htmlFor={`${uid}-email`} className={label}>
             Work email
           </label>
-          <input id={`${uid}-email`} name="email" type="email" autoComplete="email" inputMode="email" className="field" {...aria("email")} />
+          <input
+            id={`${uid}-email`}
+            name="email"
+            type="email"
+            autoComplete="email"
+            inputMode="email"
+            maxLength={MOST.line}
+            className="field"
+            {...aria("email")}
+          />
           {error("email")}
         </div>
         <div>
@@ -217,7 +236,7 @@ export function QuoteForm({ preset = {}, onDone, className }: { preset?: Preset;
 
       {planned.length === 0 && (
         <fieldset className="mt-6">
-          <legend className={label}>Which media are you interested in?</legend>
+          <legend className={label}>Which media are you interested in? {optional}</legend>
           <div className="mt-1 flex flex-wrap gap-2">
             {networks.map((n) => {
               const on = picked.includes(n.id);
@@ -252,12 +271,10 @@ export function QuoteForm({ preset = {}, onDone, className }: { preset?: Preset;
       <div className="mt-6 grid gap-x-4 gap-y-5 sm:grid-cols-2">
         <div>
           <label htmlFor={`${uid}-timing`} className={label}>
-            When would you like to start?
+            When would you like to start? {optional}
           </label>
           <select id={`${uid}-timing`} name="timing" className="field" defaultValue="">
-            <option value="" disabled>
-              Choose one
-            </option>
+            <option value="">Choose one</option>
             {TIMINGS.map((t) => (
               <option key={t}>{t}</option>
             ))}
@@ -265,17 +282,18 @@ export function QuoteForm({ preset = {}, onDone, className }: { preset?: Preset;
         </div>
         <div>
           <label htmlFor={`${uid}-city`} className={label}>
-            Cities or regions <span className="font-normal text-(--muted)">(optional)</span>
+            Cities or regions {optional}
           </label>
-          <input id={`${uid}-city`} name="cities" placeholder="e.g. Mumbai, Pune, Nagpur" className="field" />
+          <input id={`${uid}-city`} name="cities" placeholder="e.g. Mumbai, Pune, Nagpur" maxLength={MOST.cities} className="field" {...aria("cities")} />
+          {error("cities")}
         </div>
       </div>
 
       <div className="mt-5">
         <label htmlFor={`${uid}-msg`} className={label}>
-          Anything else we should know? <span className="font-normal text-(--muted)">(optional)</span>
+          Anything else we should know? {optional}
         </label>
-        <textarea id={`${uid}-msg`} name="message" rows={3} className="field resize-y" />
+        <textarea id={`${uid}-msg`} name="message" rows={3} maxLength={MOST.message} className="field resize-y" />
       </div>
 
       <div className="mt-5">
@@ -289,7 +307,7 @@ export function QuoteForm({ preset = {}, onDone, className }: { preset?: Preset;
       <SpamTrap />
 
       {state === "failed" && (
-        <p role="alert" className="mt-6 rounded-(--radius) border border-[#d92d20] p-4 text-[0.9rem] leading-relaxed text-(--fg)">
+        <p role="alert" className="mt-6 rounded-(--radius) border border-(--error) p-4 text-[0.9rem] leading-relaxed text-(--fg)">
           Your enquiry could not be sent. Please try again in a few minutes, or reach us{" "}
           <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">
             on WhatsApp

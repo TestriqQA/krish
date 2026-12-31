@@ -243,7 +243,7 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 .field[aria-invalid="true"] {
-  border-color: #d92d20;
+  border-color: var(--error);
 }
 select.field {
   appearance: none;
@@ -306,11 +306,13 @@ select.field {
   --radius: 14px;
   --map-text: 0.75rem;
   --map-text-sm: 0.7rem;
-  --map-tip: 0.9375rem;
+  --map-tip: 0.8125rem;
+  --map-tip-sm: 0.75rem;
   --button-radius: 999px;
   --field-bg: rgb(255 255 255 / 0.05);
   --field-line: rgb(255 255 255 / 0.2);
   --field-line-hover: rgb(255 255 255 / 0.4);
+  --error: #ff9b8f;
   --bar-bg: color-mix(in srgb, var(--color-night) 92%, transparent);
   --focus: var(--color-gold-400);
   /* How wide the content is. The header, the gold panels and the photo strip follow it too. */

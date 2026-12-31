@@ -1,7 +1,8 @@
 "use client";
 
-import { createContext, useContext, useId, useState, type FormEvent, type ReactNode } from "react";
+import { createContext, useContext, useId, useState, type FocusEvent, type FormEvent, type ReactNode } from "react";
 import { careersMail, careersPage, company, jobPlaces, jobs, teamPage, type TeamName } from "@/content/site";
+import { checkOnLeave, checks, MOST, tidyPhone } from "@/lib/formRules";
 import { bringIntoView, sendForm } from "@/lib/sendForm";
 import { cx } from "@/lib/site";
 import { Icon } from "@/components/shared/Icon";
@@ -271,6 +272,13 @@ export function Openings() {
 type FieldName = "name" | "email" | "phone" | "role" | "cv" | "consent";
 const MAX_MB = 5;
 
+function wrongCv(cv: File | null | undefined) {
+  if (!cv?.name) return "Please attach your CV.";
+  if (!/\.(pdf|docx?)$/i.test(cv.name)) return "Please attach a PDF or Word file.";
+  if (cv.size > MAX_MB * 1024 * 1024) return `This file is larger than ${MAX_MB} MB. Please attach a smaller one.`;
+  if (cv.size === 0) return "This file is empty. Please attach another one.";
+}
+
 export function ApplySection() {
   return (
     <section id="apply" className="border-t border-white/10 bg-panel">
@@ -304,9 +312,17 @@ function ApplyForm() {
   /** Applications have a mailbox of their own. Until the CMS has its address, they are not sent. */
   const connected = !!company.careersEmail;
 
-  function clearError(e: FormEvent<HTMLFormElement>) {
-    const name = (e.target as HTMLInputElement).name as FieldName;
+  function onType(e: FormEvent<HTMLFormElement>) {
+    const input = e.target as HTMLInputElement;
+    if (input.name === "phone" && input.value !== tidyPhone(input.value)) input.value = tidyPhone(input.value);
+    const name = input.name as FieldName;
+    if (name === "cv") return; // checked as soon as a file is chosen
     if (errors[name]) setErrors((now) => ({ ...now, [name]: undefined }));
+  }
+  function onLeave(e: FocusEvent<HTMLFormElement>) {
+    const { name } = e.target;
+    const wrong = checkOnLeave(e.target);
+    if (wrong) setErrors((now) => ({ ...now, [name]: wrong }));
   }
 
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -318,13 +334,13 @@ function ApplyForm() {
     const cv = data.get("cv") as File | null;
     // in the order of the form, so the first mistake gets the focus
     const next: Partial<Record<FieldName, string>> = {};
-    if (get("name").length < 2) next.name = "Please enter your name.";
-    if (get("phone").replace(/\D/g, "").length < 10) next.phone = "Please enter a 10-digit phone number.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(get("email"))) next.email = "Please enter a valid email address.";
+    for (const key of ["name", "phone", "email"] as const) {
+      const wrong = checks[key](get(key));
+      if (wrong) next[key] = wrong;
+    }
     if (!get("role")) next.role = "Please choose a role.";
-    if (!cv?.name) next.cv = "Please attach your CV.";
-    else if (!/\.(pdf|docx?)$/i.test(cv.name)) next.cv = "Please attach a PDF or Word file.";
-    else if (cv.size > MAX_MB * 1024 * 1024) next.cv = `This file is larger than ${MAX_MB} MB. Please attach a smaller one.`;
+    const cvError = wrongCv(cv);
+    if (cvError) next.cv = cvError;
     if (!data.get("consent")) next.consent = "Please tick this so we can reply to you.";
     setErrors(next);
     const first = Object.keys(next)[0];
@@ -374,7 +390,7 @@ function ApplyForm() {
   const label = "mb-1.5 block text-note font-medium text-white";
   const error = (key: FieldName) =>
     errors[key] && (
-      <p id={`${uid}-${key}-err`} className="mt-1.5 text-note font-medium text-[#ff9b8f]">
+      <p id={`${uid}-${key}-err`} className="mt-1.5 text-note font-medium text-(--error)">
         {errors[key]}
       </p>
     );
@@ -386,13 +402,13 @@ function ApplyForm() {
   });
 
   return (
-    <form onSubmit={submit} onInput={clearError} onChange={clearError} noValidate>
+    <form onSubmit={submit} onInput={onType} onChange={onType} onBlur={onLeave} noValidate>
       <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
         <div>
           <label htmlFor={`${uid}-name`} className={label}>
             Your name
           </label>
-          <input {...field("name")} autoComplete="name" className="field" />
+          <input {...field("name")} autoComplete="name" maxLength={MOST.line} className="field" />
           {error("name")}
         </div>
         <div>
@@ -406,7 +422,7 @@ function ApplyForm() {
           <label htmlFor={`${uid}-email`} className={label}>
             Email
           </label>
-          <input {...field("email")} type="email" autoComplete="email" inputMode="email" className="field" />
+          <input {...field("email")} type="email" autoComplete="email" inputMode="email" maxLength={MOST.line} className="field" />
           {error("email")}
         </div>
         <div>
@@ -434,7 +450,7 @@ function ApplyForm() {
         <div
           className={cx(
             "relative flex items-center gap-4 rounded-2xl border border-dashed p-5 transition-colors focus-within:border-gold-400 hover:border-gold-400 hover:bg-white/[0.04]",
-            errors.cv ? "border-[#ff9b8f]" : "border-white/30",
+            errors.cv ? "border-(--error)" : "border-white/30",
           )}
         >
           <span className="grid size-11 shrink-0 place-items-center rounded-full bg-gold-400 text-brand-950">
@@ -448,7 +464,11 @@ function ApplyForm() {
             {...field("cv")}
             type="file"
             accept=".pdf,.doc,.docx"
-            onChange={(e) => setFile(e.target.files?.[0]?.name ?? null)}
+            onChange={(e) => {
+              const cv = e.target.files?.[0];
+              setFile(cv?.name ?? null);
+              setErrors((now) => ({ ...now, cv: cv && wrongCv(cv) }));
+            }}
             className="absolute inset-0 size-full cursor-pointer opacity-0"
           />
         </div>
@@ -459,7 +479,7 @@ function ApplyForm() {
         <label htmlFor={`${uid}-msg`} className={label}>
           A little about yourself <span className="font-normal text-white/65">(optional)</span>
         </label>
-        <textarea id={`${uid}-msg`} name="message" rows={3} className="field resize-y" />
+        <textarea id={`${uid}-msg`} name="message" rows={3} maxLength={MOST.message} className="field resize-y" />
       </div>
 
       <div className="mt-5">
@@ -473,7 +493,7 @@ function ApplyForm() {
       <SpamTrap />
 
       {state === "failed" && (
-        <p role="alert" className="mt-6 rounded-2xl border border-[#ff9b8f] p-4 leading-relaxed text-white/85">
+        <p role="alert" className="mt-6 rounded-2xl border border-(--error) p-4 leading-relaxed text-white/85">
           Your application could not be sent. Please try again in a few minutes, or e-mail your CV to {mailLink}.
         </p>
       )}
